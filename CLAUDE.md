@@ -1,0 +1,51 @@
+@AGENTS.md
+
+# Sito Atletica Avis Sansepolcro
+
+Nuovo sito di Atletica Avis Sansepolcro ASD (atletica leggera, Sansepolcro AR), al posto del vecchio Drupal su www.atleticaavissansepolcro.it/run.
+Scrivi in italiano, con parole semplici: chi legge i testi del sito e dello Studio non è tecnico.
+
+## Stack
+
+- Next.js 16 (App Router, `src/`), React 19, TypeScript. Leggi la nota in `AGENTS.md`: questa versione di Next cambia rispetto al solito.
+- Sanity (piano gratuito) come CMS, Studio integrato su `/studio`. Progetto `xmn0962y`, dataset `production`.
+- Hosting previsto: Vercel (piano Hobby). Dominio su Aruba: non toccare i record MX della posta.
+- Budget zero: niente servizi a pagamento.
+
+## Design
+
+Design approvato in `design/` (vedi `design/README.md` per colori, caratteri, componenti e cosa evitare).
+Colori e componenti sono in `src/app/globals.css`. Font in `src/fonts` (niente Google Fonts dal browser).
+
+## Struttura
+
+- `src/app/(sito)/` pagine: home, `notizie`, `notizie/[slug]`, `gran-prix`, `gran-prix/[anno]`, `tesserati`, `settore-giovanile`, `tesseramento`.
+- `src/components/` testata, menu, piede, copertina delle pagine, card, testo ricco, pagina Gran Prix.
+- `src/lib/` dati e logica: `sanity.ts` (client di sola lettura, `leggi()` non rompe la pagina se Sanity non risponde), `queries.ts`, `granprix.ts` (calcolo puro), `datiGranPrix.ts`, `tesserati.ts`, `fidal.ts`.
+- `src/sanity/schemaTypes/` schemi dello Studio. Singleton: `impostazioniSito`, `alboDoroGranPrix`.
+- `scripts/tesserati.ts` aggiorna i tesserati dalla pagina FIDAL della società.
+
+## Comandi
+
+- `npm run dev`, `npm run build`, `npm run lint`
+- `npm test` test di `src/lib` (node --test con strip-types; i test sono `.test.mjs` che importano i `.ts`)
+- `npm run tesserati` prova l'aggiornamento dei tesserati da FIDAL; `npm run tesserati -- --applica` scrive in Sanity
+- Import dati: `npx sanity dataset import file.ndjson production --replace` (usa il login di `npx sanity login`)
+
+## Regole importanti
+
+- **Privacy**: il dataset gratuito di Sanity è pubblico. Mai date di nascita, numeri di tessera, certificati medici o altri dati personali in Sanity. Gli atleti hanno solo cognome, nome, categoria FIDAL, categoria Gran Prix, anno, attivo. Il codice del documento atleta è `atleta-<cognome>-<nome>` senza anno.
+- **Tesserati**: si mostrano nome e cognome di tutti, come fa la FIDAL. Solo atletica, niente triathlon. Chi non è più tesserato ha `attivo: false` e resta nel Gran Prix.
+- **Gran Prix**: 1 punto per km (fino a ,5 per difetto), triathlon sprint/duathlon 10, olimpico 20, 70.3 50, Ironman 100; gare A (Notturna, Cross sotto le Mura, Triathlon Altotevere) +50 a chi corre e a chi organizza; gare amiche (B) punti raddoppiati; bonus a 10 gare +10, a 20 altri +20, a 30 altri +30 e così via. Categorie: A nati dal 1977, B 1966–1976, C 1965 e prima, D donne. Nessun minimo di gare applicato.
+- La classifica 2026 è quella ufficiale ripresa dal vecchio sito (`classificaFinale` nella stagione 2026): non ricalcolarla. Dal 2027 si calcola dalle gare inserite nello Studio.
+- Niente calendario/eventi: è stato tolto.
+- Mai token o chiavi nel codice o in variabili `NEXT_PUBLIC_`. `SANITY_API_WRITE_TOKEN` in `.env` serve solo a script lanciati a mano; non va su Vercel come variabile pubblica.
+
+## Da fare
+
+- Settore giovanile: testo (età, giorni, orari, luogo, istruttori, costi) in una Pagina con sezione "Settore giovanile".
+- Consiglio direttivo, Chi siamo: da decidere.
+- Logo definitivo (ora `public/logo.png` è il vecchio).
+- Foto in `public/foto`: verificare consenso e autore.
+- Pubblicazione su Vercel, DNS su Aruba, redirect dai vecchi indirizzi `/run/...`.
+- Vecchio sito: la pagina con i dati personali dei tesserati (nodo 22) va tenuta offline; togliere `flushcache.php` dal server e cambiare la password del database.

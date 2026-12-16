@@ -8,11 +8,9 @@ export const risultato = defineType({
   fields: [
     defineField({name: 'titolo', title: 'Titolo', type: 'string', description: 'Esempio: "5° Cross sotto le Mura - Classifiche"', validation: (r) => r.required()}),
     defineField({name: 'anno', title: 'Anno', type: 'number', validation: (r) => r.required().integer().min(2000).max(2100)}),
-    defineField({name: 'evento', title: 'Evento', type: 'reference', to: [{type: 'evento'}]}),
     defineField({name: 'file', title: 'File dei risultati', type: 'file', description: 'PDF o altro file con la classifica.'}),
     defineField({name: 'linkEsterno', title: 'Link ai risultati', type: 'url', description: 'In alternativa al file.'}),
     testoRicco('corpo', 'Classifica scritta qui (facoltativo)'),
-    defineField({name: 'vecchioId', title: 'Numero nel vecchio sito', type: 'number', readOnly: true}),
   ],
   validation: (rule) =>
     rule.custom((doc) =>

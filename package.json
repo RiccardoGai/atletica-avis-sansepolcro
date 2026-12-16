@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test src/lib/*.test.mjs",
+    "tesserati": "sanity exec scripts/tesserati.ts --with-user-token --",
+    "tesserati:write": "sanity exec scripts/tesserati.ts --with-user-token -- --applica"
   },
   "dependencies": {
     "@sanity/vision": "^7.0.0",

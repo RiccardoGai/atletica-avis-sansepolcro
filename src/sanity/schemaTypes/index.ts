@@ -1,7 +1,7 @@
+import {alboDoroGranPrix} from './alboDoroGranPrix'
 import {articolo} from './articolo'
 import {atleta} from './atleta'
 import {documento} from './documento'
-import {evento} from './evento'
 import {galleria} from './galleria'
 import {garaGranPrix} from './garaGranPrix'
 import {impostazioniSito} from './impostazioniSito'
@@ -12,7 +12,6 @@ import {stagioneGranPrix} from './stagioneGranPrix'
 
 export const schemaTypes = [
   articolo,
-  evento,
   risultato,
   pagina,
   persona,
@@ -21,5 +20,6 @@ export const schemaTypes = [
   galleria,
   stagioneGranPrix,
   garaGranPrix,
+  alboDoroGranPrix,
   impostazioniSito,
 ]

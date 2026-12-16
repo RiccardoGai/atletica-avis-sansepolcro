@@ -22,7 +22,6 @@ export const pagina = defineType({
       },
     }),
     testoRicco('corpo', 'Testo'),
-    defineField({name: 'vecchioId', title: 'Numero nel vecchio sito', type: 'number', readOnly: true}),
   ],
   preview: {select: {title: 'titolo', subtitle: 'sezione'}},
 })

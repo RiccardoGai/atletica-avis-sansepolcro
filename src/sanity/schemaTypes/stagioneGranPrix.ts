@@ -21,28 +21,22 @@ export const stagioneGranPrix = defineType({
         defineField({name: 'triathlonOlimpico', title: 'Triathlon olimpico', type: 'number', initialValue: 20}),
         defineField({name: 'triathlon703', title: '70.3', type: 'number', initialValue: 50}),
         defineField({name: 'ironman', title: 'Ironman', type: 'number', initialValue: 100}),
-        defineField({name: 'bonusGaraA', title: 'Bonus gara di società (A)', type: 'number', initialValue: 50}),
+        defineField({name: 'bonusGaraA', title: 'Bonus gara di società (gara A)', type: 'number', initialValue: 50}),
         defineField({
-          name: 'bonusTraguardi',
-          title: 'Bonus per numero di gare',
-          type: 'array',
-          description: 'Esempio: ogni 10 gare, 10 punti in più.',
-          of: [
-            defineArrayMember({
-              type: 'object',
-              fields: [
-                defineField({name: 'ogni', title: 'Ogni quante gare', type: 'number', validation: (r) => r.required().integer().min(1)}),
-                defineField({name: 'punti', title: 'Punti in più', type: 'number', validation: (r) => r.required()}),
-              ],
-              preview: {select: {ogni: 'ogni', punti: 'punti'}, prepare: ({ogni, punti}) => ({title: `Ogni ${ogni} gare: +${punti} punti`})},
-            }),
-          ],
-          initialValue: [
-            {_type: 'object', _key: 'b10', ogni: 10, punti: 10},
-            {_type: 'object', _key: 'b20', ogni: 20, punti: 20},
-            {_type: 'object', _key: 'b30', ogni: 30, punti: 30},
-          ],
+          name: 'moltiplicatoreGaraAmica',
+          title: 'Moltiplicatore gara amica (gara B)',
+          type: 'number',
+          initialValue: 2,
+          description: '2 = punti raddoppiati.',
         }),
+        defineField({
+          name: 'bonusOgniGare',
+          title: 'Bonus: ogni quante gare',
+          type: 'number',
+          initialValue: 10,
+          description: 'Con 10: a 10 gare +10 punti, a 20 gare altri +20, a 30 gare altri +30 e così via.',
+        }),
+        defineField({name: 'bonusPasso', title: 'Bonus: punti del primo traguardo', type: 'number', initialValue: 10}),
       ],
     }),
     defineField({
@@ -55,17 +49,40 @@ export const stagioneGranPrix = defineType({
           fields: [
             defineField({name: 'codice', title: 'Codice', type: 'string', validation: (r) => r.required()}),
             defineField({name: 'nome', title: 'Nome', type: 'string', validation: (r) => r.required()}),
-            defineField({name: 'nataDal', title: 'Nati dall’anno', type: 'number'}),
-            defineField({name: 'nataAl', title: 'Nati fino all’anno', type: 'number'}),
-            defineField({name: 'soloDonne', title: 'Solo donne', type: 'boolean', initialValue: false}),
           ],
           preview: {select: {title: 'nome', subtitle: 'codice'}},
         }),
       ],
     }),
     defineField({
+      name: 'classificaFinale',
+      title: 'Classifica finale (stagioni passate)',
+      type: 'array',
+      description: 'Solo per le stagioni chiuse riprese dal vecchio sito. Se è compilata, il sito mostra questa invece di calcolarla dalle gare.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({name: 'atleta', title: 'Atleta', type: 'reference', to: [{type: 'atleta'}], validation: (r) => r.required()}),
+            defineField({
+              name: 'categoria',
+              title: 'Categoria',
+              type: 'string',
+              options: {list: ['A', 'B', 'C', 'D']},
+            }),
+            defineField({name: 'punti', title: 'Punti', type: 'number', validation: (r) => r.required()}),
+            defineField({name: 'gare', title: 'Gare', type: 'number'}),
+          ],
+          preview: {
+            select: {cognome: 'atleta.cognome', nome: 'atleta.nome', punti: 'punti', categoria: 'categoria'},
+            prepare: ({cognome, nome, punti, categoria}) => ({title: `${cognome ?? ''} ${nome ?? ''}`.trim(), subtitle: `${punti} punti · ${categoria ?? ''}`}),
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'podio',
-      title: 'Podio finale (albo d’oro)',
+      title: 'Podio finale',
       type: 'array',
       description: 'Si compila a fine stagione.',
       of: [

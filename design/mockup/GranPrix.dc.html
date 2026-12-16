@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Classifica Gran Prix</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#F6F8FB}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #3C78D2;outline-offset:3px}
+.bb{font-family:'Bebas Neue','Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.rib{display:inline-block;padding:7px 22px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;background:#004DBF;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+.rib-b{background:#0B1F4A}
+.rib-w{background:#FFFFFF;color:#0B1F4A}
+.ph{display:block;width:100%;object-fit:cover;background:#D8E6FA}
+.nav{font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0B1F4A;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border-bottom:2px solid transparent}
+.nav:hover{border-bottom-color:#004DBF}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-r{background:#004DBF;color:#FFFFFF}
+.btn-r:hover{background:#00378C}
+.btn-b{background:#FFFFFF;color:#0B1F4A;border-color:#0B1F4A}
+.btn-b:hover{background:#EEF4FD}
+.btn-w{background:#FFFFFF;color:#0B1F4A}
+.tile{position:relative;display:block;overflow:hidden;border-radius:4px;background:#004DBF}
+.tile img{transition:transform .6s ease}
+.tile:hover img{transform:scale(1.05)}
+.tab{font-family:inherit;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="width:100%;background:#F6F8FB;color:#394657;font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.7">
+<header style="position:relative;background:#FFFFFF;border-bottom:1px solid #DCE3EC;z-index:20"><div style="max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px"><a href="Main.dc.html" aria-label="Atletica Avis Sansepolcro, home" style="background:#FFFFFF;padding:5px 12px;border-radius:3px"><img src="/_blob/13213417ed2aa1041010f67b7757b758" alt="Atletica Avis Sansepolcro" style="display:block;height:42px;width:auto"></a><nav aria-label="Principale" style="display:flex;align-items:center;gap:26px"><a href="Main.dc.html" class="nav">La società</a><a href="Articolo.dc.html" class="nav">Notizie</a><a href="GranPrix.dc.html" class="nav">Gran Prix</a><a href="Tesserati.dc.html" class="nav">Tesserati</a><a href="Main.dc.html" class="nav">Settore giovanile</a><a href="Main.dc.html" class="btn btn-r" style="min-height:42px;padding:0 20px">Iscriviti</a></nav></div></header><section style="position:relative;background:#00378C;color:#FFFFFF;overflow:hidden"><img class="ph" src="/_blob/d0587cab69d599548337bb02a24c018c" alt="" style="position:absolute;inset:0;height:100%"><div style="position:absolute;inset:0;background:rgba(0,55,140,.74)"></div><div style="position:relative;max-width:1280px;margin:0 auto;padding:88px 32px 80px;box-sizing:border-box"><div style="font-size:13px;color:#D8E6FA;letter-spacing:.06em"><a href="Main.dc.html">Home</a> / Gran Prix</div><h1 class="bb" style="margin:14px 0 0;font-size:96px;color:#FFFFFF;max-width:900px">Gran Prix 2026</h1><p style="margin:18px 0 0;max-width:560px;font-size:17px;color:#FFFFFF">Un punto per ogni chilometro di gara. Bonus ogni 10, 20 e 30 gare.</p><div style="width:64px;height:5px;background:#FFFFFF;margin-top:26px"></div></div></section>
+<div style="max-width:1280px;margin:0 auto;padding:56px 32px 0;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 660px;min-width:0">
+<div role="group" aria-label="Scegli la classifica" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" class="tab" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="min-height:46px;padding:0 22px;border-radius:3px;background:{{t.bg}};color:{{t.fg}};border:2px solid #004DBF">{{t.label}}</button>
+</sc-for>
+</div>
+<h2 class="bb" style="margin:30px 0 16px;font-size:56px;color:#0B1F4A" aria-live="polite">{{title}}</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:20px;background:#FFFFFF;color:{{r.fg}};padding:12px 24px;border-radius:4px;border:1px solid #DCE3EC;border-left:6px solid {{r.edge}}">
+<span class="bb" style="font-size:52px;width:48px;color:{{r.num}}">{{r.pos}}</span>
+<div style="flex:1;min-width:0"><div class="bb" style="font-size:38px">{{r.name}}</div><div style="height:6px;background:{{r.track}};margin-top:4px"><div style="height:100%;width:{{r.w}};background:{{r.bar}}"></div></div></div>
+<span class="bb" style="font-size:46px">{{r.pts}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin:14px 0 0;font-size:14px;color:#4E5D71">{{note}}</p>
+</div>
+<aside style="flex:1 1 300px;min-width:0;max-width:380px;display:flex;flex-direction:column;gap:24px">
+<div style="background:#004DBF;color:#FFFFFF;padding:30px 30px 34px"><span class="rib rib-w">Regole</span><h2 class="bb" style="margin:14px 0 10px;font-size:44px">Come si fanno i punti</h2>
+<ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.8"><li>1 punto per chilometro</li><li>Triathlon: sprint 10, olimpico 20, 70.3 50, Ironman 100</li><li>Gare di società: 50 punti</li><li>Bonus +10, +20, +30 ogni 10, 20, 30 gare</li></ul></div>
+<div style="background:#FFFFFF;padding:30px 30px 34px;border-top:5px solid #004DBF"><h2 class="bb" style="margin:0 0 10px;font-size:44px;color:#0B1F4A">Categorie</h2>
+<div style="font-size:16px;line-height:1.9"><strong>A</strong> nati fino al 1977<br><strong>B</strong> dal 1976 al 1966<br><strong>C</strong> nati nel 1965 e prima<br><strong>D</strong> donne</div></div>
+</aside></div>
+
+<footer style="background:#00378C;color:#D8E6FA;margin-top:96px;font-size:14px">
+<div style="max-width:1280px;margin:0 auto;padding:64px 32px 28px">
+<div style="display:flex;flex-wrap:wrap;gap:40px 72px;justify-content:space-between">
+<div style="max-width:340px"><div class="bb" style="font-size:38px;color:#FFFFFF">Atletica Avis Sansepolcro</div><p style="margin:10px 0 0">Società sportiva dilettantistica di atletica leggera. Stadio Tevere, Sansepolcro (AR).</p><p style="margin:14px 0 0">[EMAIL DELLA SOCIETÀ]</p></div>
+<div style="display:flex;flex-direction:column"><span class="bb" style="color:#FFFFFF;font-size:24px;margin-bottom:6px">La società</span><a href="Main.dc.html" style="padding:5px 0">Chi siamo</a><a href="Main.dc.html" style="padding:5px 0">Settore giovanile</a><a href="Tesserati.dc.html" style="padding:5px 0">Elenco tesserati</a></div>
+<div style="display:flex;flex-direction:column"><span class="bb" style="color:#FFFFFF;font-size:24px;margin-bottom:6px">Gare</span><a href="GranPrix.dc.html" style="padding:5px 0">Gran Prix</a><a href="Articolo.dc.html" style="padding:5px 0">Notizie</a><a href="https://www.triathlonaltotevere.it/" target="_blank" rel="noopener" style="padding:5px 0">Triathlon Altotevere ↗</a></div>
+<div style="display:flex;flex-direction:column"><span class="bb" style="color:#FFFFFF;font-size:24px;margin-bottom:6px">Seguici</span><a href="[LINK FACEBOOK]" style="padding:5px 0">Facebook</a><a href="[LINK INSTAGRAM]" style="padding:5px 0">Instagram</a></div>
+</div>
+<div style="margin-top:44px;padding-top:20px;border-top:1px solid #3C78D2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px"><span>© Atletica Avis Sansepolcro ASD · Affiliazione FIDAL [CODICE] · C.F. [CODICE FISCALE]</span><a href="Main.dc.html">Privacy</a></div>
+</div></footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1750}}'>
+class Component extends DCLogic {
+renderVals() {
+const cat = (this.state && this.state.cat) || 'ass';
+const defs = [{ id: 'ass', label: 'Assoluti', title: 'Classifica assoluta' }, { id: 'A', label: 'Categoria A', title: 'Categoria A' }, { id: 'B', label: 'Categoria B', title: 'Categoria B' }, { id: 'C', label: 'Categoria C', title: 'Categoria C' }, { id: 'D', label: 'Donne D', title: 'Categoria D, donne' }];
+const tabs = defs.map((d) => { const on = d.id === cat; return { label: d.label, pressed: on ? 'true' : 'false', bg: on ? '#004DBF' : '#FFFFFF', fg: on ? '#FFFFFF' : '#004DBF', pick: () => this.setState({ cat: d.id }) }; });
+const real = [{ n: 'Baldi', p: 661 }, { n: 'Pettinari', p: 461 }, { n: 'Pacini', p: 405 }, { n: 'Fiordelli', p: 369 }];
+let list;
+if (cat === 'ass') { list = real.concat([{ n: '[Cognome]', p: null }, { n: '[Cognome]', p: null }]); }
+else { list = [1, 2, 3, 4, 5, 6].map(() => ({ n: '[Cognome]', p: null })); }
+const medal = ['#D9A21B', '#9AA6B2', '#B86E3C'];
+const rows = list.map((x, i) => {
+const isReal = x.p !== null; const m = isReal && i < 3 ? medal[i] : null;
+return { pos: String(i + 1), name: x.n, pts: isReal ? String(x.p) : '[punti]', w: isReal ? (Math.round((x.p / 661) * 1000) / 10) + '%' : '0%', fg: isReal ? '#0B1F4A' : '#4E5D71', num: m ? (i === 0 ? '#9A7200' : (i === 1 ? '#6A7A8F' : m)) : '#004DBF', edge: m || '#DCE3EC', track: '#EDF1F6', bar: i === 0 && isReal ? '#004DBF' : '#3C78D2' };
+});
+const active = defs.find((d) => d.id === cat);
+return { tabs: tabs, rows: rows, title: active.title, note: cat === 'ass' ? 'Dalla posizione 5 in poi i nomi sono segnaposto: la classifica completa arriva dalle gare inserite.' : 'Segnaposto: la classifica di categoria si ricava dall’anno di nascita, che sul sito non viene mai mostrato.' };
+}
+}
+</script>
+</body>
+</html>

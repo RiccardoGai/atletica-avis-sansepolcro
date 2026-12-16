@@ -8,7 +8,6 @@ export const galleria = defineType({
     defineField({name: 'titolo', title: 'Titolo', type: 'string', validation: (r) => r.required()}),
     defineField({name: 'slug', title: 'Indirizzo della pagina', type: 'slug', options: {source: 'titolo'}, validation: (r) => r.required()}),
     defineField({name: 'data', title: 'Data', type: 'date'}),
-    defineField({name: 'evento', title: 'Evento', type: 'reference', to: [{type: 'evento'}]}),
     defineField({
       name: 'foto',
       title: 'Foto',

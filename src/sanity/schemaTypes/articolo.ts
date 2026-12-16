@@ -48,14 +48,6 @@ export const articolo = defineType({
       ],
       options: {layout: 'grid'},
     }),
-    defineField({name: 'evento', title: 'Evento collegato', type: 'reference', to: [{type: 'evento'}]}),
-    defineField({
-      name: 'vecchioId',
-      title: 'Numero nel vecchio sito',
-      type: 'number',
-      readOnly: true,
-      description: 'Compilato dall’importazione. Non modificare.',
-    }),
   ],
   orderings: [{title: 'Più recenti prima', name: 'dataDesc', by: [{field: 'data', direction: 'desc'}]}],
   preview: {

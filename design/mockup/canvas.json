@@ -1,0 +1,98 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Articolo.dc.html": {
+      "expand": "fill",
+      "h": 2540,
+      "is_interactive": true,
+      "title": "Articolo",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "GranPrix.dc.html": {
+      "expand": "fill",
+      "h": 1750,
+      "is_interactive": true,
+      "title": "Classifica Gran Prix",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 5300,
+      "is_interactive": true,
+      "title": "Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Stile.dc.html": {
+      "expand": "fill",
+      "h": 4050,
+      "is_interactive": true,
+      "title": "Guida di stile",
+      "w": 1440,
+      "x": -3080,
+      "y": 0
+    },
+    "Telefono.dc.html": {
+      "h": 3460,
+      "is_interactive": true,
+      "title": "Home su telefono",
+      "w": 390,
+      "x": 6080,
+      "y": 0
+    },
+    "Tesserati.dc.html": {
+      "expand": "fill",
+      "h": 1930,
+      "is_interactive": true,
+      "title": "Elenco tesserati",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-14T13:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "intro",
+    "idea"
+  ],
+  "notes": {
+    "idea": {
+      "fill": "blue",
+      "text": "Pagine aggiornate con la guida di stile approvata: bianco, blu Altotevere #004DBF, azzurro maglia #3C78D2, blu notte per i titoli, rosso solo nel logo. Bebas Neue + Poppins. Filtri di Gran Prix e tesserati funzionanti (Play). Foto dal vecchio sito: da verificare consenso e autore.",
+      "w": 560,
+      "x": 0,
+      "y": -180
+    },
+    "intro": {
+      "kind": "title1",
+      "maxW": 6470,
+      "text": "Atletica Avis Sansepolcro: pagine con la guida di stile",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Stile.dc.html",
+    "Main.dc.html",
+    "Articolo.dc.html",
+    "GranPrix.dc.html",
+    "Tesserati.dc.html",
+    "Telefono.dc.html"
+  ],
+  "pages": [],
+  "title": "Sito Atletica Avis Sansepolcro"
+}

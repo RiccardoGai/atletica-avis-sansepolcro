@@ -45,6 +45,13 @@ export const garaGranPrix = defineType({
       description: 'Notturna, Cross sotto le Mura, Triathlon Altotevere: danno il bonus.',
     }),
     defineField({
+      name: 'garaAmica',
+      title: 'Gara amica (B)',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Le gare amiche indicate dal direttivo: punti raddoppiati.',
+    }),
+    defineField({
       name: 'partecipanti',
       title: 'Partecipanti',
       type: 'array',
