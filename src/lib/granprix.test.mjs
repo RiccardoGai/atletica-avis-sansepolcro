@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {bonusTraguardi, calcolaClassifica, classificaCategoria, puntiGara, puntiKm} from './granprix.ts'
+import {bonusTraguardi, calcolaClassifica, calcolaScheda, classificaCategoria, descriviRiga, puntiKm, puntiRiga} from './granprix.ts'
 
 test('chilometri: fino a ,5 per difetto, da ,6 per eccesso', () => {
   assert.equal(puntiKm(10), 10)
@@ -12,74 +12,65 @@ test('chilometri: fino a ,5 per difetto, da ,6 per eccesso', () => {
   assert.equal(puntiKm(-3), 0)
 })
 
-test('triathlon: valori della stagione o quelli di base', () => {
-  assert.equal(puntiGara({_id: 'g', disciplina: 'triathlonSprint'}), 10)
-  assert.equal(puntiGara({_id: 'g', disciplina: 'triathlonOlimpico'}), 20)
-  assert.equal(puntiGara({_id: 'g', disciplina: 'triathlon703'}), 50)
-  assert.equal(puntiGara({_id: 'g', disciplina: 'ironman'}), 100)
-  assert.equal(puntiGara({_id: 'g', disciplina: 'ironman'}, {ironman: 120}), 120)
+test('punti di una riga', () => {
+  assert.equal(puntiRiga({tipo: 'corsa', km: 12.3}), 12)
+  assert.equal(puntiRiga({tipo: 'corsa', km: 10.2, amica: true}), 20)
+  assert.equal(puntiRiga({tipo: 'garaA'}), 50)
+  assert.equal(puntiRiga({tipo: 'garaA', km: 8, amica: true}), 50)
+  assert.equal(puntiRiga({tipo: 'triathlonSprint'}), 10)
+  assert.equal(puntiRiga({tipo: 'triathlonOlimpico'}), 20)
+  assert.equal(puntiRiga({tipo: 'triathlon703'}), 50)
+  assert.equal(puntiRiga({tipo: 'ironman'}), 100)
+  assert.equal(puntiRiga({tipo: 'ironman'}, {ironman: 120}), 120)
+  assert.equal(puntiRiga({tipo: 'sconosciuto'}), 0)
 })
 
-test('bonus per numero di gare: ogni traguardo raggiunto', () => {
+test('bonus per numero di gare: a 10 +10, a 20 altri +20, a 30 altri +30…', () => {
   assert.equal(bonusTraguardi(9), 0)
   assert.equal(bonusTraguardi(10), 10)
   assert.equal(bonusTraguardi(25), 30)
-  assert.equal(bonusTraguardi(31), 60)
+  assert.equal(bonusTraguardi(33), 60)
   assert.equal(bonusTraguardi(40), 100)
 })
 
-test('gara amica: punti raddoppiati, bonus gara di società no', () => {
-  assert.equal(puntiGara({_id: 'g', disciplina: 'corsa', km: 10.2, garaAmica: true}), 20)
-  assert.equal(puntiGara({_id: 'g', disciplina: 'triathlonSprint', garaAmica: true}), 20)
+test('scheda: somma, bonus e dettaglio', () => {
+  const gare = Array.from({length: 10}, (_, i) => ({_key: `g${i}`, gara: `Gara ${i}`, tipo: 'corsa', km: 10}))
+  const s = calcolaScheda(gare)
+  assert.equal(s.gare, 10)
+  assert.equal(s.bonus, 10)
+  assert.equal(s.punti, 110)
+  assert.equal(s.dettaglio[0].punti, 10)
 })
 
 const rossi = {_id: 'a1', cognome: 'Rossi', nome: 'Mario', categoriaGranPrix: 'A'}
 const bianchi = {_id: 'a2', cognome: 'Bianchi', nome: 'Anna', categoriaGranPrix: 'D'}
-const verdi = {_id: 'a3', cognome: 'Verdi', nome: 'Luca', categoriaGranPrix: 'A'}
+const verdi = {_id: 'a3', cognome: 'Verdi', nome: 'Luca', categoriaGranPrix: 'C'}
 
-test('classifica: somma, bonus gara di società, organizzatori, pari merito', () => {
-  const gare = [
-    {_id: 'g1', disciplina: 'corsa', km: 10.6, partecipanti: [{ruolo: 'atleta', atleta: rossi}, {ruolo: 'atleta', atleta: bianchi}]},
-    {
-      _id: 'g2',
-      disciplina: 'corsa',
-      km: 9.5,
-      garaDiSocieta: true,
-      partecipanti: [{ruolo: 'atleta', atleta: bianchi}, {ruolo: 'organizzatore', atleta: verdi}],
-    },
-    {_id: 'g3', disciplina: 'triathlonOlimpico', partecipanti: [{ruolo: 'atleta', atleta: rossi}, {ruolo: 'atleta', atleta: rossi}]},
+test('classifica: ordine, pari merito, categoria della scheda, schede vuote fuori', () => {
+  const schede = [
+    {_id: 's1', atleta: rossi, gare: [{tipo: 'corsa', km: 21}]},
+    {_id: 's2', atleta: bianchi, gare: [{tipo: 'garaA'}]},
+    {_id: 's3', atleta: verdi, categoria: 'B', gare: [{tipo: 'corsa', km: 21.1}]},
+    {_id: 's4', atleta: {_id: 'a4', cognome: 'Neri'}, gare: []},
   ]
-  const c = calcolaClassifica(gare)
+  const c = calcolaClassifica(schede)
   assert.deepEqual(
-    c.map((r) => [r.posizione, r.atleta.cognome, r.punti, r.gare]),
+    c.map((r) => [r.posizione, r.atleta.cognome, r.punti, r.atleta.categoriaGranPrix]),
     [
-      [1, 'Bianchi', 11 + 9 + 50, 2],
-      [2, 'Verdi', 50, 0],
-      [3, 'Rossi', 11 + 20, 2],
+      [1, 'Bianchi', 50, 'D'],
+      [2, 'Rossi', 21, 'A'],
+      [2, 'Verdi', 21, 'B'],
     ],
+  )
+  assert.deepEqual(
+    classificaCategoria(c, 'B').map((r) => [r.posizione, r.atleta.cognome]),
+    [[1, 'Verdi']],
   )
 })
 
-test('pari punti: stessa posizione', () => {
-  const gare = [{_id: 'g', disciplina: 'corsa', km: 10, partecipanti: [{atleta: rossi}, {atleta: verdi}, {atleta: bianchi}]}]
-  assert.deepEqual(
-    calcolaClassifica(gare).map((r) => r.posizione),
-    [1, 1, 1],
-  )
-})
-
-test('classifica di categoria ricalcola le posizioni', () => {
-  const gare = [
-    {_id: 'g1', disciplina: 'corsa', km: 21, partecipanti: [{atleta: bianchi}]},
-    {_id: 'g2', disciplina: 'corsa', km: 10, partecipanti: [{atleta: rossi}]},
-    {_id: 'g3', disciplina: 'corsa', km: 5, partecipanti: [{atleta: verdi}]},
-  ]
-  const a = classificaCategoria(calcolaClassifica(gare), 'A')
-  assert.deepEqual(
-    a.map((r) => [r.posizione, r.atleta.cognome]),
-    [
-      [1, 'Rossi'],
-      [2, 'Verdi'],
-    ],
-  )
+test('descrizione della riga', () => {
+  assert.equal(descriviRiga({tipo: 'corsa', km: 21.1}), '21,1 km')
+  assert.equal(descriviRiga({tipo: 'corsa', km: 10, amica: true}), '10 km · gara amica')
+  assert.equal(descriviRiga({tipo: 'garaA'}), 'Gara di società')
+  assert.equal(descriviRiga({tipo: 'triathlonOlimpico'}), 'Triathlon olimpico')
 })

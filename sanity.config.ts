@@ -17,7 +17,16 @@ export default defineConfig({
   plugins: [structureTool({structure}), visionTool({defaultApiVersion: apiVersion})],
   schema: {
     types: schemaTypes,
-    templates: (templates) => templates.filter(({schemaType}) => !singletons.includes(schemaType)),
+    templates: (templates) => [
+      ...templates.filter(({schemaType}) => !singletons.includes(schemaType)),
+      {
+        id: 'granPrixAtleta-stagione',
+        title: 'Scheda atleta della stagione',
+        schemaType: 'granPrixAtleta',
+        parameters: [{name: 'stagioneId', type: 'string'}],
+        value: ({stagioneId}: {stagioneId: string}) => ({stagione: {_type: 'reference', _ref: stagioneId}}),
+      },
+    ],
   },
   document: {
     actions: (input, context) =>

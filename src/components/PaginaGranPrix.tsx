@@ -17,15 +17,13 @@ const categorieBase = [
 
 /** Pagina del Gran Prix per una stagione; senza anno mostra la più recente. */
 export async function PaginaGranPrix({anno}: {anno?: number}) {
-  const [{stagione, classifica, gare, finale, anni}, albo] = await Promise.all([granPrix(anno), leggi<VoceAlbo[]>(qAlboDoro, {}, [])])
+  const [{stagione, classifica, chiusa, anni}, albo] = await Promise.all([granPrix(anno), leggi<VoceAlbo[]>(qAlboDoro, {}, [])])
   if (anno && !stagione) notFound()
 
   const p = {...PARAMETRI_BASE, ...stagione?.parametri}
   const categorie = stagione?.categorie?.length ? stagione.categorie : categorieBase
   const titolo = stagione ? `Gran Prix ${stagione.anno}` : 'Gran Prix'
-  const sotto = finale
-    ? 'Classifica finale della stagione.'
-    : `Un punto per ogni chilometro di gara.${gare ? ` ${gare} gare in classifica.` : ''}`
+  const sotto = chiusa ? 'Classifica finale della stagione.' : 'Un punto per ogni chilometro di gara. Classifica aggiornata dalle gare comunicate.'
   const precedente = anni.find((a) => stagione && a < stagione.anno)
 
   return (
@@ -73,7 +71,7 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
               <li>
                 Triathlon: sprint {p.triathlonSprint}, olimpico {p.triathlonOlimpico}, 70.3 {p.triathlon703}, Ironman {p.ironman}
               </li>
-              <li>Gare di società (gare A): +{p.bonusGaraA} punti, anche a chi organizza</li>
+              <li>Gare di società (gare A): {p.puntiGaraA} punti fissi, anche a chi organizza</li>
               <li>Gare amiche (gare B): punti {p.moltiplicatoreGaraAmica === 2 ? 'raddoppiati' : `× ${p.moltiplicatoreGaraAmica}`}</li>
               <li>
                 Bonus: a {p.bonusOgniGare} gare +{p.bonusPasso}, a {p.bonusOgniGare * 2} altri +{p.bonusPasso * 2}, a {p.bonusOgniGare * 3} altri +{p.bonusPasso * 3} e così via

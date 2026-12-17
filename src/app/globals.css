@@ -524,15 +524,74 @@ summary:focus-visible {
   gap: 10px;
 }
 .classifica__riga {
-  display: flex;
-  align-items: center;
-  gap: 20px;
   background: #fff;
   color: var(--blu-900);
-  padding: 12px 24px;
   border-radius: var(--raggio);
   border: 1px solid var(--bordo);
   border-left: 6px solid var(--bordo);
+}
+.classifica__testa {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.classifica__testa::-webkit-details-marker {
+  display: none;
+}
+.classifica__testa:hover .classifica__freccia {
+  color: var(--azione);
+}
+.classifica__freccia {
+  flex: 0 0 20px;
+  color: var(--grigio-500);
+  transition: transform 0.2s ease;
+}
+.classifica__riga[open] .classifica__freccia {
+  transform: rotate(180deg);
+}
+.classifica__nome .classifica__barra {
+  display: block;
+}
+.classifica__dettaglio {
+  padding: 4px 24px 20px;
+  overflow-x: auto;
+}
+.classifica__dettaglio table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.classifica__dettaglio th,
+.classifica__dettaglio td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--grigio-100);
+  font-weight: 400;
+}
+.classifica__dettaglio thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grigio-600);
+}
+.classifica__dettaglio tbody th {
+  font-weight: 600;
+  color: var(--blu-900);
+}
+.classifica__dettaglio tfoot th,
+.classifica__dettaglio tfoot td {
+  font-weight: 600;
+  color: var(--blu-900);
+  border-bottom: 0;
+}
+.classifica__data {
+  font-weight: 400;
+  color: var(--grigio-600);
+  font-size: 13px;
 }
 .classifica__pos {
   font-size: 52px;
@@ -585,9 +644,12 @@ summary:focus-visible {
   color: var(--bronzo);
 }
 @media (max-width: 560px) {
-  .classifica__riga {
+  .classifica__testa {
     gap: 12px;
     padding: 10px 14px;
+  }
+  .classifica__dettaglio {
+    padding: 4px 8px 14px;
   }
   .classifica__pos {
     font-size: 40px;

@@ -127,7 +127,7 @@ export default async function Home() {
         </div>
         <div className="diviso__testo">
           <div className="diviso__interno">
-            <span className="nastro nastro--bianco">Gran Prix {gp.stagione?.anno ?? ''}{gp.finale ? ' · classifica finale' : ''}</span>
+            <span className="nastro nastro--bianco">Gran Prix {gp.stagione?.anno ?? ''}{gp.chiusa ? ' · classifica finale' : ''}</span>
             <h2 className="display">Un punto per ogni chilometro</h2>
             {podio.length ? (
               <ol style={{listStyle: 'none', margin: '24px 0 0', padding: 0, maxWidth: 520}}>
@@ -149,7 +149,7 @@ export default async function Home() {
               <p style={{margin: '20px 0 0', fontSize: 17}}>La classifica compare appena vengono inserite le prime gare della stagione.</p>
             )}
             <div className="bottoni" style={{marginTop: 30}}>
-              <Link href={gp.finale && gp.stagione && gp.anni[0] !== gp.stagione.anno ? `/gran-prix/${gp.stagione.anno}` : '/gran-prix'} className="bottone bottone--bianco">
+              <Link href={gp.stagione && gp.anni[0] !== gp.stagione.anno ? `/gran-prix/${gp.stagione.anno}` : '/gran-prix'} className="bottone bottone--bianco">
                 Classifica completa
               </Link>
             </div>

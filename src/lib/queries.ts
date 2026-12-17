@@ -1,5 +1,5 @@
 import {defineQuery} from 'next-sanity'
-import type {AtletaGP, Gara, Parametri} from './granprix'
+import type {Parametri} from './granprix'
 
 export type ImmagineSanity = {
   asset?: {_ref: string}
@@ -39,8 +39,8 @@ export type Stagione = {
   anno: number
   parametri?: Parametri
   categorie?: {codice: string; nome: string}[]
+  dataFine?: string
   regolamento?: unknown[]
-  classificaFinale?: {punti: number; gare?: number; categoria?: string; atleta?: AtletaGP | null}[] | null
 }
 
 export type VoceAlbo = {anno: number; uomini?: string; donne?: string}
@@ -68,10 +68,7 @@ export const qSlugArticoli = defineQuery(`*[_type == "articolo" && defined(slug.
 
 export const qAnniGranPrix = defineQuery(`*[_type == "stagioneGranPrix" && defined(anno)] | order(anno desc).anno`)
 
-export const qStagione = defineQuery(`*[_type == "stagioneGranPrix" && anno == $anno][0]{
-  _id, anno, parametri, categorie, regolamento,
-  "classificaFinale": classificaFinale[]{punti, gare, categoria, "atleta": atleta->{_id, cognome, nome, categoriaGranPrix}}
-}`)
+export const qStagione = defineQuery(`*[_type == "stagioneGranPrix" && anno == $anno][0]{_id, anno, dataFine, parametri, categorie, regolamento}`)
 
 export const qAlboDoro = defineQuery(`*[_type == "alboDoroGranPrix"][0].anni | order(anno desc)`)
 
@@ -79,9 +76,10 @@ export const qPaginaSezione = defineQuery(`*[_type == "pagina" && sezione == $se
 
 export const qDocumenti = defineQuery(`*[_type == "documento" && categoria == $categoria] | order(anno desc, titolo asc){_id, titolo, anno, "url": file.asset->url, "estensione": file.asset->extension}`)
 
-export const qGareStagione = defineQuery(`*[_type == "garaGranPrix" && stagione._ref == $stagione]{
-  _id, nome, disciplina, km, garaDiSocieta, garaAmica,
-  partecipanti[]{ruolo, "atleta": atleta->{_id, cognome, nome, categoriaGranPrix}}
+export const qSchedeStagione = defineQuery(`*[_type == "granPrixAtleta" && stagione._ref == $stagione]{
+  _id, categoria,
+  gare[]{_key, gara, data, tipo, km, amica},
+  "atleta": atleta->{_id, cognome, nome, categoriaGranPrix}
 }`)
 
 export const qPaginaGiovanile = defineQuery(`*[_type == "pagina" && sezione == "giovanile"] | order(_updatedAt desc)[0]{titolo, corpo}`)
@@ -90,4 +88,3 @@ export const qNotizieCategoria = defineQuery(`*[_type == "articolo" && categoria
 
 export const qTesserati = defineQuery(`*[_type == "atleta" && attivo != false] | order(cognome asc, nome asc){_id, cognome, nome, categoriaFidal}`)
 
-export type {Gara}

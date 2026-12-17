@@ -15,6 +15,7 @@ Scrivi in italiano, con parole semplici: chi legge i testi del sito e dello Stud
 ## Design
 
 Design approvato in `design/` (vedi `design/README.md` per colori, caratteri, componenti e cosa evitare).
+Guida di stile navigabile su `/styleguide` (src/app/styleguide): solo con `npm run dev`; in produzione risponde 404 (`notFound()` se `NODE_ENV === 'production'`).
 Colori e componenti sono in `src/app/globals.css`. Font in `src/fonts` (niente Google Fonts dal browser).
 
 ## Struttura
@@ -23,6 +24,7 @@ Colori e componenti sono in `src/app/globals.css`. Font in `src/fonts` (niente G
 - `src/components/` testata, menu, piede, copertina delle pagine, card, testo ricco, pagina Gran Prix.
 - `src/lib/` dati e logica: `sanity.ts` (client di sola lettura, `leggi()` non rompe la pagina se Sanity non risponde), `queries.ts`, `granprix.ts` (calcolo puro), `datiGranPrix.ts`, `tesserati.ts`, `fidal.ts`.
 - `src/sanity/schemaTypes/` schemi dello Studio. Singleton: `impostazioniSito`, `alboDoroGranPrix`.
+- Gran Prix in Sanity: `stagioneGranPrix` (date, regolamento, valori dei punti) e `granPrixAtleta` (una scheda per atleta e stagione con le sue gare: nome, data, tipo, km, gara amica). Nello Studio: Gran Prix → Schede atleti per stagione. Punti, bonus e classifica li calcola il sito (`src/lib/granprix.ts`).
 - `scripts/tesserati.ts` aggiorna i tesserati dalla pagina FIDAL della società.
 
 ## Comandi
@@ -36,8 +38,8 @@ Colori e componenti sono in `src/app/globals.css`. Font in `src/fonts` (niente G
 
 - **Privacy**: il dataset gratuito di Sanity è pubblico. Mai date di nascita, numeri di tessera, certificati medici o altri dati personali in Sanity. Gli atleti hanno solo cognome, nome, categoria FIDAL, categoria Gran Prix, anno, attivo. Il codice del documento atleta è `atleta-<cognome>-<nome>` senza anno.
 - **Tesserati**: si mostrano nome e cognome di tutti, come fa la FIDAL. Solo atletica, niente triathlon. Chi non è più tesserato ha `attivo: false` e resta nel Gran Prix.
-- **Gran Prix**: 1 punto per km (fino a ,5 per difetto), triathlon sprint/duathlon 10, olimpico 20, 70.3 50, Ironman 100; gare A (Notturna, Cross sotto le Mura, Triathlon Altotevere) +50 a chi corre e a chi organizza; gare amiche (B) punti raddoppiati; bonus a 10 gare +10, a 20 altri +20, a 30 altri +30 e così via. Categorie: A nati dal 1977, B 1966–1976, C 1965 e prima, D donne. Nessun minimo di gare applicato.
-- La classifica 2026 è quella ufficiale ripresa dal vecchio sito (`classificaFinale` nella stagione 2026): non ricalcolarla. Dal 2027 si calcola dalle gare inserite nello Studio.
+- **Gran Prix**: 1 punto per km (fino a ,5 per difetto), triathlon sprint/duathlon 10, olimpico 20, 70.3 50, Ironman 100; gare A (Notturna, Cross sotto le Mura, Triathlon Altotevere) 50 punti fissi a chi corre e a chi organizza; gare amiche (B) punti raddoppiati; bonus a 10 gare +10, a 20 altri +20, a 30 altri +30 e così via (ogni riga della scheda conta come gara). Categorie: A nati dal 1977, B 1966–1976, C 1965 e prima, D donne. Nessun minimo di gare applicato.
+- La classifica 2026 ufficiale è stata riportata nelle schede atleta (km = punti delle gare, gare A da 50): il calcolo del sito dà gli stessi totali ufficiali. Una sola struttura per tutte le stagioni. La categoria della scheda vale per quella stagione (es. Del Siena in B nel 2026).
 - Niente calendario/eventi: è stato tolto.
 - Mai token o chiavi nel codice o in variabili `NEXT_PUBLIC_`. `SANITY_API_WRITE_TOKEN` in `.env` serve solo a script lanciati a mano; non va su Vercel come variabile pubblica.
 
