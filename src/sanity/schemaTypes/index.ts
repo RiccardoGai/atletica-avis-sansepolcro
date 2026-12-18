@@ -1,25 +1,25 @@
-import {alboDoroGranPrix} from './alboDoroGranPrix'
-import {articolo} from './articolo'
-import {atleta} from './atleta'
-import {documento} from './documento'
-import {galleria} from './galleria'
-import {granPrixAtleta} from './granPrixAtleta'
-import {impostazioniSito} from './impostazioniSito'
-import {pagina} from './pagina'
-import {persona} from './persona'
-import {risultato} from './risultato'
-import {stagioneGranPrix} from './stagioneGranPrix'
+import {articleType} from './article'
+import {athleteType} from './athlete'
+import {downloadType} from './download'
+import {galleryType} from './gallery'
+import {granPrixCardType} from './granPrixCard'
+import {granPrixHallOfFameType} from './granPrixHallOfFame'
+import {granPrixSeasonType} from './granPrixSeason'
+import {pageType} from './page'
+import {personType} from './person'
+import {resultType} from './result'
+import {siteSettingsType} from './siteSettings'
 
 export const schemaTypes = [
-  articolo,
-  risultato,
-  pagina,
-  persona,
-  documento,
-  atleta,
-  galleria,
-  stagioneGranPrix,
-  granPrixAtleta,
-  alboDoroGranPrix,
-  impostazioniSito,
+  articleType,
+  resultType,
+  pageType,
+  personType,
+  downloadType,
+  athleteType,
+  galleryType,
+  granPrixSeasonType,
+  granPrixCardType,
+  granPrixHallOfFameType,
+  siteSettingsType,
 ]

@@ -1,57 +1,63 @@
 @AGENTS.md
 
-# Sito Atletica Avis Sansepolcro
+# Atletica Avis Sansepolcro website
 
-Nuovo sito di Atletica Avis Sansepolcro ASD (atletica leggera, Sansepolcro AR), al posto del vecchio Drupal su www.atleticaavissansepolcro.it/run.
-Scrivi in italiano, con parole semplici: chi legge i testi del sito e dello Studio non è tecnico.
+New website of Atletica Avis Sansepolcro ASD (track and field club, Sansepolcro AR), replacing the old Drupal site at www.atleticaavissansepolcro.it/run.
+
+## Language
+
+- Code (identifiers, file names, CSS classes, comments) and developer docs: English.
+- Everything people read on the site and in the Studio (page text, labels, Studio titles and descriptions, script output): Italian, in plain words, because the readers are not technical. Talk to the user in Italian.
+- Page URLs stay Italian (`/notizie`, `/gran-prix`, `/tesserati`…): their folders under `src/app/(site)/` keep Italian names.
+- Sanity stores Italian type and field names (`articolo`, `titolo`, `cognome`…) and Italian values (race types, categories, sections). They are not renamed: the GROQ queries in `src/lib/queries.ts` alias them to English (`"title": titolo`). Never write an English field name into Sanity.
 
 ## Stack
 
-- Next.js 16 (App Router, `src/`), React 19, TypeScript. Leggi la nota in `AGENTS.md`: questa versione di Next cambia rispetto al solito.
-- Sanity (piano gratuito) come CMS, Studio integrato su `/studio`. Progetto `xmn0962y`, dataset `production`.
-- Hosting previsto: Vercel (piano Hobby). Dominio su Aruba: non toccare i record MX della posta.
-- Budget zero: niente servizi a pagamento.
+- Next.js 16 (App Router, `src/`), React 19, TypeScript. Read the note in `AGENTS.md`: this Next version differs from what you may know.
+- Sanity (free plan) as CMS, Studio embedded at `/studio`. Project `xmn0962y`, dataset `production`.
+- Planned hosting: Vercel (Hobby plan). Domain at Aruba: do not touch the mail MX records.
+- Zero budget: no paid services.
 
 ## Design
 
-Design approvato in `design/` (vedi `design/README.md` per colori, caratteri, componenti e cosa evitare).
-Guida di stile navigabile su `/styleguide` (src/app/styleguide): solo con `npm run dev`; in produzione risponde 404 (`notFound()` se `NODE_ENV === 'production'`).
-Stile con Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts`, niente `tailwind.config`). In `src/app/globals.css`: colori e misure in `@theme` (es. `bg-azione`, `text-blu-900`, `rounded-raggio`, `px-gutter`), poche regole di base e i componenti che si ripetono (`.display`, `.nastro`, `.bottone`, `.scheda`, `.pannello`, `.notizia`, `.classifica`, `.albo`, `.articolo` per il testo che arriva da Sanity). Il resto si scrive con le classi di Tailwind nel JSX, non con `style={{}}`.
-- Niente preflight di Tailwind: lo Studio usa lo stesso layout.
-- Niente `text-sm`, `text-xl`… (tolti dal tema, cambiano l'interlinea): misura esatta, es. `text-[44px]`.
-- Punti di rottura min-width: `xs` 560, `sm` 640, `md` 760, `lg` 860, `xl` 1080, `menu` 1100.
-Font in `src/fonts` (niente Google Fonts dal browser), da next/font come `--font-bebas` e `--font-poppins`.
+Approved design in `design/` (see `design/README.md` for colours, fonts, components and what to avoid).
+Browsable style guide at `/styleguide` (src/app/styleguide): only with `npm run dev`; in production it answers 404 (`notFound()` when `NODE_ENV === 'production'`).
+Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts`, no `tailwind.config`). In `src/app/globals.css`: colours and sizes in `@theme` (e.g. `bg-action`, `text-blue-900`, `rounded-box`, `px-gutter`), a few base rules and the repeated components (`.wrap`, `.display`, `.ribbon`, `.button`, `.tab`, `.panel`, `.news-card`, `.standings`, `.hall-of-fame`, `.rich-text` for text coming from Sanity). Everything else is written with Tailwind classes in the JSX, not with `style={{}}`.
+- No Tailwind preflight: the Studio shares the root layout.
+- No `text-sm`, `text-xl`… (removed from the theme, they change the line height): use the exact size, e.g. `text-[44px]`.
+- Breakpoints (min-width): `xs` 560, `sm` 640, `md` 760, `lg` 860, `xl` 1080, `menu` 1100.
+- Fonts in `src/fonts` (no Google Fonts from the browser), loaded with next/font as `--font-bebas` and `--font-poppins`.
 
-## Struttura
+## Structure
 
-- `src/app/(sito)/` pagine: home, `notizie`, `notizie/[slug]`, `gran-prix`, `gran-prix/[anno]`, `tesserati`, `settore-giovanile`, `tesseramento`.
-- `src/components/` testata, menu, piede, copertina delle pagine, card, testo ricco, pagina Gran Prix.
-- `src/lib/` dati e logica: `sanity.ts` (client di sola lettura, `leggi()` non rompe la pagina se Sanity non risponde), `queries.ts`, `granprix.ts` (calcolo puro), `datiGranPrix.ts`, `tesserati.ts`, `fidal.ts`.
-- `src/sanity/schemaTypes/` schemi dello Studio. Singleton: `impostazioniSito`, `alboDoroGranPrix`.
-- Gran Prix in Sanity: `stagioneGranPrix` (date, regolamento, valori dei punti) e `granPrixAtleta` (una scheda per atleta e stagione con le sue gare: nome, data, tipo, km, gara amica). Nello Studio: Gran Prix → Schede atleti per stagione. Punti, bonus e classifica li calcola il sito (`src/lib/granprix.ts`).
-- `scripts/tesserati.ts` aggiorna i tesserati dalla pagina FIDAL della società.
+- `src/app/(site)/` pages: home, `notizie`, `notizie/[slug]`, `gran-prix`, `gran-prix/[year]`, `tesserati`, `settore-giovanile`, `tesseramento`.
+- `src/components/` `Header`, `Menu`, `Footer`, `PageHero`, `NewsCard`, `RichText`, `SanityPhoto`, `GranPrixPage`.
+- `src/lib/` data and logic: `sanity.ts` (read-only client; `fetchSanity()` does not break the page if Sanity is down), `queries.ts`, `granPrix.ts` (pure scoring), `granPrixData.ts`, `members.ts`, `fidal.ts`, `format.ts`.
+- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`.
+- Gran Prix in Sanity: `stagioneGranPrix` (dates, regulations, point values) and `granPrixAtleta` (one card per athlete and season with their races: name, date, type, km, friendly race). In the Studio: Gran Prix → Schede atleti per stagione. Points, bonus and standings are computed by the site (`src/lib/granPrix.ts`).
+- `scripts/sync-members.ts` updates the members from the club's FIDAL page.
 
-## Comandi
+## Commands
 
 - `npm run dev`, `npm run build`, `npm run lint`
-- `npm test` test di `src/lib` (node --test con strip-types; i test sono `.test.mjs` che importano i `.ts`)
-- `npm run tesserati` prova l'aggiornamento dei tesserati da FIDAL; `npm run tesserati -- --applica` scrive in Sanity
-- Import dati: `npx sanity dataset import file.ndjson production --replace` (usa il login di `npx sanity login`)
+- `npm test` tests for `src/lib` (node --test with strip-types; tests are `.test.mjs` files importing the `.ts` files)
+- `npm run members` dry run of the FIDAL member update; `npm run members:write` writes to Sanity
+- Data import: `npx sanity dataset import file.ndjson production --replace` (uses the `npx sanity login` session)
 
-## Regole importanti
+## Important rules
 
-- **Privacy**: il dataset gratuito di Sanity è pubblico. Mai date di nascita, numeri di tessera, certificati medici o altri dati personali in Sanity. Gli atleti hanno solo cognome, nome, categoria FIDAL, categoria Gran Prix, anno, attivo. Il codice del documento atleta è `atleta-<cognome>-<nome>` senza anno.
-- **Tesserati**: si mostrano nome e cognome di tutti, come fa la FIDAL. Solo atletica, niente triathlon. Chi non è più tesserato ha `attivo: false` e resta nel Gran Prix.
-- **Gran Prix**: 1 punto per km (fino a ,5 per difetto), triathlon sprint/duathlon 10, olimpico 20, 70.3 50, Ironman 100; gare A (Notturna, Cross sotto le Mura, Triathlon Altotevere) 50 punti fissi a chi corre e a chi organizza; gare amiche (B) punti raddoppiati; bonus a 10 gare +10, a 20 altri +20, a 30 altri +30 e così via (ogni riga della scheda conta come gara). Categorie: A nati dal 1977, B 1966–1976, C 1965 e prima, D donne. Nessun minimo di gare applicato.
-- La classifica 2026 ufficiale è stata riportata nelle schede atleta (km = punti delle gare, gare A da 50): il calcolo del sito dà gli stessi totali ufficiali. Una sola struttura per tutte le stagioni. La categoria della scheda vale per quella stagione (es. Del Siena in B nel 2026).
-- Niente calendario/eventi: è stato tolto.
-- Mai token o chiavi nel codice o in variabili `NEXT_PUBLIC_`. `SANITY_API_WRITE_TOKEN` in `.env` serve solo a script lanciati a mano; non va su Vercel come variabile pubblica.
+- **Privacy**: the free Sanity dataset is public. Never put dates of birth, membership numbers, medical certificates or other personal data in Sanity. Athletes only have surname, name, FIDAL category, Gran Prix category, year, active. The athlete document id is `atleta-<surname>-<name>` with no year.
+- **Members**: first and last name of everyone is shown, as FIDAL does. Track and field only, no triathlon. Former members have `attivo: false` and stay in the Gran Prix.
+- **Gran Prix**: 1 point per km (up to ,5 rounds down), sprint triathlon/duathlon 10, olympic 20, 70.3 50, Ironman 100; A races (Notturna, Cross sotto le Mura, Triathlon Altotevere) 50 fixed points for runners and organisers; friendly races (B) points doubled; bonus at 10 races +10, at 20 another +20, at 30 another +30 and so on (every card row counts as a race). Categories: A born 1977 or later, B 1966–1976, C 1965 or earlier, D women. No minimum number of races.
+- The official 2026 standings were copied into the athlete cards (km = race points, A races worth 50): the site's computation gives the same official totals. One structure for all seasons. The card's category applies to that season (e.g. Del Siena in B in 2026).
+- No calendar/events: it was removed.
+- Never put tokens or keys in the code or in `NEXT_PUBLIC_` variables. `SANITY_API_WRITE_TOKEN` in `.env` is only for scripts run by hand; it must not go to Vercel as a public variable.
 
-## Da fare
+## To do
 
-- Settore giovanile: testo (età, giorni, orari, luogo, istruttori, costi) in una Pagina con sezione "Settore giovanile".
-- Consiglio direttivo, Chi siamo: da decidere.
-- Logo definitivo (ora `public/logo.png` è il vecchio).
-- Foto in `public/foto`: verificare consenso e autore.
-- Pubblicazione su Vercel, DNS su Aruba, redirect dai vecchi indirizzi `/run/...`.
-- Vecchio sito: la pagina con i dati personali dei tesserati (nodo 22) va tenuta offline; togliere `flushcache.php` dal server e cambiare la password del database.
+- Youth section: text (ages, days, times, place, coaches, costs) in a Page with section "Settore giovanile".
+- Board, About us: to be decided.
+- Final logo (`public/logo.png` is the old one).
+- Photos in `public/foto`: check consent and author.
+- Publish on Vercel, DNS at Aruba, redirects from the old `/run/...` URLs.
+- Old site: the page with members' personal data (node 22) must stay offline; remove `flushcache.php` from the server and change the database password.

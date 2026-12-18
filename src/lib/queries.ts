@@ -1,90 +1,118 @@
 import {defineQuery} from 'next-sanity'
-import type {Parametri} from './granprix'
+import type {ScoringParams} from './granPrix'
 
-export type ImmagineSanity = {
+/*
+ * Sanity stores Italian type and field names (articolo, titolo, cognome…).
+ * Every query renames them to English ("title": titolo), so the rest of the code only sees English names.
+ * Values stored in Sanity (categories, sections, race types) stay as they are.
+ */
+
+export type SanityImage = {
   asset?: {_ref: string}
   hotspot?: {x: number; y: number}
   crop?: Record<string, number>
   alt?: string
-  didascalia?: string
+  caption?: string
 }
 
-export type ArticoloBreve = {
+export type ArticleSummary = {
   _id: string
-  titolo: string
+  title: string
   slug: string
-  data: string
-  categoria?: string
-  sommario?: string
-  copertina?: ImmagineSanity | null
+  date: string
+  category?: string
+  summary?: string
+  cover?: SanityImage | null
 }
 
-export type Articolo = ArticoloBreve & {
-  corpo?: unknown[]
-  foto?: (ImmagineSanity & {_key: string})[]
+export type Article = ArticleSummary & {
+  body?: unknown[]
+  photos?: (SanityImage & {_key: string})[]
 }
 
-export type Impostazioni = {
-  nomeSocieta?: string
+export type SiteSettings = {
+  clubName?: string
   email?: string
-  telefono?: string
-  impianto?: string
-  social?: {nome: string; url: string}[]
-  linkTriathlon?: string
-  testoHome?: string
+  phone?: string
+  venue?: string
+  social?: {name: string; url: string}[]
+  triathlonUrl?: string
+  homeText?: string
 }
 
-export type Stagione = {
+export type Season = {
   _id: string
-  anno: number
-  parametri?: Parametri
-  categorie?: {codice: string; nome: string}[]
-  dataFine?: string
-  regolamento?: unknown[]
+  year: number
+  params?: ScoringParams
+  categories?: {code: string; name: string}[]
+  endDate?: string
+  rules?: unknown[]
 }
 
-export type VoceAlbo = {anno: number; uomini?: string; donne?: string}
+export type HallOfFameEntry = {year: number; men?: string; women?: string}
 
-export type Documento = {_id: string; titolo: string; anno?: number; url?: string; estensione?: string}
+export type Download = {_id: string; title: string; year?: number; url?: string; extension?: string}
 
-export type AtletaElenco = {
+export type Member = {
   _id: string
-  cognome: string
-  nome: string
-  categoriaFidal?: string
+  lastName: string
+  firstName: string
+  fidalCategory?: string
 }
 
-const campiBreve = `_id, titolo, "slug": slug.current, data, categoria, sommario, copertina`
+export type Page = {title?: string; body?: unknown[]}
 
-export const qImpostazioni = defineQuery(`*[_type == "impostazioniSito"][0]{nomeSocieta, email, telefono, impianto, social, linkTriathlon, testoHome}`)
+/** Rich text with the image caption renamed. */
+const richText = (field: string) => `${field}[]{..., _type == "image" => {"caption": didascalia}}`
 
-export const qUltimeNotizie = defineQuery(`*[_type == "articolo" && defined(slug.current)] | order(data desc)[0...$quante]{${campiBreve}}`)
+const summaryFields = `_id, "title": titolo, "slug": slug.current, "date": data, "category": categoria, "summary": sommario, "cover": copertina`
 
-export const qArticolo = defineQuery(`*[_type == "articolo" && slug.current == $slug][0]{${campiBreve}, corpo, foto}`)
+const pageFields = `"title": titolo, "body": ${richText('corpo')}`
 
-export const qAltreNotizie = defineQuery(`*[_type == "articolo" && defined(slug.current) && slug.current != $slug] | order(data desc)[0...4]{${campiBreve}}`)
+export const qSettings = defineQuery(
+  `*[_type == "impostazioniSito"][0]{"clubName": nomeSocieta, email, "phone": telefono, "venue": impianto, "social": social[]{"name": nome, url}, "triathlonUrl": linkTriathlon, "homeText": testoHome}`,
+)
 
-export const qSlugArticoli = defineQuery(`*[_type == "articolo" && defined(slug.current)] | order(data desc)[0...50].slug.current`)
+export const qLatestNews = defineQuery(`*[_type == "articolo" && defined(slug.current)] | order(data desc)[0...$count]{${summaryFields}}`)
 
-export const qAnniGranPrix = defineQuery(`*[_type == "stagioneGranPrix" && defined(anno)] | order(anno desc).anno`)
+export const qArticle = defineQuery(
+  `*[_type == "articolo" && slug.current == $slug][0]{${summaryFields}, "body": ${richText('corpo')}, "photos": foto[]{..., "caption": didascalia}}`,
+)
 
-export const qStagione = defineQuery(`*[_type == "stagioneGranPrix" && anno == $anno][0]{_id, anno, dataFine, parametri, categorie, regolamento}`)
+export const qOtherNews = defineQuery(`*[_type == "articolo" && defined(slug.current) && slug.current != $slug] | order(data desc)[0...4]{${summaryFields}}`)
 
-export const qAlboDoro = defineQuery(`*[_type == "alboDoroGranPrix"][0].anni | order(anno desc)`)
+export const qArticleSlugs = defineQuery(`*[_type == "articolo" && defined(slug.current)] | order(data desc)[0...50].slug.current`)
 
-export const qPaginaSezione = defineQuery(`*[_type == "pagina" && sezione == $sezione] | order(_updatedAt desc)[0]{titolo, corpo}`)
+export const qGranPrixYears = defineQuery(`*[_type == "stagioneGranPrix" && defined(anno)] | order(anno desc).anno`)
 
-export const qDocumenti = defineQuery(`*[_type == "documento" && categoria == $categoria] | order(anno desc, titolo asc){_id, titolo, anno, "url": file.asset->url, "estensione": file.asset->extension}`)
-
-export const qSchedeStagione = defineQuery(`*[_type == "granPrixAtleta" && stagione._ref == $stagione]{
-  _id, categoria,
-  gare[]{_key, gara, data, tipo, km, amica},
-  "atleta": atleta->{_id, cognome, nome, categoriaGranPrix}
+export const qSeason = defineQuery(`*[_type == "stagioneGranPrix" && anno == $year][0]{
+  _id, "year": anno, "endDate": dataFine,
+  "params": parametri{
+    "sprintTriathlon": triathlonSprint, "olympicTriathlon": triathlonOlimpico, "halfIronman": triathlon703, ironman,
+    "clubRacePoints": puntiGaraA, "friendlyRaceMultiplier": moltiplicatoreGaraAmica, "bonusEvery": bonusOgniGare, "bonusStep": bonusPasso
+  },
+  "categories": categorie[]{"code": codice, "name": nome},
+  "rules": ${richText('regolamento')}
 }`)
 
-export const qPaginaGiovanile = defineQuery(`*[_type == "pagina" && sezione == "giovanile"] | order(_updatedAt desc)[0]{titolo, corpo}`)
+export const qHallOfFame = defineQuery(`*[_type == "alboDoroGranPrix"][0].anni[]{"year": anno, "men": uomini, "women": donne} | order(year desc)`)
 
-export const qNotizieCategoria = defineQuery(`*[_type == "articolo" && categoria == $categoria && defined(slug.current)] | order(data desc)[0...$quante]{${campiBreve}}`)
+export const qPageBySection = defineQuery(`*[_type == "pagina" && sezione == $section] | order(_updatedAt desc)[0]{${pageFields}}`)
 
-export const qTesserati = defineQuery(`*[_type == "atleta" && attivo != false] | order(cognome asc, nome asc){_id, cognome, nome, categoriaFidal}`)
+export const qDownloads = defineQuery(
+  `*[_type == "documento" && categoria == $category] | order(anno desc, titolo asc){_id, "title": titolo, "year": anno, "url": file.asset->url, "extension": file.asset->extension}`,
+)
 
+export const qSeasonCards = defineQuery(`*[_type == "granPrixAtleta" && stagione._ref == $season]{
+  _id, "category": categoria,
+  "races": gare[]{_key, "race": gara, "date": data, "type": tipo, km, "friendly": amica},
+  "athlete": atleta->{_id, "lastName": cognome, "firstName": nome, "gpCategory": categoriaGranPrix}
+}`)
+
+export const qNewsByCategory = defineQuery(
+  `*[_type == "articolo" && categoria == $category && defined(slug.current)] | order(data desc)[0...$count]{${summaryFields}}`,
+)
+
+export const qMembers = defineQuery(
+  `*[_type == "atleta" && attivo != false] | order(cognome asc, nome asc){_id, "lastName": cognome, "firstName": nome, "fidalCategory": categoriaFidal}`,
+)

@@ -1,0 +1,85 @@
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import {NewsCard} from '@/components/NewsCard'
+import {PageHero} from '@/components/PageHero'
+import {RichText} from '@/components/RichText'
+import {qNewsByCategory, qPageBySection, qSettings, type ArticleSummary, type Page, type SiteSettings} from '@/lib/queries'
+import {fetchSanity} from '@/lib/sanity'
+
+export const revalidate = 300
+
+export const metadata: Metadata = {
+  title: 'Settore giovanile',
+  description: 'Atletica leggera per ragazze e ragazzi a Sansepolcro: corsa, salti e lanci con gli istruttori dell’Atletica Avis.',
+}
+
+export default async function YouthPage() {
+  const [page, news, settings] = await Promise.all([
+    fetchSanity<Page | null>(qPageBySection, {section: 'giovanile'}, null),
+    fetchSanity<ArticleSummary[]>(qNewsByCategory, {category: 'giovanile', count: 3}, []),
+    fetchSanity<SiteSettings | null>(qSettings, {}, null),
+  ])
+
+  return (
+    <>
+      <PageHero
+        breadcrumbs={[{href: '/', label: 'Home'}, {label: 'Settore giovanile'}]}
+        title={page?.title || 'Settore giovanile'}
+        subtitle="Corsa, salti e lanci per ragazze e ragazzi, con gli istruttori della società."
+        photo="/foto/giovanile.jpg"
+      />
+      <div className="wrap flex flex-wrap gap-12 pt-14">
+        <article className="rich-text min-w-0 flex-[1_1_640px] max-w-190">
+          {page?.body?.length ? (
+            <RichText value={page.body} />
+          ) : (
+            <>
+              <p className="lead">L’atletica è il primo sport: si corre, si salta, si lancia, si gioca insieme.</p>
+              <p>
+                Il settore giovanile dell’Atletica Avis Sansepolcro accoglie ragazze e ragazzi che vogliono provare l’atletica leggera, con
+                allenamenti di gruppo e le prime gare. Scrivici per sapere età, giorni e orari della stagione.
+              </p>
+            </>
+          )}
+        </article>
+        <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:max-w-95">
+          <div className="panel panel--blue">
+            <span className="ribbon ribbon--white">Info</span>
+            <h2 className="display mt-3.5 mb-2.5 text-[44px]">Vuoi provare?</h2>
+            <p className="m-0">Contattaci per una prova e per l’iscrizione.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {settings?.email ? (
+                <a href={`mailto:${settings.email}`} className="button button--white">
+                  Scrivici
+                </a>
+              ) : (
+                <Link href="/#iscriviti" className="button button--white">
+                  Contatti
+                </Link>
+              )}
+            </div>
+            {settings?.phone ? <p className="mt-3.5 mb-0">Oppure chiama il {settings.phone}</p> : null}
+          </div>
+        </aside>
+      </div>
+      {news.length ? (
+        <section className="section wrap">
+          <div className="mb-8.5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="ribbon">Notizie</span>
+              <h2 className="display section__title">Dal settore giovanile</h2>
+            </div>
+            <Link href="/notizie" className="button button--outline">
+              Tutte le notizie
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3">
+            {news.map((a) => (
+              <NewsCard key={a._id} article={a} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </>
+  )
+}

@@ -1,207 +1,210 @@
-/* Guida di stile: pagina interna, visibile solo con `next dev`. */
-.pagina {
-  background: #fff;
-  color: var(--color-testo);
-  font-family: var(--font-sans), sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-}
-.testata {
-  background: var(--color-blu-600);
-  color: #fff;
-  padding: 56px var(--spacing-gutter) 48px;
-}
-.testata h1 {
-  color: #fff;
-  font-size: clamp(64px, 9vw, 120px);
-  margin: 8px 0 0;
-}
-.testata p {
-  margin: 10px 0 0;
-  max-width: 720px;
-  font-size: 18px;
-}
-.marchio {
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-.avviso {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 4px 12px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.16);
-  font-size: 13px;
-  font-weight: 600;
-}
-.corpo {
-  max-width: var(--container-contenuto);
-  margin: 0 auto;
-  padding: 8px var(--spacing-gutter) 72px;
-}
-.sezione {
-  margin-top: 56px;
-}
-.sezione h2 {
-  margin: 0;
-  font-size: 44px;
-}
-.nota {
-  margin: 4px 0 18px;
-  color: var(--color-grigio-600);
-}
-.griglia6 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 16px;
-}
-.griglia4 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-}
-.scala {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 8px;
-}
-.colore {
-  border: 1px solid var(--color-bordo);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.colore__campione {
-  height: 150px;
-  padding: 14px;
-  display: flex;
-  align-items: flex-end;
-  font-size: 30px;
-}
-.colore__info {
-  padding: 12px 14px 16px;
-}
-.colore__info p {
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.codice {
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 14px;
-  color: #151c25;
-}
-.piccolo {
-  font-size: 12px;
-  color: var(--color-grigio-500);
-}
-.tassello {
-  height: 110px;
-  border-radius: 6px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  display: flex;
-  align-items: flex-end;
-  padding: 10px;
-  font-weight: 600;
-  font-size: 14px;
-}
-.barra {
-  display: flex;
-  height: 64px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--color-bordo);
-  font-weight: 600;
-  font-size: 14px;
-}
-.barra > div {
-  display: flex;
-  align-items: center;
-  padding-left: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.servizio {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.servizio > span {
-  flex: 0 0 56px;
-  height: 56px;
-  border-radius: 50%;
-}
-.coppia {
-  border: 1px solid var(--color-bordo);
-  border-radius: 8px;
-  padding: 18px 18px 16px;
-}
-.coppia .display {
-  color: inherit;
-  font-size: 34px;
-}
-.due {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 40px;
-  align-items: start;
-}
-.tre {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 28px;
-  align-items: start;
-}
-.riga {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  border-bottom: 1px solid var(--color-bordo);
-  padding: 10px 0;
-  overflow: hidden;
-}
-.riga > span:first-child {
-  flex: 0 0 96px;
-  font-size: 13px;
-  color: var(--color-grigio-500);
-}
-.voce {
-  border-bottom: 1px solid var(--color-bordo);
-  padding: 12px 0;
-}
-.pannello {
-  background: var(--color-blu-50);
-  border-radius: 8px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: flex-start;
-}
-.fila {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.tag {
-  padding: 3px 12px;
-  border-radius: 3px;
-  background: var(--color-blu-100);
-  color: var(--color-blu-900);
-  font-weight: 600;
-  font-size: 13px;
-}
-.regole {
-  border-radius: 8px;
-  padding: 24px 28px;
-}
-.regole h3 {
-  margin: 0 0 8px;
-  font-size: 32px;
-}
-.regole ul {
-  margin: 0;
-  padding-left: 20px;
-  line-height: 1.9;
+/* Style guide: internal page, only visible with `next dev`.
+   In the "components" layer, so Tailwind classes on the same element win. */
+@layer components {
+  .page {
+    background: #fff;
+    color: var(--color-body);
+    font-family: var(--font-sans), sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .header {
+    background: var(--color-blue-600);
+    color: #fff;
+    padding: 56px var(--spacing-gutter) 48px;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: clamp(64px, 9vw, 120px);
+    margin: 8px 0 0;
+  }
+  .header p {
+    margin: 10px 0 0;
+    max-width: 720px;
+    font-size: 18px;
+  }
+  .brand {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .notice {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 4px 12px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .body {
+    max-width: var(--container-content);
+    margin: 0 auto;
+    padding: 8px var(--spacing-gutter) 72px;
+  }
+  .section {
+    margin-top: 56px;
+  }
+  .section h2 {
+    margin: 0;
+    font-size: 44px;
+  }
+  .note {
+    margin: 4px 0 18px;
+    color: var(--color-gray-600);
+  }
+  .grid6 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+  }
+  .swatch {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .swatch__sample {
+    height: 150px;
+    padding: 14px;
+    display: flex;
+    align-items: flex-end;
+    font-size: 30px;
+  }
+  .swatch__info {
+    padding: 12px 14px 16px;
+  }
+  .swatch__info p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .code {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 14px;
+    color: #151c25;
+  }
+  .small {
+    font-size: 12px;
+    color: var(--color-gray-500);
+  }
+  .chip {
+    height: 110px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .bar {
+    display: flex;
+    height: 64px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .bar > div {
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .service {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .service > span {
+    flex: 0 0 56px;
+    height: 56px;
+    border-radius: 50%;
+  }
+  .pair {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    padding: 18px 18px 16px;
+  }
+  .pair .display {
+    color: inherit;
+    font-size: 34px;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    align-items: start;
+  }
+  .three {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    border-bottom: 1px solid var(--color-line);
+    padding: 10px 0;
+    overflow: hidden;
+  }
+  .row > span:first-child {
+    flex: 0 0 96px;
+    font-size: 13px;
+    color: var(--color-gray-500);
+  }
+  .item {
+    border-bottom: 1px solid var(--color-line);
+    padding: 12px 0;
+  }
+  .panel {
+    background: var(--color-blue-50);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .inline {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    padding: 3px 12px;
+    border-radius: 3px;
+    background: var(--color-blue-100);
+    color: var(--color-blue-900);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .rules {
+    border-radius: 8px;
+    padding: 24px 28px;
+  }
+  .rules h3 {
+    margin: 0 0 8px;
+    font-size: 32px;
+  }
+  .rules ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.9;
+  }
 }

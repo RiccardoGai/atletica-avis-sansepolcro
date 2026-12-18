@@ -1,65 +1,65 @@
-/* Guida di stile Atletica Avis Sansepolcro.
-   Bianco e blu come la maglia e come il sito del Triathlon Altotevere.
-   Il rosso Avis resta solo nel logo e negli avvisi.
+/* Atletica Avis Sansepolcro style guide.
+   White and blue like the club shirt and the Triathlon Altotevere website.
+   Avis red is only for the logo and alerts.
 
-   Tailwind CSS v4, senza il reset "preflight": lo Studio di Sanity usa lo stesso layout
-   e non va toccato. Qui ci sono solo i colori (@theme), poche regole di base e i
-   componenti che si ripetono; il resto si scrive con le classi di Tailwind nel JSX. */
+   Tailwind CSS v4, without the "preflight" reset: the Sanity Studio shares this layout
+   and must not change. This file only holds the colours (@theme), a few base rules and
+   the components that repeat; everything else is written with Tailwind classes in the JSX. */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @theme static {
-  /* Solo i colori del sito: niente palette standard di Tailwind. */
+  /* Only the site colours: no default Tailwind palette. */
   --color-*: initial;
   --color-white: #ffffff;
 
-  --color-blu-50: #eef4fd;
-  --color-blu-100: #d8e6fa;
-  --color-blu-200: #b0ccf4;
-  --color-blu-300: #7faaea;
-  --color-blu-400: #3c78d2; /* azzurro maglia: grafica, barre, numeri grandi */
-  --color-blu-500: #1f63cc;
-  --color-blu-600: #004dbf; /* blu Altotevere: bottoni, link, fasce */
-  --color-blu-700: #00378c;
-  --color-blu-800: #062b6b;
-  --color-blu-900: #0b1f4a; /* blu notte: titoli */
+  --color-blue-50: #eef4fd;
+  --color-blue-100: #d8e6fa;
+  --color-blue-200: #b0ccf4;
+  --color-blue-300: #7faaea;
+  --color-blue-400: #3c78d2; /* shirt blue: graphics, bars, big numbers */
+  --color-blue-500: #1f63cc;
+  --color-blue-600: #004dbf; /* Altotevere blue: buttons, links, bands */
+  --color-blue-700: #00378c;
+  --color-blue-800: #062b6b;
+  --color-blue-900: #0b1f4a; /* night blue: headings */
 
-  --color-grigio-0: #ffffff;
-  --color-grigio-50: #f6f8fb;
-  --color-grigio-100: #edf1f6;
-  --color-grigio-200: #dce3ec;
-  --color-grigio-300: #c2ccd8;
-  --color-grigio-400: #93a1b3;
-  --color-grigio-500: #6a7a8f;
-  --color-grigio-600: #4e5d71;
-  --color-grigio-700: #394657;
+  --color-gray-0: #ffffff;
+  --color-gray-50: #f6f8fb;
+  --color-gray-100: #edf1f6;
+  --color-gray-200: #dce3ec;
+  --color-gray-300: #c2ccd8;
+  --color-gray-400: #93a1b3;
+  --color-gray-500: #6a7a8f;
+  --color-gray-600: #4e5d71;
+  --color-gray-700: #394657;
 
-  --color-rosso-avis: #e00018;
-  --color-oro: #9a7200;
-  --color-oro-bordo: #d9a21b;
-  --color-argento: #6a7a8f;
-  --color-argento-bordo: #9aa6b2;
-  --color-bronzo: #b86e3c;
-  --color-verde: #1e8c4b;
+  --color-avis-red: #e00018;
+  --color-gold: #9a7200;
+  --color-gold-border: #d9a21b;
+  --color-silver: #6a7a8f;
+  --color-silver-border: #9aa6b2;
+  --color-bronze: #b86e3c;
+  --color-green: #1e8c4b;
 
-  /* Nomi per ruolo: usare questi quando possibile. */
-  --color-testo: var(--color-grigio-700);
-  --color-titoli: var(--color-blu-900);
-  --color-azione: var(--color-blu-600);
-  --color-azione-hover: var(--color-blu-700);
-  --color-bordo: var(--color-grigio-200);
-  --color-fondo: var(--color-grigio-50);
+  /* Names by role: prefer these. */
+  --color-body: var(--color-gray-700);
+  --color-heading: var(--color-blue-900);
+  --color-action: var(--color-blue-600);
+  --color-action-hover: var(--color-blue-700);
+  --color-line: var(--color-gray-200);
+  --color-page: var(--color-gray-50);
 
-  /* Niente misure di testo standard (text-sm, text-xl…): cambiano anche l'interlinea.
-     Si usa la misura esatta, es. text-[44px]. */
+  /* No default text sizes (text-sm, text-xl…): they also change the line height.
+     Use the exact size, e.g. text-[44px]. */
   --text-*: initial;
 
-  --radius-raggio: 4px;
-  --container-contenuto: 1280px;
+  --radius-box: 4px;
+  --container-content: 1280px;
   --spacing-gutter: clamp(16px, 4vw, 32px);
 
-  /* Punti di rottura del design (min-width): xs 560, sm 640, md 760, lg 860, xl 1080, menu 1100. */
+  /* Design breakpoints (min-width): xs 560, sm 640, md 760, lg 860, xl 1080, menu 1100. */
   --breakpoint-*: initial;
   --breakpoint-xs: 35rem;
   --breakpoint-sm: 40rem;
@@ -69,7 +69,7 @@
   --breakpoint-menu: 68.75rem;
 }
 
-/* I font arrivano da next/font (src/app/layout.tsx) come --font-bebas e --font-poppins. */
+/* Fonts come from next/font (src/app/layout.tsx) as --font-bebas and --font-poppins. */
 @theme inline {
   --font-display: var(--font-bebas), 'Arial Narrow', Impact, sans-serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
@@ -88,8 +88,8 @@
 
   body {
     margin: 0;
-    background: var(--color-fondo);
-    color: var(--color-testo);
+    background: var(--color-page);
+    color: var(--color-body);
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.7;
@@ -109,7 +109,7 @@
   button:focus-visible,
   input:focus-visible,
   summary:focus-visible {
-    outline: 3px solid var(--color-blu-400);
+    outline: 3px solid var(--color-blue-400);
     outline-offset: 3px;
   }
 
@@ -123,36 +123,36 @@
   }
 }
 
-/* Componenti che si ripetono in più pagine. Stanno nel livello "components",
-   quindi una classe di Tailwind sullo stesso elemento vince sempre. */
+/* Components used on several pages. They live in the "components" layer,
+   so a Tailwind class on the same element always wins. */
 @layer components {
-  .contenitore {
-    max-width: var(--container-contenuto);
+  .wrap {
+    max-width: var(--container-content);
     margin: 0 auto;
     padding: 0 var(--spacing-gutter);
   }
 
-  /* Titoli: Bebas Neue, sempre maiuscolo */
+  /* Headings: Bebas Neue, always uppercase */
   .display {
     font-family: var(--font-display);
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.01em;
     line-height: 0.98;
-    color: var(--color-titoli);
+    color: var(--color-heading);
     margin: 0;
   }
 
-  .occhiello {
+  .eyebrow {
     font-weight: 600;
     font-size: 13px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-grigio-600);
+    color: var(--color-gray-600);
   }
 
-  /* Nastro con le punte a coda di rondine */
-  .nastro {
+  /* Ribbon with swallow-tail ends */
+  .ribbon {
     display: inline-block;
     padding: 7px 22px;
     font-weight: 600;
@@ -160,19 +160,19 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #fff;
-    background: var(--color-azione);
+    background: var(--color-action);
     clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%);
   }
-  .nastro--notte {
-    background: var(--color-blu-900);
+  .ribbon--night {
+    background: var(--color-blue-900);
   }
-  .nastro--bianco {
+  .ribbon--white {
     background: #fff;
-    color: var(--color-blu-900);
+    color: var(--color-blue-900);
   }
 
-  /* Bottoni */
-  .bottone {
+  /* Buttons */
+  .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -188,41 +188,41 @@
     cursor: pointer;
     transition: background-color 0.15s ease;
   }
-  .bottone--pieno {
-    background: var(--color-azione);
+  .button--solid {
+    background: var(--color-action);
     color: #fff;
   }
-  .bottone--pieno:hover {
-    background: var(--color-azione-hover);
+  .button--solid:hover {
+    background: var(--color-action-hover);
   }
-  .bottone--bordo {
+  .button--outline {
     background: #fff;
-    color: var(--color-blu-900);
-    border-color: var(--color-blu-900);
+    color: var(--color-blue-900);
+    border-color: var(--color-blue-900);
   }
-  .bottone--bordo:hover {
-    background: var(--color-blu-50);
+  .button--outline:hover {
+    background: var(--color-blue-50);
   }
-  .bottone--bianco {
+  .button--white {
     background: #fff;
-    color: var(--color-blu-900);
+    color: var(--color-blue-900);
   }
-  .bottone--trasparente {
+  .button--ghost {
     background: transparent;
     color: #fff;
     border-color: #fff;
   }
 
-  /* Scheda per scegliere (classifiche, gruppi, stagioni) */
-  .scheda {
+  /* Tab to choose between options (standings, groups, seasons) */
+  .tab {
     display: inline-flex;
     align-items: center;
     min-height: 46px;
     padding: 0 22px;
     border-radius: 3px;
-    border: 2px solid var(--color-azione);
+    border: 2px solid var(--color-action);
     background: #fff;
-    color: var(--color-azione);
+    color: var(--color-action);
     font: inherit;
     font-weight: 600;
     font-size: 13px;
@@ -230,112 +230,112 @@
     text-transform: uppercase;
     cursor: pointer;
   }
-  .scheda[aria-pressed='true'],
-  .scheda[aria-current='page'] {
-    background: var(--color-azione);
+  .tab[aria-pressed='true'],
+  .tab[aria-current='page'] {
+    background: var(--color-action);
     color: #fff;
   }
 
-  /* Sezioni */
-  .sezione {
+  /* Sections */
+  .section {
     padding-top: clamp(64px, 8vw, 96px);
   }
-  .sezione__titolo {
+  .section__title {
     font-size: clamp(40px, 5vw, 56px);
     margin-top: 14px;
   }
 
-  .pannello {
+  .panel {
     background: #fff;
     padding: 28px 30px 32px;
-    border-radius: var(--radius-raggio);
-    border-top: 5px solid var(--color-azione);
+    border-radius: var(--radius-box);
+    border-top: 5px solid var(--color-action);
   }
-  .pannello--blu {
-    background: var(--color-azione);
+  .panel--blue {
+    background: var(--color-action);
     color: #fff;
     border-top: 0;
   }
-  .pannello--blu .display {
+  .panel--blue .display {
     color: #fff;
   }
 
-  .vuoto {
+  .empty-state {
     margin-top: 20px;
     padding: 36px;
-    border: 2px dashed var(--color-grigio-400);
-    border-radius: var(--radius-raggio);
+    border: 2px dashed var(--color-gray-400);
+    border-radius: var(--radius-box);
     text-align: center;
   }
 
-  /* Campo di ricerca */
-  .cerca {
+  /* Search field */
+  .search-input {
     font: inherit;
     font-size: 17px;
     padding: 0 18px;
     height: 54px;
-    border: 2px solid var(--color-azione);
+    border: 2px solid var(--color-action);
     border-radius: 3px;
     background: #fff;
-    color: var(--color-testo);
+    color: var(--color-body);
     width: 100%;
   }
-  .etichetta {
+  .field-label {
     display: block;
     font-weight: 600;
     font-size: 13px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-bottom: 6px;
-    color: var(--color-blu-900);
+    color: var(--color-blue-900);
   }
 
-  /* Card notizia */
-  .notizia {
+  /* News card */
+  .news-card {
     display: block;
     background: #fff;
-    border-radius: var(--radius-raggio);
+    border-radius: var(--radius-box);
     overflow: hidden;
-    border: 1px solid var(--color-bordo);
+    border: 1px solid var(--color-line);
   }
-  .notizia:hover {
-    border-color: var(--color-azione);
+  .news-card:hover {
+    border-color: var(--color-action);
   }
-  .notizia__foto {
+  .news-card__photo {
     position: relative;
     aspect-ratio: 16 / 10;
-    background: var(--color-blu-100);
+    background: var(--color-blue-100);
     overflow: hidden;
   }
-  .notizia__foto img {
+  .news-card__photo img {
     object-fit: cover;
     transition: transform 0.6s ease;
   }
-  .notizia:hover .notizia__foto img {
+  .news-card:hover .news-card__photo img {
     transform: scale(1.04);
   }
-  .notizia__testo {
+  .news-card__body {
     padding: 20px 22px 26px;
   }
-  .notizia__data {
+  .news-card__date {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-azione);
+    color: var(--color-action);
   }
-  .notizia h3 {
+  .news-card h3 {
     font-size: 34px;
     margin-top: 8px;
   }
-  .notizia__sommario {
+  .news-card__summary {
     margin: 8px 0 0;
     font-size: 15px;
     line-height: 1.55;
   }
 
-  /* Classifica del Gran Prix: una riga apribile per atleta */
-  .classifica {
+  /* Gran Prix standings: one expandable row per athlete */
+  .standings {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -343,14 +343,14 @@
     margin: 0;
     padding: 0;
   }
-  .classifica__riga {
+  .standings__row {
     background: #fff;
-    color: var(--color-blu-900);
-    border-radius: var(--radius-raggio);
-    border: 1px solid var(--color-bordo);
-    border-left: 6px solid var(--color-bordo);
+    color: var(--color-blue-900);
+    border-radius: var(--radius-box);
+    border: 1px solid var(--color-line);
+    border-left: 6px solid var(--color-line);
   }
-  .classifica__testa {
+  .standings__head {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -358,201 +358,201 @@
     cursor: pointer;
     list-style: none;
   }
-  .classifica__testa::-webkit-details-marker {
+  .standings__head::-webkit-details-marker {
     display: none;
   }
-  .classifica__testa:hover .classifica__freccia {
-    color: var(--color-azione);
+  .standings__head:hover .standings__arrow {
+    color: var(--color-action);
   }
-  .classifica__freccia {
+  .standings__arrow {
     flex: 0 0 20px;
-    color: var(--color-grigio-500);
+    color: var(--color-gray-500);
     transition: transform 0.2s ease;
   }
-  .classifica__riga[open] .classifica__freccia {
+  .standings__row[open] .standings__arrow {
     transform: rotate(180deg);
   }
-  .classifica__pos {
+  .standings__pos {
     font-size: 52px;
     width: 52px;
-    color: var(--color-azione);
+    color: var(--color-action);
   }
-  .classifica__nome {
+  .standings__name {
     flex: 1;
     min-width: 0;
   }
-  .classifica__nome .display {
+  .standings__name .display {
     display: block;
     font-size: 38px;
   }
-  .classifica__gare {
+  .standings__races {
     font-size: 13px;
-    color: var(--color-grigio-600);
+    color: var(--color-gray-600);
   }
-  .classifica__barra {
+  .standings__bar {
     display: block;
     height: 6px;
-    background: var(--color-grigio-100);
+    background: var(--color-gray-100);
     margin-top: 4px;
   }
-  .classifica__barra span {
+  .standings__bar span {
     display: block;
     height: 100%;
-    background: var(--color-blu-400);
+    background: var(--color-blue-400);
   }
-  .classifica__punti {
+  .standings__points {
     font-size: 46px;
   }
-  .classifica__riga--1 {
-    border-left-color: var(--color-oro-bordo);
+  .standings__row--1 {
+    border-left-color: var(--color-gold-border);
   }
-  .classifica__riga--1 .classifica__pos {
-    color: var(--color-oro);
+  .standings__row--1 .standings__pos {
+    color: var(--color-gold);
   }
-  .classifica__riga--1 .classifica__barra span {
-    background: var(--color-azione);
+  .standings__row--1 .standings__bar span {
+    background: var(--color-action);
   }
-  .classifica__riga--2 {
-    border-left-color: var(--color-argento-bordo);
+  .standings__row--2 {
+    border-left-color: var(--color-silver-border);
   }
-  .classifica__riga--2 .classifica__pos {
-    color: var(--color-argento);
+  .standings__row--2 .standings__pos {
+    color: var(--color-silver);
   }
-  .classifica__riga--3 {
-    border-left-color: var(--color-bronzo);
+  .standings__row--3 {
+    border-left-color: var(--color-bronze);
   }
-  .classifica__riga--3 .classifica__pos {
-    color: var(--color-bronzo);
+  .standings__row--3 .standings__pos {
+    color: var(--color-bronze);
   }
-  .classifica__dettaglio {
+  .standings__details {
     padding: 4px 24px 20px;
     overflow-x: auto;
   }
-  .classifica__dettaglio table {
+  .standings__details table {
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
   }
-  .classifica__dettaglio th,
-  .classifica__dettaglio td {
+  .standings__details th,
+  .standings__details td {
     text-align: left;
     padding: 8px 10px;
-    border-bottom: 1px solid var(--color-grigio-100);
+    border-bottom: 1px solid var(--color-gray-100);
     font-weight: 400;
   }
-  .classifica__dettaglio thead th {
+  .standings__details thead th {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-grigio-600);
+    color: var(--color-gray-600);
   }
-  .classifica__dettaglio tbody th {
+  .standings__details tbody th {
     font-weight: 600;
-    color: var(--color-blu-900);
+    color: var(--color-blue-900);
   }
-  .classifica__dettaglio tfoot th,
-  .classifica__dettaglio tfoot td {
+  .standings__details tfoot th,
+  .standings__details tfoot td {
     font-weight: 600;
-    color: var(--color-blu-900);
+    color: var(--color-blue-900);
     border-bottom: 0;
   }
-  .classifica__data {
+  .standings__date {
     font-weight: 400;
-    color: var(--color-grigio-600);
+    color: var(--color-gray-600);
     font-size: 13px;
   }
   @media (max-width: 560px) {
-    .classifica__testa {
+    .standings__head {
       gap: 12px;
       padding: 10px 14px;
     }
-    .classifica__dettaglio {
+    .standings__details {
       padding: 4px 8px 14px;
     }
-    .classifica__pos {
+    .standings__pos {
       font-size: 40px;
       width: 36px;
     }
-    .classifica__nome .display {
+    .standings__name .display {
       font-size: 30px;
     }
-    .classifica__punti {
+    .standings__points {
       font-size: 36px;
     }
   }
 
-  /* Albo d'oro */
-  .albo {
+  /* Hall of fame */
+  .hall-of-fame {
     width: 100%;
     border-collapse: collapse;
     min-width: 480px;
   }
-  .albo th,
-  .albo td {
+  .hall-of-fame th,
+  .hall-of-fame td {
     text-align: left;
     padding: 12px 20px;
-    border-bottom: 1px solid var(--color-grigio-100);
+    border-bottom: 1px solid var(--color-gray-100);
   }
-  .albo thead th {
+  .hall-of-fame thead th {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-grigio-600);
+    color: var(--color-gray-600);
   }
-  .albo tbody th {
+  .hall-of-fame tbody th {
     font-size: 30px;
-    color: var(--color-azione);
+    color: var(--color-action);
     width: 100px;
   }
-  .albo td {
+  .hall-of-fame td {
     font-weight: 500;
-    color: var(--color-blu-900);
+    color: var(--color-blue-900);
   }
 
-  /* Testo scritto nello Studio (articoli, pagine, regolamento):
-     l'HTML arriva da Sanity, quindi lo stile va per elemento. */
-  .articolo {
+  /* Text written in the Studio (articles, pages, regulations):
+     the HTML comes from Sanity, so it is styled per element. */
+  .rich-text {
     font-size: 18px;
   }
-  .articolo h2,
-  .articolo h3 {
+  .rich-text h2,
+  .rich-text h3 {
     font-family: var(--font-display);
     font-weight: 400;
     text-transform: uppercase;
-    color: var(--color-titoli);
+    color: var(--color-heading);
     line-height: 1;
   }
-  .articolo h2 {
+  .rich-text h2 {
     font-size: 44px;
     margin: 40px 0 0;
   }
-  .articolo h3 {
+  .rich-text h3 {
     font-size: 32px;
     margin: 32px 0 0;
   }
-  .articolo p {
+  .rich-text p {
     margin: 14px 0 0;
   }
-  .articolo a {
-    color: var(--color-azione);
+  .rich-text a {
+    color: var(--color-action);
     text-decoration: underline;
   }
-  .articolo figure {
+  .rich-text figure {
     margin: 32px 0 0;
   }
-  .articolo figcaption,
-  .didascalia {
+  .rich-text figcaption,
+  .caption {
     font-size: 13px;
-    color: var(--color-grigio-600);
+    color: var(--color-gray-600);
     margin-top: 8px;
   }
-  .attacco {
+  .lead {
     margin: 0;
     font-size: 22px;
     line-height: 1.6;
     font-weight: 500;
-    color: var(--color-titoli);
+    color: var(--color-heading);
   }
 }

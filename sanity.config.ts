@@ -5,7 +5,7 @@ import {schemaTypes} from './src/sanity/schemaTypes'
 import {structure} from './src/sanity/structure'
 import {apiVersion, dataset, projectId} from './src/sanity/env'
 
-// Documenti che esistono una sola volta e non si possono creare dal menu "Nuovo".
+// Documents that exist only once and cannot be created from the "New" menu.
 const singletons = ['impostazioniSito', 'alboDoroGranPrix']
 
 export default defineConfig({
@@ -20,11 +20,11 @@ export default defineConfig({
     templates: (templates) => [
       ...templates.filter(({schemaType}) => !singletons.includes(schemaType)),
       {
-        id: 'granPrixAtleta-stagione',
+        id: 'granPrixCard-season',
         title: 'Scheda atleta della stagione',
         schemaType: 'granPrixAtleta',
-        parameters: [{name: 'stagioneId', type: 'string'}],
-        value: ({stagioneId}: {stagioneId: string}) => ({stagione: {_type: 'reference', _ref: stagioneId}}),
+        parameters: [{name: 'seasonId', type: 'string'}],
+        value: ({seasonId}: {seasonId: string}) => ({stagione: {_type: 'reference', _ref: seasonId}}),
       },
     ],
   },

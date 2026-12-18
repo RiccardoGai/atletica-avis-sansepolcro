@@ -1,22 +1,22 @@
 import {createClient} from 'next-sanity'
 import {apiVersion, dataset, projectId} from '@/sanity/env'
 
-/** Client di sola lettura. Il dataset è pubblico: nessun token qui. */
+/** Read-only client. The dataset is public: no token here. */
 export const client = createClient({projectId, dataset, apiVersion, useCdn: true, perspective: 'published'})
 
-/** Ogni quanti secondi il sito rilegge i contenuti da Sanity. */
-export const AGGIORNAMENTO = 300
+/** How often (seconds) the site re-reads content from Sanity. */
+export const REVALIDATE_SECONDS = 300
 
 /**
- * Legge da Sanity. Se Sanity non risponde restituisce `vuoto`,
- * così la pagina si vede lo stesso e si aggiorna al giro dopo.
+ * Reads from Sanity. If Sanity does not answer it returns `fallback`,
+ * so the page still renders and refreshes on the next round.
  */
-export async function leggi<T>(query: string, params: Record<string, unknown>, vuoto: T): Promise<T> {
+export async function fetchSanity<T>(query: string, params: Record<string, unknown>, fallback: T): Promise<T> {
   try {
-    const dati = await client.fetch<T>(query, params, {next: {revalidate: AGGIORNAMENTO}})
-    return dati ?? vuoto
-  } catch (errore) {
-    console.error('Sanity non risponde:', errore instanceof Error ? errore.message : errore)
-    return vuoto
+    const data = await client.fetch<T>(query, params, {next: {revalidate: REVALIDATE_SECONDS}})
+    return data ?? fallback
+  } catch (error) {
+    console.error('Sanity is not responding:', error instanceof Error ? error.message : error)
+    return fallback
   }
 }

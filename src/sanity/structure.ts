@@ -1,5 +1,6 @@
 import type {StructureResolver} from 'sanity/structure'
 
+/** Types reached through their own menu entries above, so they are left out of the generic list. */
 const hidden = ['impostazioniSito', 'alboDoroGranPrix', 'stagioneGranPrix', 'granPrixAtleta']
 
 export const structure: StructureResolver = (S) =>
@@ -23,14 +24,14 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList('stagioneGranPrix')
                     .title('Scegli la stagione')
-                    .child((stagioneId) =>
+                    .child((seasonId) =>
                       S.documentList()
                         .title('Schede atleti')
                         .schemaType('granPrixAtleta')
-                        .filter('_type == "granPrixAtleta" && stagione._ref == $stagione')
-                        .params({stagione: stagioneId.replace(/^drafts\./, '')})
+                        .filter('_type == "granPrixAtleta" && stagione._ref == $season')
+                        .params({season: seasonId.replace(/^drafts\./, '')})
                         .initialValueTemplates([
-                          S.initialValueTemplateItem('granPrixAtleta-stagione', {stagioneId: stagioneId.replace(/^drafts\./, '')}),
+                          S.initialValueTemplateItem('granPrixCard-season', {seasonId: seasonId.replace(/^drafts\./, '')}),
                         ]),
                     ),
                 ),

@@ -1,7 +1,7 @@
 import {defineArrayMember, defineField} from 'sanity'
 
-/** Foto con descrizione obbligatoria: serve all'accessibilità e a sapere cosa c'è nell'immagine. */
-export const fotoField = (name: string, title: string) =>
+/** Photo with a required description: needed for accessibility and to know what the image shows. */
+export const photoField = (name: string, title: string) =>
   defineField({
     name,
     title,
@@ -18,8 +18,8 @@ export const fotoField = (name: string, title: string) =>
     ],
   })
 
-/** Testo ricco con titoli, elenchi, link e foto. */
-export const testoRicco = (name: string, title: string) =>
+/** Rich text with headings, lists, links and photos. */
+export const richTextField = (name: string, title: string) =>
   defineField({
     name,
     title,
@@ -62,7 +62,8 @@ export const testoRicco = (name: string, title: string) =>
     ],
   })
 
-export const categorieArticolo = [
+/** Article categories: Italian labels, values stored in Sanity. */
+export const articleCategories = [
   {title: 'Società', value: 'societa'},
   {title: 'Gare', value: 'gare'},
   {title: 'Settore giovanile', value: 'giovanile'},

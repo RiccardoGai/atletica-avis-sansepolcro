@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{protocol: 'https', hostname: 'cdn.sanity.io'}],
   },
-  // Tailwind CSS v4 con Turbopack (vedi src/app/globals.css).
+  // Tailwind CSS v4 with Turbopack (see src/app/globals.css).
   turbopack: {
     rules: {
       '*.css': {
