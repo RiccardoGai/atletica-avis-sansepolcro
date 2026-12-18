@@ -16,7 +16,11 @@ Scrivi in italiano, con parole semplici: chi legge i testi del sito e dello Stud
 
 Design approvato in `design/` (vedi `design/README.md` per colori, caratteri, componenti e cosa evitare).
 Guida di stile navigabile su `/styleguide` (src/app/styleguide): solo con `npm run dev`; in produzione risponde 404 (`notFound()` se `NODE_ENV === 'production'`).
-Colori e componenti sono in `src/app/globals.css`. Font in `src/fonts` (niente Google Fonts dal browser).
+Stile con Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts`, niente `tailwind.config`). In `src/app/globals.css`: colori e misure in `@theme` (es. `bg-azione`, `text-blu-900`, `rounded-raggio`, `px-gutter`), poche regole di base e i componenti che si ripetono (`.display`, `.nastro`, `.bottone`, `.scheda`, `.pannello`, `.notizia`, `.classifica`, `.albo`, `.articolo` per il testo che arriva da Sanity). Il resto si scrive con le classi di Tailwind nel JSX, non con `style={{}}`.
+- Niente preflight di Tailwind: lo Studio usa lo stesso layout.
+- Niente `text-sm`, `text-xl`… (tolti dal tema, cambiano l'interlinea): misura esatta, es. `text-[44px]`.
+- Punti di rottura min-width: `xs` 560, `sm` 640, `md` 760, `lg` 860, `xl` 1080, `menu` 1100.
+Font in `src/fonts` (niente Google Fonts dal browser), da next/font come `--font-bebas` e `--font-poppins`.
 
 ## Struttura
 

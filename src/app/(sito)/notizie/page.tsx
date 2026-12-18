@@ -16,16 +16,16 @@ export default async function Notizie() {
   return (
     <>
       <Copertina briciole={[{href: '/', label: 'Home'}, {label: 'Notizie'}]} titolo="Notizie" sotto="Gare, risultati e vita di società." foto="/foto/notizie.jpg" />
-      <div className="contenitore" style={{paddingTop: 56}}>
+      <div className="contenitore pt-14">
         {notizie.length ? (
-          <div className="griglia-3">
+          <div className="grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3">
             {notizie.map((a) => (
               <CardNotizia key={a._id} articolo={a} />
             ))}
           </div>
         ) : (
           <div className="vuoto">
-            <p className="display" style={{fontSize: 40}}>
+            <p className="display text-[40px]">
               Nessuna notizia per ora
             </p>
           </div>

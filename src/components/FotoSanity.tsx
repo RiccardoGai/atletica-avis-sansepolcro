@@ -19,6 +19,7 @@ export function FotoSanity({immagine, sizes, priority, alt}: Props) {
       dataset={dataset}
       alt={alt ?? immagine.alt ?? ''}
       fill
+      className="object-cover"
       sizes={sizes}
       priority={priority}
     />

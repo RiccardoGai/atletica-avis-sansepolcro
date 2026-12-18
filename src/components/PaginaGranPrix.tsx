@@ -29,12 +29,12 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
   return (
     <>
       <Copertina briciole={[{href: '/', label: 'Home'}, {label: titolo}]} titolo={titolo} sotto={sotto} foto="/foto/gran-prix.jpg" />
-      <div className="contenitore colonne" style={{paddingTop: 56}}>
-        <div className="colonne__principale">
+      <div className="contenitore flex flex-wrap gap-12 pt-14">
+        <div className="min-w-0 flex-[1_1_640px]">
           {anni.length > 1 ? (
-            <nav aria-label="Stagioni" className="schede" style={{marginBottom: 28}}>
+            <nav aria-label="Stagioni" className="mb-7 flex flex-wrap gap-2">
               {anni.map((a) => (
-                <Link key={a} href={a === anni[0] ? '/gran-prix' : `/gran-prix/${a}`} className="scheda" aria-current={a === stagione?.anno ? 'page' : undefined} style={a === stagione?.anno ? {background: 'var(--azione)', color: '#fff', display: 'inline-flex', alignItems: 'center'} : {display: 'inline-flex', alignItems: 'center'}}>
+                <Link key={a} href={a === anni[0] ? '/gran-prix' : `/gran-prix/${a}`} className="scheda" aria-current={a === stagione?.anno ? 'page' : undefined}>
                   {a}
                 </Link>
               ))}
@@ -42,7 +42,7 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
           ) : null}
           <ClassificaGranPrix classifica={classifica} categorie={categorie.map((c) => ({codice: c.codice, nome: c.nome}))} />
           {!classifica.length && precedente ? (
-            <p style={{marginTop: 16}}>
+            <p className="mt-4">
               <Link href={`/gran-prix/${precedente}`} className="bottone bottone--bordo">
                 Classifica finale {precedente}
               </Link>
@@ -50,9 +50,9 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
           ) : null}
 
           {stagione?.regolamento?.length ? (
-            <section className="articolo" style={{marginTop: 64, maxWidth: 760}}>
+            <section className="articolo mt-16 max-w-190">
               <span className="nastro">Regolamento</span>
-              <h2 className="display" style={{fontSize: 48, marginTop: 14}}>
+              <h2 className="display mt-3.5 text-[48px]">
                 Regolamento {stagione.anno}
               </h2>
               <Testo valore={stagione.regolamento} />
@@ -60,13 +60,13 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
           ) : null}
         </div>
 
-        <aside className="colonne__lato">
+        <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:max-w-95">
           <div className="pannello pannello--blu">
             <span className="nastro nastro--bianco">In breve</span>
-            <h2 className="display" style={{fontSize: 44, margin: '14px 0 10px'}}>
+            <h2 className="display mt-3.5 mb-2.5 text-[44px]">
               Come si fanno i punti
             </h2>
-            <ul style={{margin: 0, paddingLeft: 18, fontSize: 15, lineHeight: 1.8}}>
+            <ul className="m-0 list-disc pl-4.5 text-[15px] leading-[1.8]">
               <li>1 punto per chilometro (fino a ,5 per difetto)</li>
               <li>
                 Triathlon: sprint {p.triathlonSprint}, olimpico {p.triathlonOlimpico}, 70.3 {p.triathlon703}, Ironman {p.ironman}
@@ -79,10 +79,10 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
             </ul>
           </div>
           <div className="pannello">
-            <h2 className="display" style={{fontSize: 44, marginBottom: 10}}>
+            <h2 className="display mb-2.5 text-[44px]">
               Categorie
             </h2>
-            <ul style={{margin: 0, paddingLeft: 18, lineHeight: 1.9}}>
+            <ul className="m-0 list-disc pl-4.5 leading-[1.9]">
               {categorie.map((c) => (
                 <li key={c.codice}>
                   <strong>{c.codice}</strong> {c.nome}
@@ -96,10 +96,10 @@ export async function PaginaGranPrix({anno}: {anno?: number}) {
       {albo.length ? (
         <section className="sezione contenitore" aria-labelledby="albo">
           <span className="nastro">Dal {albo[albo.length - 1].anno}</span>
-          <h2 id="albo" className="display sezione__titolo" style={{marginBottom: 24}}>
+          <h2 id="albo" className="display sezione__titolo mb-6">
             Albo d’oro
           </h2>
-          <div style={{overflowX: 'auto', background: '#fff', borderRadius: 4, border: '1px solid var(--bordo)'}}>
+          <div className="overflow-x-auto rounded-raggio border border-bordo bg-white">
             <table className="albo">
               <thead>
                 <tr>

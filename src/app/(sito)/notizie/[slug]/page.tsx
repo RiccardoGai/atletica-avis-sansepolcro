@@ -42,15 +42,15 @@ export default async function PaginaArticolo({params}: PageProps<'/notizie/[slug
         fotoSanity={articolo.copertina}
         foto="/foto/notizie.jpg"
       />
-      <div className="contenitore colonne" style={{paddingTop: 64}}>
-        <article className="colonne__principale articolo" style={{maxWidth: 760}}>
+      <div className="contenitore flex flex-wrap gap-12 pt-16">
+        <article className="articolo min-w-0 flex-[1_1_640px] max-w-190">
           {articolo.sommario ? <p className="attacco">{articolo.sommario}</p> : null}
           <Testo valore={articolo.corpo} />
           {articolo.foto?.length ? (
-            <div className="galleria">
+            <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {articolo.foto.map((f) => (
-                <figure key={f._key} style={{margin: 0}}>
-                  <div style={{position: 'relative', aspectRatio: '1 / 1', borderRadius: 4, overflow: 'hidden', background: 'var(--blu-100)'}}>
+                <figure key={f._key} className="m-0">
+                  <div className="relative aspect-square overflow-hidden rounded-raggio bg-blu-100">
                     <FotoSanity immagine={f} sizes="(max-width: 640px) 50vw, 250px" />
                   </div>
                   {f.didascalia ? <figcaption className="didascalia">{f.didascalia}</figcaption> : null}
@@ -58,25 +58,25 @@ export default async function PaginaArticolo({params}: PageProps<'/notizie/[slug
               ))}
             </div>
           ) : null}
-          <div className="bottoni" style={{marginTop: 40}}>
+          <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/notizie" className="bottone bottone--bordo">
               Tutte le notizie
             </Link>
           </div>
         </article>
         {altre.length ? (
-          <aside className="colonne__lato" aria-label="Altre notizie">
+          <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:max-w-95" aria-label="Altre notizie">
             <div>
               <span className="nastro nastro--notte">Altre notizie</span>
-              <div className="altre" style={{marginTop: 18}}>
+              <div className="mt-4.5">
                 {altre.map((a) => (
-                  <Link key={a._id} href={`/notizie/${a.slug}`}>
-                    <span className="altre__foto">
+                  <Link key={a._id} href={`/notizie/${a.slug}`} className="flex items-center gap-3.5 border-b border-bordo py-3.5">
+                    <span className="relative h-18 flex-[0_0_96px] overflow-hidden rounded-[3px] bg-blu-100">
                       <FotoSanity immagine={a.copertina} alt="" sizes="96px" />
                     </span>
                     <span>
-                      <span style={{display: 'block', fontSize: 12, color: 'var(--grigio-600)'}}>{dataEstesa(a.data)}</span>
-                      <span className="display" style={{display: 'block', fontSize: 26, lineHeight: 1.05}}>
+                      <span className="block text-[12px] text-grigio-600">{dataEstesa(a.data)}</span>
+                      <span className="display block text-[26px] leading-[1.05]">
                         {a.titolo}
                       </span>
                     </span>

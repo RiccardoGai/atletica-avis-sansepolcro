@@ -6,7 +6,7 @@ const componenti: PortableTextComponents = {
   types: {
     image: ({value}: {value: ImmagineSanity}) => (
       <figure>
-        <div style={{position: 'relative', aspectRatio: '3 / 2', borderRadius: 4, overflow: 'hidden', background: 'var(--blu-100)'}}>
+        <div className="relative aspect-3/2 overflow-hidden rounded-raggio bg-blu-100">
           <FotoSanity immagine={value} sizes="(max-width: 860px) 100vw, 760px" />
         </div>
         {value.didascalia ? <figcaption>{value.didascalia}</figcaption> : null}

@@ -145,12 +145,12 @@ export default function GuidaDiStile() {
 
         <Sezione
           titolo="3 · Scala blu"
-          nota="Dal cielo al blu notte (variabili --blu-50 … --blu-900). ★ = blu condiviso con il Triathlon Altotevere. Sotto: contrasto con il bianco (serve almeno 4,5 per il testo normale)."
+          nota="Dal cielo al blu notte (classi Tailwind blu-50 … blu-900, es. bg-blu-600). ★ = blu condiviso con il Triathlon Altotevere. Sotto: contrasto con il bianco (serve almeno 4,5 per il testo normale)."
         >
           <Scala colori={BLU} />
         </Sezione>
 
-        <Sezione titolo="4 · Neutri" nota="Grigi leggermente azzurri (--grigio-0 … --grigio-700), per testi, bordi e fondi. ★ = colore del testo.">
+        <Sezione titolo="4 · Neutri" nota="Grigi leggermente azzurri (classi Tailwind grigio-0 … grigio-700), per testi, bordi e fondi. ★ = colore del testo.">
           <Scala colori={NEUTRI} />
         </Sezione>
 
@@ -206,7 +206,7 @@ export default function GuidaDiStile() {
               ))}
               <div className={s.riga} style={{borderBottom: 0}}>
                 <span>Numero 64</span>
-                <span className="display" style={{fontSize: 64, color: 'var(--azione)'}}>
+                <span className="display" style={{fontSize: 64, color: 'var(--color-azione)'}}>
                   661
                 </span>
               </div>
@@ -222,7 +222,7 @@ export default function GuidaDiStile() {
                 <div className={s.piccolo} style={{fontSize: 13}}>
                   Attacco · Poppins 500 · 22
                 </div>
-                <div style={{fontWeight: 500, fontSize: 22, lineHeight: 1.5, color: 'var(--titoli)'}}>
+                <div style={{fontWeight: 500, fontSize: 22, lineHeight: 1.5, color: 'var(--color-titoli)'}}>
                   Il Gran Prix è la classifica sociale dei nostri atleti.
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function GuidaDiStile() {
           </div>
         </Sezione>
 
-        <Sezione titolo="8 · Componenti" nota="Classi reali del sito (globals.css). Angoli 4 px, niente ombre, niente sfumature.">
+        <Sezione titolo="8 · Componenti" nota="Classi reali del sito (componenti in globals.css). Angoli 4 px, niente ombre, niente sfumature.">
           <div className={s.tre}>
             <div className={s.pannello}>
               <div className={s.piccolo} style={{fontSize: 13}}>
@@ -269,7 +269,7 @@ export default function GuidaDiStile() {
               <div className={s.fila}>
                 <span className={s.tag}>SM50</span>
                 <span className={s.tag}>SF45</span>
-                <span className={s.tag} style={{background: 'var(--rosso-avis)', color: '#fff'}}>
+                <span className={s.tag} style={{background: 'var(--color-rosso-avis)', color: '#fff'}}>
                   In diretta
                 </span>
               </div>
@@ -290,14 +290,14 @@ export default function GuidaDiStile() {
               <div className={s.piccolo} style={{fontSize: 13, marginBottom: 8}}>
                 Classifica · .classifica__riga
               </div>
-              <ol className="classifica" style={{listStyle: 'none', margin: 0, padding: 0}}>
+              <ol className="classifica">
                 {PODIO.map((r) => (
                   <li key={r.pos}>
                     <details className={`classifica__riga classifica__riga--${r.pos}`}>
                       <summary className="classifica__testa">
                         <span className="display classifica__pos">{r.pos}</span>
                         <span className="classifica__nome">
-                          <span className="display" style={{display: 'block'}}>
+                          <span className="display">
                             {r.nome}
                           </span>
                           <span className="classifica__barra" aria-hidden="true">
@@ -322,7 +322,7 @@ export default function GuidaDiStile() {
 
         <section className={s.sezione}>
           <div className={s.due} style={{gap: 24}}>
-            <div className={s.regole} style={{background: 'var(--blu-50)'}}>
+            <div className={s.regole} style={{background: 'var(--color-blu-50)'}}>
               <h3 className="display">Sì</h3>
               <ul>
                 <li>Foto vere e grandi, il colore lo danno loro</li>
@@ -331,7 +331,7 @@ export default function GuidaDiStile() {
                 <li>Blu notte per titoli e testi</li>
               </ul>
             </div>
-            <div className={s.regole} style={{background: 'var(--grigio-50)'}}>
+            <div className={s.regole} style={{background: 'var(--color-grigio-50)'}}>
               <h3 className="display">No</h3>
               <ul>
                 <li>Fondi grandi rossi o neri</li>

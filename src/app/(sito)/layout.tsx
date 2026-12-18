@@ -7,7 +7,7 @@ export default async function LayoutSito({children}: LayoutProps<'/'>) {
   const impostazioni = await leggi<Impostazioni | null>(qImpostazioni, {}, null)
   return (
     <>
-      <a href="#contenuto" className="salta">
+      <a href="#contenuto" className="absolute top-2 -left-[9999px] z-100 rounded-raggio bg-azione px-4 py-2.5 text-white focus:left-2">
         Vai al contenuto
       </a>
       <Testata />

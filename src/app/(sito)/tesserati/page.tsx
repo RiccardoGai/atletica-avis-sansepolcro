@@ -21,7 +21,7 @@ export default async function Tesserati() {
         sotto="Nome e categoria. I minorenni e chi non ha dato il consenso compaiono solo con le iniziali."
         foto="/foto/tesserati.jpg"
       />
-      <div className="contenitore" style={{paddingTop: 56}}>
+      <div className="contenitore pt-14">
         <ElencoTesserati atleti={atleti} />
       </div>
     </>

@@ -26,34 +26,34 @@ export function ElencoTesserati({atleti}: {atleti: AtletaElenco[]}) {
 
   return (
     <>
-      <div style={{display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-end', justifyContent: 'space-between'}}>
-        <div style={{flex: '1 1 320px', maxWidth: 560}}>
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        <div className="max-w-140 flex-[1_1_320px]">
           <label htmlFor="cerca" className="etichetta">
             Cerca un atleta
           </label>
           <input id="cerca" type="search" className="cerca" placeholder="Cognome, nome o categoria" value={cerca} onChange={(e) => setCerca(e.target.value)} />
         </div>
-        <div role="group" aria-label="Filtra per gruppo" className="schede">
+        <div role="group" aria-label="Filtra per gruppo" className="flex flex-wrap gap-2">
           {gruppi.map((g) => (
-            <button key={g.id} type="button" className="scheda" style={{minHeight: 54}} aria-pressed={gruppo === g.id} onClick={() => setGruppo(g.id)}>
+            <button key={g.id} type="button" className="scheda min-h-13.5" aria-pressed={gruppo === g.id} onClick={() => setGruppo(g.id)}>
               {g.nome}
             </button>
           ))}
         </div>
       </div>
 
-      <p aria-live="polite" className="display" style={{margin: '30px 0 14px', fontSize: 34, color: 'var(--azione)'}}>
+      <p aria-live="polite" className="display mt-7.5 mb-3.5 text-[34px] text-azione">
         {visibili.length === 1 ? '1 atleta' : `${visibili.length} atleti`}
       </p>
 
       {visibili.length ? (
-        <ul className="atleti">
+        <ul className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 sm:grid-cols-2 xl:grid-cols-3">
           {visibili.map((a) => (
-            <li key={a._id} className="atleta">
-              <span className="display atleta__sigla" aria-hidden="true">
+            <li key={a._id} className="flex items-center gap-4 rounded-raggio border-l-5 border-azione bg-white px-4.5 py-3.5">
+              <span className="display flex h-12 flex-[0_0_48px] items-center justify-center rounded-full bg-azione text-[24px] text-white" aria-hidden="true">
                 {sigla(a.cognome, a.nome)}
               </span>
-              <span className="display atleta__nome">
+              <span className="display min-w-0 flex-1 text-[30px]">
                 {a.cognome} {a.nome}
               </span>
               {a.categoriaFidal ? <span className="nastro nastro--notte">{a.categoriaFidal}</span> : null}
@@ -62,10 +62,10 @@ export function ElencoTesserati({atleti}: {atleti: AtletaElenco[]}) {
         </ul>
       ) : (
         <div className="vuoto">
-          <p className="display" style={{fontSize: 40, margin: 0}}>
+          <p className="display m-0 text-[40px]">
             {atleti.length ? 'Nessun atleta trovato' : 'Elenco in arrivo'}
           </p>
-          <p style={{margin: '8px 0 0'}}>{atleti.length ? 'Prova con un altro nome o scegli “Tutti”.' : 'L’elenco dei tesserati verrà pubblicato a breve.'}</p>
+          <p className="mt-2 mb-0">{atleti.length ? 'Prova con un altro nome o scegli “Tutti”.' : 'L’elenco dei tesserati verrà pubblicato a breve.'}</p>
         </div>
       )}
     </>

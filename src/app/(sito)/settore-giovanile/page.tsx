@@ -30,8 +30,8 @@ export default async function SettoreGiovanile() {
         sotto="Corsa, salti e lanci per ragazze e ragazzi, con gli istruttori della società."
         foto="/foto/giovanile.jpg"
       />
-      <div className="contenitore colonne" style={{paddingTop: 56}}>
-        <article className="colonne__principale articolo" style={{maxWidth: 760}}>
+      <div className="contenitore flex flex-wrap gap-12 pt-14">
+        <article className="articolo min-w-0 flex-[1_1_640px] max-w-190">
           {pagina?.corpo?.length ? (
             <Testo valore={pagina.corpo} />
           ) : (
@@ -44,14 +44,14 @@ export default async function SettoreGiovanile() {
             </>
           )}
         </article>
-        <aside className="colonne__lato">
+        <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:max-w-95">
           <div className="pannello pannello--blu">
             <span className="nastro nastro--bianco">Info</span>
-            <h2 className="display" style={{fontSize: 44, margin: '14px 0 10px'}}>
+            <h2 className="display mt-3.5 mb-2.5 text-[44px]">
               Vuoi provare?
             </h2>
-            <p style={{margin: 0}}>Contattaci per una prova e per l’iscrizione.</p>
-            <div className="bottoni" style={{marginTop: 20}}>
+            <p className="m-0">Contattaci per una prova e per l’iscrizione.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
               {impostazioni?.email ? (
                 <a href={`mailto:${impostazioni.email}`} className="bottone bottone--bianco">
                   Scrivici
@@ -62,13 +62,13 @@ export default async function SettoreGiovanile() {
                 </Link>
               )}
             </div>
-            {impostazioni?.telefono ? <p style={{margin: '14px 0 0'}}>Oppure chiama il {impostazioni.telefono}</p> : null}
+            {impostazioni?.telefono ? <p className="mt-3.5 mb-0">Oppure chiama il {impostazioni.telefono}</p> : null}
           </div>
         </aside>
       </div>
       {notizie.length ? (
         <section className="sezione contenitore">
-          <div className="sezione__testa">
+          <div className="mb-8.5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="nastro">Notizie</span>
               <h2 className="display sezione__titolo">Dal settore giovanile</h2>
@@ -77,7 +77,7 @@ export default async function SettoreGiovanile() {
               Tutte le notizie
             </Link>
           </div>
-          <div className="griglia-3">
+          <div className="grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3">
             {notizie.map((a) => (
               <CardNotizia key={a._id} articolo={a} />
             ))}

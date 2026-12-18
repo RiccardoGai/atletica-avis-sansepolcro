@@ -27,26 +27,26 @@ export function ClassificaGranPrix({classifica, categorie}: Props) {
 
   return (
     <>
-      <div role="group" aria-label="Scegli la classifica" className="schede">
+      <div role="group" aria-label="Scegli la classifica" className="flex flex-wrap gap-2">
         {schede.map((s) => (
           <button key={s.codice} type="button" className="scheda" aria-pressed={s.codice === scelta} title={s.titolo} onClick={() => setScelta(s.codice)}>
             {s.nome}
           </button>
         ))}
       </div>
-      <h2 className="display" style={{fontSize: 56, margin: '30px 0 6px'}} aria-live="polite">
+      <h2 className="display mt-7.5 mb-1.5 text-[56px]" aria-live="polite">
         {titolo}
       </h2>
-      {righe.length ? <p style={{margin: '0 0 16px', fontSize: 14, color: 'var(--grigio-600)'}}>Apri un atleta per vedere gare e punti.</p> : null}
+      {righe.length ? <p className="mt-0 mb-4 text-[14px] text-grigio-600">Apri un atleta per vedere gare e punti.</p> : null}
       {righe.length ? (
-        <ol className="classifica" style={{listStyle: 'none', margin: 0, padding: 0}}>
+        <ol className="classifica">
           {righe.map((r) => (
             <li key={r.atleta._id}>
               <details className={`classifica__riga${r.posizione <= 3 ? ` classifica__riga--${r.posizione}` : ''}`}>
                 <summary className="classifica__testa">
                   <span className="display classifica__pos">{r.posizione}</span>
                   <span className="classifica__nome">
-                    <span className="display" style={{display: 'block'}}>
+                    <span className="display">
                       {nomeCompleto(r.atleta)}
                     </span>
                     <span className="classifica__gare">
@@ -72,7 +72,7 @@ export function ClassificaGranPrix({classifica, categorie}: Props) {
                       <tr>
                         <th scope="col">Gara</th>
                         <th scope="col">Tipo</th>
-                        <th scope="col" style={{textAlign: 'right'}}>
+                        <th scope="col" className="text-right">
                           Punti
                         </th>
                       </tr>
@@ -85,14 +85,14 @@ export function ClassificaGranPrix({classifica, categorie}: Props) {
                             {g.data ? <span className="classifica__data"> {data(g.data)}</span> : null}
                           </th>
                           <td>{descriviRiga(g)}</td>
-                          <td style={{textAlign: 'right'}}>{g.punti}</td>
+                          <td className="text-right">{g.punti}</td>
                         </tr>
                       ))}
                       {r.bonus ? (
                         <tr>
                           <th scope="row">Bonus per numero di gare</th>
                           <td>{r.gare} gare</td>
-                          <td style={{textAlign: 'right'}}>{r.bonus}</td>
+                          <td className="text-right">{r.bonus}</td>
                         </tr>
                       ) : null}
                     </tbody>
@@ -101,7 +101,7 @@ export function ClassificaGranPrix({classifica, categorie}: Props) {
                         <th scope="row" colSpan={2}>
                           Totale
                         </th>
-                        <td style={{textAlign: 'right'}}>{r.punti}</td>
+                        <td className="text-right">{r.punti}</td>
                       </tr>
                     </tfoot>
                   </table>
@@ -112,10 +112,10 @@ export function ClassificaGranPrix({classifica, categorie}: Props) {
         </ol>
       ) : (
         <div className="vuoto">
-          <p className="display" style={{fontSize: 40, margin: 0}}>
+          <p className="display m-0 text-[40px]">
             Classifica non ancora disponibile
           </p>
-          <p style={{margin: '8px 0 0'}}>Compare appena vengono inserite le prime gare della stagione.</p>
+          <p className="mt-2 mb-0">Compare appena vengono inserite le prime gare della stagione.</p>
         </div>
       )}
     </>

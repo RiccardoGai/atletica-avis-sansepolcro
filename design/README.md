@@ -11,7 +11,7 @@ Design approvato a dicembre 2026. Fonte originale: canvas "Sito Atletica Avis Sa
 | `anteprima/` | Le stesse tavole come pagine HTML che si aprono nel browser (doppio clic), con font e foto inclusi. |
 | `mockup/` | File sorgente del canvas (`.dc.html`) incluse Gran Prix e Tesserati con i filtri. Si vedono bene solo dentro il canvas di claude.ai; qui servono come riferimento del markup. |
 
-Il sito vero (`src/`) implementa questo design: `src/app/globals.css` contiene i colori e i componenti.
+Il sito vero (`src/`) implementa questo design con Tailwind CSS: `src/app/globals.css` contiene i colori (`@theme`) e i componenti che si ripetono.
 
 ## Guida di stile
 

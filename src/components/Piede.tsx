@@ -5,24 +5,24 @@ export function Piede({impostazioni}: {impostazioni: Impostazioni | null}) {
   const triathlon = impostazioni?.linkTriathlon || 'https://www.triathlonaltotevere.it/'
   const anno = new Date().getFullYear()
   return (
-    <footer className="piede">
+    <footer className="mt-24 bg-blu-700 text-[14px] text-blu-100">
       <div className="contenitore">
-        <div className="piede__colonne">
-          <div style={{maxWidth: 340}}>
-            <div className="display" style={{fontSize: 38}}>
+        <div className="flex flex-wrap justify-between gap-x-18 gap-y-10 pt-16">
+          <div className="max-w-85">
+            <div className="display text-[38px] text-white">
               {impostazioni?.nomeSocieta || 'Atletica Avis Sansepolcro'}
             </div>
-            <p style={{margin: '10px 0 0'}}>Società sportiva dilettantistica di atletica leggera. Sansepolcro (AR).</p>
-            {impostazioni?.impianto ? <p style={{margin: '10px 0 0', whiteSpace: 'pre-line'}}>{impostazioni.impianto}</p> : null}
+            <p className="mt-2.5 mb-0">Società sportiva dilettantistica di atletica leggera. Sansepolcro (AR).</p>
+            {impostazioni?.impianto ? <p className="mt-2.5 mb-0 whitespace-pre-line">{impostazioni.impianto}</p> : null}
             {impostazioni?.email ? (
-              <p style={{margin: '10px 0 0'}}>
+              <p className="mt-2.5 mb-0">
                 <a href={`mailto:${impostazioni.email}`}>{impostazioni.email}</a>
               </p>
             ) : null}
-            {impostazioni?.telefono ? <p style={{margin: '4px 0 0'}}>{impostazioni.telefono}</p> : null}
+            {impostazioni?.telefono ? <p className="mt-1 mb-0">{impostazioni.telefono}</p> : null}
           </div>
-          <div className="piede__gruppo">
-            <span className="display" style={{fontSize: 24, marginBottom: 6}}>
+          <div className="flex flex-col [&>a]:py-1.25 [&>a:hover]:text-white [&>a:hover]:underline">
+            <span className="display mb-1.5 text-[24px] text-white">
               Sito
             </span>
             <Link href="/notizie">Notizie</Link>
@@ -30,8 +30,8 @@ export function Piede({impostazioni}: {impostazioni: Impostazioni | null}) {
             <Link href="/tesserati">Elenco tesserati</Link>
             <Link href="/settore-giovanile">Settore giovanile</Link>
           </div>
-          <div className="piede__gruppo">
-            <span className="display" style={{fontSize: 24, marginBottom: 6}}>
+          <div className="flex flex-col [&>a]:py-1.25 [&>a:hover]:text-white [&>a:hover]:underline">
+            <span className="display mb-1.5 text-[24px] text-white">
               Seguici
             </span>
             {(impostazioni?.social ?? []).map((s) => (
@@ -44,7 +44,7 @@ export function Piede({impostazioni}: {impostazioni: Impostazioni | null}) {
             </a>
           </div>
         </div>
-        <div className="piede__fondo">
+        <div className="mt-11 flex flex-wrap justify-between gap-2 border-t border-blu-400 pt-5 pb-7 text-[13px]">
           <span>© {anno} Atletica Avis Sansepolcro ASD</span>
           <Link href="/studio">Area redazione</Link>
         </div>

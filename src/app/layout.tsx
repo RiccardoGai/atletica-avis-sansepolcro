@@ -6,7 +6,7 @@ import './globals.css'
 const display = localFont({
   src: '../fonts/bebas-neue-latin-400-normal.woff2',
   weight: '400',
-  variable: '--font-display',
+  variable: '--font-bebas',
   display: 'swap',
 })
 const testo = localFont({
@@ -15,7 +15,7 @@ const testo = localFont({
     {path: '../fonts/poppins-latin-500-normal.woff2', weight: '500', style: 'normal'},
     {path: '../fonts/poppins-latin-600-normal.woff2', weight: '600', style: 'normal'},
   ],
-  variable: '--font-body',
+  variable: '--font-poppins',
   display: 'swap',
 })
 
