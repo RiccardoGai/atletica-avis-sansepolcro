@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { NewsCard } from '@/components/NewsCard'
 import { PageHero } from '@/components/PageHero'
 import { qLatestNews, type ArticleSummary } from '@/lib/queries'
@@ -6,10 +6,11 @@ import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Notizie',
-  description: 'Gare, risultati e vita di società dell’Atletica Avis Sansepolcro.',
-}
+export const metadata = pageMetadata(
+  '/notizie',
+  'Notizie',
+  'Gare, risultati e vita di società dell’Atletica Avis Sansepolcro.',
+)
 
 export default async function NewsPage() {
   const news = await fetchSanity<ArticleSummary[]>(qLatestNews, { count: 60 }, [])

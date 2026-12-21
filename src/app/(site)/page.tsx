@@ -1,3 +1,5 @@
+import { ClubData } from '@/components/StructuredData'
+import { pageMetadata, clubName, homeDescription } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import partenza from '../../../public/foto/partenza.jpeg'
@@ -9,6 +11,8 @@ import { qMemberCount, qLatestNews, qSettings, type ArticleSummary, type SiteSet
 import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
+
+export const metadata = pageMetadata('/', clubName, homeDescription)
 
 const shortcuts = [
   ['/gran-prix', 'Gran Prix', 'Classifica e regolamento'],
@@ -36,6 +40,7 @@ export default async function Home() {
   const partners = settings?.federazioni ?? []
   return (
     <>
+      <ClubData settings={settings} />
       <section className="relative overflow-hidden bg-hero text-white">
         <div className="absolute inset-x-0 top-0 h-[clamp(245px,65vw,350px)] md:inset-y-0 md:left-[33%] md:h-auto">
           <Image

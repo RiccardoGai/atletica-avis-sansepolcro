@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
@@ -7,11 +7,11 @@ import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Tesseramento',
-  description:
-    'Come iscriversi all’Atletica Avis Sansepolcro: quote, primo tesseramento e rinnovo, documenti e moduli.',
-}
+export const metadata = pageMetadata(
+  '/tesseramento',
+  'Tesseramento',
+  'Come iscriversi all’Atletica Avis Sansepolcro: quote, primo tesseramento e rinnovo, documenti e moduli.',
+)
 
 const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 

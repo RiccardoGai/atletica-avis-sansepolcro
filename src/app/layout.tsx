@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { siteUrl, clubName, homeDescription } from '@/lib/seo'
 import './globals.css'
 
 // Fonts hosted on the site (SIL OFL licence, files in src/fonts): no Google Fonts calls from the browser.
@@ -20,10 +21,9 @@ const poppins = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.atleticaavissansepolcro.it'),
-  title: { default: 'Atletica Avis Sansepolcro', template: '%s · Atletica Avis Sansepolcro' },
-  description:
-    'Società sportiva dilettantistica di atletica leggera a Sansepolcro: notizie, gare, Gran Prix sociale e tesserati.',
+  metadataBase: new URL(siteUrl),
+  title: { default: clubName, template: `%s · ${clubName}` },
+  description: homeDescription,
 }
 
 export const viewport: Viewport = {

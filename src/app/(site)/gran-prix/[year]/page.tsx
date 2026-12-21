@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { GranPrixPage } from '@/components/GranPrixPage'
 import { granPrixYears } from '@/lib/granPrixData'
@@ -12,7 +13,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<'/gran-prix/[year]'>): Promise<Metadata> {
   const { year } = await params
-  return { title: `Gran Prix ${year}`, description: `Classifica del Gran Prix ${year} dell’Atletica Avis Sansepolcro.` }
+  const years = await granPrixYears()
+  const path = Number(year) === years[0] ? '/gran-prix' : `/gran-prix/${year}`
+  return pageMetadata(path, `Gran Prix ${year}`, `Classifica del Gran Prix ${year} dell’Atletica Avis Sansepolcro.`)
 }
 
 export default async function GranPrixYear({ params }: PageProps<'/gran-prix/[year]'>) {

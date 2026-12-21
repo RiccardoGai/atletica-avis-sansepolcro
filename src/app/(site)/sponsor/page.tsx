@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/PageHero'
 import { SanityPhoto } from '@/components/SanityPhoto'
 import { qSettings, qSponsors, type SiteSettings, type Sponsor } from '@/lib/queries'
@@ -6,10 +6,11 @@ import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Sponsor e convenzioni',
-  description: 'Gli sponsor dell’Atletica Avis Sansepolcro e le convenzioni riservate ai soci.',
-}
+export const metadata = pageMetadata(
+  '/sponsor',
+  'Sponsor e convenzioni',
+  'Gli sponsor dell’Atletica Avis Sansepolcro e le convenzioni riservate ai soci.',
+)
 
 export default async function SponsorsPage() {
   const [sponsors, settings] = await Promise.all([

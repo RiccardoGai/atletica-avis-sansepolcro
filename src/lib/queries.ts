@@ -26,6 +26,9 @@ export type ArticleSummary = {
 }
 
 export type Article = ArticleSummary & {
+  coverUrl?: string
+  updatedAt?: string
+  excerpt?: string
   body?: unknown[]
   photos?: (SanityImage & { _key: string })[]
 }
@@ -41,6 +44,7 @@ export type Federation = {
 }
 
 export type SiteSettings = {
+  logoUrl?: string
   clubName?: string
   logo?: SanityImage | null
   email?: string
@@ -98,7 +102,7 @@ const richText = (field: string) => `${field}[]{..., _type == "image" => {"capti
 const summaryFields = `_id, "title": titolo, "slug": slug.current, "date": data, "category": categoria, "summary": sommario, "cover": copertina`
 
 export const qSettings = defineQuery(
-  `*[_type == "impostazioniSito"][0]{"clubName": nomeSocieta, "logo": logo{..., asset}, email, "phone": telefono, "venue": impianto, "social": social[]{"name": nome, url}, "triathlonUrl": linkTriathlon, "homeText": testoHome, "federazioni": federazioni[]{testo, sottotitolo, tipo, link, "immagine": immagine{..., asset}}}`,
+  `*[_type == "impostazioniSito"][0]{"clubName": nomeSocieta, "logo": logo{..., asset}, "logoUrl": logo.asset->url, email, "phone": telefono, "venue": impianto, "social": social[]{"name": nome, url}, "triathlonUrl": linkTriathlon, "homeText": testoHome, "federazioni": federazioni[]{testo, sottotitolo, tipo, link, "immagine": immagine{..., asset}}}`,
 )
 
 export const qSponsors = defineQuery(
@@ -110,11 +114,15 @@ export const qLatestNews = defineQuery(
 )
 
 export const qArticle = defineQuery(
-  `*[_type == "articolo" && slug.current == $slug][0]{${summaryFields}, "body": ${richText('corpo')}, "photos": foto[]{..., "caption": didascalia}}`,
+  `*[_type == "articolo" && slug.current == $slug][0]{${summaryFields}, "coverUrl":copertina.asset->url, "updatedAt":_updatedAt, "excerpt":pt::text(corpo[_type == "block"][0]), "body": ${richText('corpo')}, "photos": foto[]{..., "caption": didascalia}}`,
 )
 
 export const qOtherNews = defineQuery(
   `*[_type == "articolo" && defined(slug.current) && slug.current != $slug] | order(data desc)[0...4]{${summaryFields}}`,
+)
+
+export const qSitemapArticles = defineQuery(
+  `*[_type == "articolo" && defined(slug.current)] | order(data desc){"slug":slug.current,"updatedAt":_updatedAt}`,
 )
 
 export const qArticleSlugs = defineQuery(

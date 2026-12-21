@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/PageHero'
 import { qMembers, type Member } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
@@ -6,9 +6,9 @@ import { MemberList } from './MemberList'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Tesserati',
-  description: 'Gli atleti dell’Atletica Avis Sansepolcro: nome e categoria.',
+export const metadata = {
+  ...pageMetadata('/tesserati', 'Tesserati', 'Gli atleti dell’Atletica Avis Sansepolcro: nome e categoria.'),
+  robots: { index: false, follow: true },
 }
 
 export default async function MembersPage() {

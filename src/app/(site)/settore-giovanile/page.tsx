@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { NewsCard } from '@/components/NewsCard'
 import { PageHero } from '@/components/PageHero'
@@ -15,11 +15,11 @@ import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Settore giovanile',
-  description:
-    'Atletica leggera per ragazze e ragazzi a Sansepolcro: corsa, salti e lanci con gli istruttori dell’Atletica Avis.',
-}
+export const metadata = pageMetadata(
+  '/settore-giovanile',
+  'Settore giovanile',
+  'Atletica leggera per ragazze e ragazzi a Sansepolcro: corsa, salti e lanci con gli istruttori dell’Atletica Avis.',
+)
 
 export default async function YouthPage() {
   const [page, news, settings] = await Promise.all([

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { NewsData } from '@/components/StructuredData'
+import { articlePath, articleDescription, pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageHero } from '@/components/PageHero'
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<'/notizie/[slug]'>)
   const { slug } = await params
   const article = await fetchSanity<Article | null>(qArticle, { slug }, null)
   if (!article) return { title: 'Notizia non trovata' }
-  return { title: article.title, description: article.summary || undefined }
+  return pageMetadata(articlePath(article.slug), article.title, articleDescription(article), article)
 }
 
 export default async function ArticlePage({ params }: PageProps<'/notizie/[slug]'>) {
@@ -35,6 +37,7 @@ export default async function ArticlePage({ params }: PageProps<'/notizie/[slug]
 
   return (
     <>
+      <NewsData article={article} />
       <PageHero
         breadcrumbs={[{ href: '/', label: 'Home' }, { href: '/notizie', label: 'Notizie' }, { label: article.title }]}
         title={article.title}
