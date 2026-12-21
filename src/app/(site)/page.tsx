@@ -87,25 +87,6 @@ export default async function Home() {
           ))}
         </div>
       </nav>
-      {news.length ? (
-        <section className="section wrap">
-          <div className="mb-8.5 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="ribbon">Notizie</span>
-              <h2 className="display section__title">Dal campo e dalle gare</h2>
-            </div>
-            <Link href="/notizie" className="button button--outline">
-              Tutte le notizie
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3">
-            {news.map((a) => (
-              <NewsCard key={a._id} article={a} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       <section className="wrap section">
         <div className="grid overflow-hidden rounded-box bg-blue-800 text-white lg:grid-cols-2">
           <div className="relative min-h-44 lg:min-h-85">
@@ -253,6 +234,25 @@ export default async function Home() {
                 </div>
               )
             })}
+          </div>
+        </section>
+      ) : null}
+
+      {news.length ? (
+        <section className="section wrap">
+          <div className="mb-8.5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="ribbon">Notizie</span>
+              <h2 className="display section__title">Dal campo e dalle gare</h2>
+            </div>
+            <Link href="/notizie" className="button button--outline">
+              Tutte le notizie
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3">
+            {news.map((a) => (
+              <NewsCard key={a._id} article={a} />
+            ))}
           </div>
         </section>
       ) : null}
