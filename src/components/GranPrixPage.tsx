@@ -1,23 +1,23 @@
 import Link from 'next/link'
-import {notFound} from 'next/navigation'
-import {GranPrixStandings} from '@/app/(site)/gran-prix/GranPrixStandings'
-import {PageHero} from './PageHero'
-import {RichText} from './RichText'
-import {completeParams} from '@/lib/granPrix'
-import {granPrix} from '@/lib/granPrixData'
-import {qHallOfFame, type HallOfFameEntry} from '@/lib/queries'
-import {fetchSanity} from '@/lib/sanity'
+import { notFound } from 'next/navigation'
+import { GranPrixStandings } from '@/app/(site)/gran-prix/GranPrixStandings'
+import { PageHero } from './PageHero'
+import { RichText } from './RichText'
+import { completeParams } from '@/lib/granPrix'
+import { granPrix } from '@/lib/granPrixData'
+import { qHallOfFame, type HallOfFameEntry } from '@/lib/queries'
+import { fetchSanity } from '@/lib/sanity'
 
 const defaultCategories = [
-  {code: 'A', name: 'Categoria A'},
-  {code: 'B', name: 'Categoria B'},
-  {code: 'C', name: 'Categoria C'},
-  {code: 'D', name: 'Donne'},
+  { code: 'A', name: 'Categoria A' },
+  { code: 'B', name: 'Categoria B' },
+  { code: 'C', name: 'Categoria C' },
+  { code: 'D', name: 'Donne' },
 ]
 
 /** Gran Prix page for one season; without a year it shows the latest. */
-export async function GranPrixPage({year}: {year?: number}) {
-  const [{season, standings, closed, years}, hallOfFame] = await Promise.all([
+export async function GranPrixPage({ year }: { year?: number }) {
+  const [{ season, standings, closed, years }, hallOfFame] = await Promise.all([
     granPrix(year),
     fetchSanity<HallOfFameEntry[]>(qHallOfFame, {}, []),
   ])
@@ -26,24 +26,39 @@ export async function GranPrixPage({year}: {year?: number}) {
   const p = completeParams(season?.params)
   const categories = season?.categories?.length ? season.categories : defaultCategories
   const title = season ? `Gran Prix ${season.year}` : 'Gran Prix'
-  const subtitle = closed ? 'Classifica finale della stagione.' : 'Un punto per ogni chilometro di gara. Classifica aggiornata dalle gare comunicate.'
+  const subtitle = closed
+    ? 'Classifica finale della stagione.'
+    : 'Un punto per ogni chilometro di gara. Classifica aggiornata dalle gare comunicate.'
   const previousYear = years.find((y) => season && y < season.year)
 
   return (
     <>
-      <PageHero breadcrumbs={[{href: '/', label: 'Home'}, {label: title}]} title={title} subtitle={subtitle} photo="/foto/gran-prix.jpg" />
+      <PageHero
+        breadcrumbs={[{ href: '/', label: 'Home' }, { label: title }]}
+        title={title}
+        subtitle={subtitle}
+        photo="/foto/gran-prix.jpg"
+      />
       <div className="wrap flex flex-wrap gap-12 pt-14">
         <div className="min-w-0 flex-[1_1_640px]">
           {years.length > 1 ? (
             <nav aria-label="Stagioni" className="mb-7 flex flex-wrap gap-2">
               {years.map((y) => (
-                <Link key={y} href={y === years[0] ? '/gran-prix' : `/gran-prix/${y}`} className="tab" aria-current={y === season?.year ? 'page' : undefined}>
+                <Link
+                  key={y}
+                  href={y === years[0] ? '/gran-prix' : `/gran-prix/${y}`}
+                  className="tab"
+                  aria-current={y === season?.year ? 'page' : undefined}
+                >
                   {y}
                 </Link>
               ))}
             </nav>
           ) : null}
-          <GranPrixStandings standings={standings} categories={categories.map((c) => ({code: c.code, name: c.name}))} />
+          <GranPrixStandings
+            standings={standings}
+            categories={categories.map((c) => ({ code: c.code, name: c.name }))}
+          />
           {!standings.length && previousYear ? (
             <p className="mt-4">
               <Link href={`/gran-prix/${previousYear}`} className="button button--outline">
@@ -68,12 +83,17 @@ export async function GranPrixPage({year}: {year?: number}) {
             <ul className="m-0 list-disc pl-4.5 text-[15px] leading-[1.8]">
               <li>1 punto per chilometro (fino a ,5 per difetto)</li>
               <li>
-                Triathlon: sprint {p.sprintTriathlon}, olimpico {p.olympicTriathlon}, 70.3 {p.halfIronman}, Ironman {p.ironman}
+                Triathlon: sprint {p.sprintTriathlon}, olimpico {p.olympicTriathlon}, 70.3 {p.halfIronman}, Ironman{' '}
+                {p.ironman}
               </li>
               <li>Gare di società (gare A): {p.clubRacePoints} punti fissi, anche a chi organizza</li>
-              <li>Gare amiche (gare B): punti {p.friendlyRaceMultiplier === 2 ? 'raddoppiati' : `× ${p.friendlyRaceMultiplier}`}</li>
               <li>
-                Bonus: a {p.bonusEvery} gare +{p.bonusStep}, a {p.bonusEvery * 2} altri +{p.bonusStep * 2}, a {p.bonusEvery * 3} altri +{p.bonusStep * 3} e così via
+                Gare amiche (gare B): punti{' '}
+                {p.friendlyRaceMultiplier === 2 ? 'raddoppiati' : `× ${p.friendlyRaceMultiplier}`}
+              </li>
+              <li>
+                Bonus: a {p.bonusEvery} gare +{p.bonusStep}, a {p.bonusEvery * 2} altri +{p.bonusStep * 2}, a{' '}
+                {p.bonusEvery * 3} altri +{p.bonusStep * 3} e così via
               </li>
             </ul>
           </div>

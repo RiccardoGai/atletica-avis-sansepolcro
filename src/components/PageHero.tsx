@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import {SanityPhoto} from './SanityPhoto'
-import type {SanityImage} from '@/lib/queries'
+import { SanityPhoto } from './SanityPhoto'
+import type { SanityImage } from '@/lib/queries'
 
-type Breadcrumb = {href?: string; label: string}
+type Breadcrumb = { href?: string; label: string }
 
 type Props = {
   breadcrumbs: Breadcrumb[]
@@ -15,7 +15,7 @@ type Props = {
 }
 
 /** Header of the inner pages: full-width photo with a blue overlay and a white title. */
-export function PageHero({breadcrumbs, title, subtitle, photo, sanityPhoto}: Props) {
+export function PageHero({ breadcrumbs, title, subtitle, photo, sanityPhoto }: Props) {
   return (
     <section className="relative overflow-hidden bg-blue-700 text-white">
       {sanityPhoto?.asset ? (

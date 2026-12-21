@@ -1,6 +1,6 @@
-import {test} from 'node:test'
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import {athleteId, granPrixCategory, parseFidalPage} from './fidal.ts'
+import { athleteId, granPrixCategory, parseFidalPage } from './fidal.ts'
 
 // Excerpt with the same structure as the FIDAL page (made-up names).
 const page = `<html><body><h2>Società</h2>
@@ -11,9 +11,9 @@ const page = `<html><body><h2>Società</h2>
 
 test('reads categories and athletes from the FIDAL page', () => {
   assert.deepEqual(parseFidalPage(page), [
-    {category: 'CF', lastName: 'Rossi', firstName: 'Anna', birthYear: 2011},
-    {category: 'CF', lastName: "D'Angelo", firstName: 'Maria Chiara', birthYear: 2012},
-    {category: 'SM50', lastName: 'Verdi', firstName: 'Luca', birthYear: 1974},
+    { category: 'CF', lastName: 'Rossi', firstName: 'Anna', birthYear: 2011 },
+    { category: 'CF', lastName: "D'Angelo", firstName: 'Maria Chiara', birthYear: 2012 },
+    { category: 'SM50', lastName: 'Verdi', firstName: 'Luca', birthYear: 1974 },
   ])
 })
 

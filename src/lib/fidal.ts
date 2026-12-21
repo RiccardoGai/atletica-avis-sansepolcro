@@ -5,9 +5,16 @@
 
 export const FIDAL_PAGE_URL = 'https://www.fidal.it/societa/Atletica-Avis-Sansepolcro/AR419'
 
-export type FidalRow = {category: string; lastName: string; firstName: string; birthYear: number}
+export type FidalRow = { category: string; lastName: string; firstName: string; birthYear: number }
 
-const entities: Record<string, string> = {'&amp;': '&', '&#039;': "'", '&#39;': "'", '&apos;': "'", '&quot;': '"', '&nbsp;': ' '}
+const entities: Record<string, string> = {
+  '&amp;': '&',
+  '&#039;': "'",
+  '&#39;': "'",
+  '&apos;': "'",
+  '&quot;': '"',
+  '&nbsp;': ' ',
+}
 
 function cleanText(html: string): string {
   return html
@@ -32,7 +39,7 @@ export function parseFidalPage(html: string): FidalRow[] {
       if (cells.length < 3) continue
       const birthYear = Number.parseInt(cells[2], 10)
       if (!cells[0] || !cells[1] || !Number.isFinite(birthYear)) continue
-      rows.push({category: code[1], lastName: cells[0], firstName: cells[1], birthYear})
+      rows.push({ category: code[1], lastName: cells[0], firstName: cells[1], birthYear })
     }
   }
   return rows

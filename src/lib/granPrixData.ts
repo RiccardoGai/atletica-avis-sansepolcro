@@ -1,6 +1,6 @@
-import {computeStandings, type SeasonCard, type StandingsRow} from './granPrix'
-import {qGranPrixYears, qSeason, qSeasonCards, type Season} from './queries'
-import {fetchSanity} from './sanity'
+import { computeStandings, type SeasonCard, type StandingsRow } from './granPrix'
+import { qGranPrixYears, qSeason, qSeasonCards, type Season } from './queries'
+import { fetchSanity } from './sanity'
 
 export type GranPrixData = {
   season: Season | null
@@ -23,12 +23,12 @@ function hasEnded(season: Season): boolean {
 export async function granPrix(year?: number): Promise<GranPrixData> {
   const years = await granPrixYears()
   const chosen = year ?? years[0]
-  const empty = {season: null, standings: [], closed: false, years}
+  const empty = { season: null, standings: [], closed: false, years }
   if (!chosen) return empty
-  const season = await fetchSanity<Season | null>(qSeason, {year: chosen}, null)
+  const season = await fetchSanity<Season | null>(qSeason, { year: chosen }, null)
   if (!season) return empty
-  const cards = await fetchSanity<SeasonCard[]>(qSeasonCards, {season: season._id}, [])
-  return {season, standings: computeStandings(cards, season.params), closed: hasEnded(season), years}
+  const cards = await fetchSanity<SeasonCard[]>(qSeasonCards, { season: season._id }, [])
+  return { season, standings: computeStandings(cards, season.params), closed: hasEnded(season), years }
 }
 
 /** For the home page: the latest season that already has standings. */
@@ -38,5 +38,5 @@ export async function granPrixForHome(): Promise<GranPrixData> {
     const data = await granPrix(year)
     if (data.standings.length) return data
   }
-  return years.length ? granPrix(years[0]) : {season: null, standings: [], closed: false, years}
+  return years.length ? granPrix(years[0]) : { season: null, standings: [], closed: false, years }
 }

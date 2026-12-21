@@ -1,10 +1,16 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
-import {describeRace, racePoints, RACE_TYPES, scoreCard, type RaceEntry} from '../../lib/granPrix'
+import { defineArrayMember, defineField, defineType } from 'sanity'
+import { describeRace, racePoints, RACE_TYPES, scoreCard, type RaceEntry } from '../../lib/granPrix'
 
 /** A race row as stored in Sanity (Italian field names). */
-type StoredRace = {gara?: string; data?: string | null; tipo?: string; km?: number | null; amica?: boolean}
+type StoredRace = { gara?: string; data?: string | null; tipo?: string; km?: number | null; amica?: boolean }
 
-const toRaceEntry = (r: StoredRace): RaceEntry => ({race: r.gara, date: r.data, type: r.tipo, km: r.km, friendly: r.amica})
+const toRaceEntry = (r: StoredRace): RaceEntry => ({
+  race: r.gara,
+  date: r.data,
+  type: r.tipo,
+  km: r.km,
+  friendly: r.amica,
+})
 
 /**
  * Gran Prix card of one athlete for one season.
@@ -19,28 +25,28 @@ export const granPrixCardType = defineType({
       name: 'stagione',
       title: 'Stagione',
       type: 'reference',
-      to: [{type: 'stagioneGranPrix'}],
-      options: {disableNew: true},
+      to: [{ type: 'stagioneGranPrix' }],
+      options: { disableNew: true },
       validation: (r) => r.required(),
     }),
     defineField({
       name: 'atleta',
       title: 'Atleta',
       type: 'reference',
-      to: [{type: 'atleta'}],
+      to: [{ type: 'atleta' }],
       description: 'Scrivi il cognome per cercarlo.',
-      options: {disableNew: true},
+      options: { disableNew: true },
       validation: (r) =>
         r.required().custom(async (value, context) => {
-          const athlete = (value as {_ref?: string} | undefined)?._ref
-          const season = (context.document?.stagione as {_ref?: string} | undefined)?._ref
+          const athlete = (value as { _ref?: string } | undefined)?._ref
+          const season = (context.document?.stagione as { _ref?: string } | undefined)?._ref
           if (!athlete || !season) return true
           const id = (context.document?._id ?? '').replace(/^drafts\./, '')
           const duplicates = await context
-            .getClient({apiVersion: '2026-12-01'})
+            .getClient({ apiVersion: '2026-12-01' })
             .fetch<number>(
               'count(*[_type == "granPrixAtleta" && stagione._ref == $season && atleta._ref == $athlete && !(_id in [$id, "drafts." + $id])])',
-              {season, athlete, id},
+              { season, athlete, id },
             )
           return duplicates > 0 ? 'Questo atleta ha già una scheda in questa stagione: aggiungi le gare lì.' : true
         }),
@@ -49,7 +55,7 @@ export const granPrixCardType = defineType({
       name: 'categoria',
       title: 'Categoria per questa stagione',
       type: 'string',
-      options: {list: ['A', 'B', 'C', 'D'], layout: 'radio', direction: 'horizontal'},
+      options: { list: ['A', 'B', 'C', 'D'], layout: 'radio', direction: 'horizontal' },
       description: 'Lascia vuoto per usare quella dell’atleta. Serve solo per le eccezioni.',
     }),
     defineField({
@@ -63,13 +69,13 @@ export const granPrixCardType = defineType({
           name: 'garaGP',
           title: 'Gara',
           fields: [
-            defineField({name: 'gara', title: 'Gara', type: 'string', validation: (r) => r.required()}),
-            defineField({name: 'data', title: 'Data', type: 'date'}),
+            defineField({ name: 'gara', title: 'Gara', type: 'string', validation: (r) => r.required() }),
+            defineField({ name: 'data', title: 'Data', type: 'date' }),
             defineField({
               name: 'tipo',
               title: 'Tipo',
               type: 'string',
-              options: {list: RACE_TYPES, layout: 'dropdown'},
+              options: { list: RACE_TYPES, layout: 'dropdown' },
               initialValue: 'corsa',
               validation: (r) => r.required(),
             }),
@@ -77,7 +83,7 @@ export const granPrixCardType = defineType({
               name: 'km',
               title: 'Chilometri',
               type: 'number',
-              hidden: ({parent}) => (parent as StoredRace | undefined)?.tipo !== 'corsa',
+              hidden: ({ parent }) => (parent as StoredRace | undefined)?.tipo !== 'corsa',
               validation: (r) =>
                 r.custom((km, context) => {
                   const race = context.parent as StoredRace | undefined
@@ -90,11 +96,11 @@ export const granPrixCardType = defineType({
               title: 'Gara amica (B): punti raddoppiati',
               type: 'boolean',
               initialValue: false,
-              hidden: ({parent}) => (parent as StoredRace | undefined)?.tipo === 'garaA',
+              hidden: ({ parent }) => (parent as StoredRace | undefined)?.tipo === 'garaA',
             }),
           ],
           preview: {
-            select: {race: 'gara', date: 'data', type: 'tipo', km: 'km', friendly: 'amica'},
+            select: { race: 'gara', date: 'data', type: 'tipo', km: 'km', friendly: 'amica' },
             prepare: (r: RaceEntry) => ({
               title: `${r.race ?? 'Gara'} · ${racePoints(r)} punti`,
               subtitle: [r.date, describeRace(r)].filter(Boolean).join(' · '),
@@ -105,8 +111,18 @@ export const granPrixCardType = defineType({
     }),
   ],
   preview: {
-    select: {lastName: 'atleta.cognome', firstName: 'atleta.nome', year: 'stagione.anno', races: 'gare'},
-    prepare: ({lastName, firstName, year, races}: {lastName?: string; firstName?: string; year?: number; races?: StoredRace[]}) => {
+    select: { lastName: 'atleta.cognome', firstName: 'atleta.nome', year: 'stagione.anno', races: 'gare' },
+    prepare: ({
+      lastName,
+      firstName,
+      year,
+      races,
+    }: {
+      lastName?: string
+      firstName?: string
+      year?: number
+      races?: StoredRace[]
+    }) => {
       const card = scoreCard(races?.map(toRaceEntry))
       return {
         title: `${lastName ?? ''} ${firstName ?? ''}`.trim() || 'Nuova scheda',

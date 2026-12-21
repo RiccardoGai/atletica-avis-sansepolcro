@@ -1,7 +1,14 @@
-import type {StructureResolver} from 'sanity/structure'
+import type { StructureResolver } from 'sanity/structure'
 
 /** Types reached through their own menu entries above, so they are left out of the generic list. */
-const hidden = ['impostazioniSito', 'alboDoroGranPrix', 'stagioneGranPrix', 'granPrixAtleta']
+const hidden = [
+  'impostazioniSito',
+  'alboDoroGranPrix',
+  'stagioneGranPrix',
+  'granPrixAtleta',
+  'tesseramento',
+  'settoreGiovanile',
+]
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -11,6 +18,14 @@ export const structure: StructureResolver = (S) =>
         .title('Impostazioni sito')
         .id('impostazioniSito')
         .child(S.document().schemaType('impostazioniSito').documentId('impostazioniSito')),
+      S.listItem()
+        .title('Tesseramento')
+        .id('tesseramento')
+        .child(S.document().schemaType('tesseramento').documentId('tesseramento')),
+      S.listItem()
+        .title('Settore giovanile')
+        .id('settoreGiovanile')
+        .child(S.document().schemaType('settoreGiovanile').documentId('settoreGiovanile')),
       S.listItem()
         .title('Gran Prix')
         .id('granPrix')
@@ -29,9 +44,11 @@ export const structure: StructureResolver = (S) =>
                         .title('Schede atleti')
                         .schemaType('granPrixAtleta')
                         .filter('_type == "granPrixAtleta" && stagione._ref == $season')
-                        .params({season: seasonId.replace(/^drafts\./, '')})
+                        .params({ season: seasonId.replace(/^drafts\./, '') })
                         .initialValueTemplates([
-                          S.initialValueTemplateItem('granPrixCard-season', {seasonId: seasonId.replace(/^drafts\./, '')}),
+                          S.initialValueTemplateItem('granPrixCard-season', {
+                            seasonId: seasonId.replace(/^drafts\./, ''),
+                          }),
                         ]),
                     ),
                 ),

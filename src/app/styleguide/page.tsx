@@ -1,13 +1,13 @@
-import type {Metadata} from 'next'
+import type { Metadata } from 'next'
 import Image from 'next/image'
-import {notFound} from 'next/navigation'
+import { notFound } from 'next/navigation'
 import s from './styleguide.module.css'
 
 // Site style guide (ports the "Stile" artboard of the design canvas).
 // Local development only: with `next build` / in production the page answers 404.
 export const metadata: Metadata = {
   title: 'Guida di stile',
-  robots: {index: false, follow: false},
+  robots: { index: false, follow: false },
 }
 
 // WCAG contrast between two hex colours.
@@ -27,44 +27,74 @@ const oneDecimal = (n: number) => n.toFixed(1)
 const textOn = (background: string) => (contrast(background, '#FFFFFF') >= 4.5 ? '#FFFFFF' : '#0B1F4A')
 
 const MAIN_COLORS = [
-  {name: 'Blu Altotevere', hex: '#004DBF', role: 'azzurro 600', note: 'Lo stesso blu del sito del Triathlon Altotevere. Bottoni, link, fasce.'},
-  {name: 'Azzurro maglia', hex: '#3C78D2', role: 'azzurro 400', note: 'Vicino alle canotte. Grafica, barre, numeri grandi. Non per testo piccolo.'},
-  {name: 'Blu notte', hex: '#0B1F4A', role: 'azzurro 900', note: 'Titoli e testi importanti. Mai come grande fondo.'},
-  {name: 'Cielo', hex: '#EEF4FD', role: 'azzurro 50', note: 'Fondo delle sezioni alternate, al posto del grigio.'},
-  {name: 'Bianco', hex: '#FFFFFF', role: 'neutro 0', note: 'Fondo principale. Come la maglia.'},
-  {name: 'Rosso Avis', hex: '#E00018', role: 'solo accento', note: 'Solo logo, “in diretta”, avvisi. Mai fondi, mai bottoni.'},
+  {
+    name: 'Blu Altotevere',
+    hex: '#004DBF',
+    role: 'azzurro 600',
+    note: 'Lo stesso blu del sito del Triathlon Altotevere. Bottoni, link, fasce.',
+  },
+  {
+    name: 'Azzurro maglia',
+    hex: '#3C78D2',
+    role: 'azzurro 400',
+    note: 'Vicino alle canotte. Grafica, barre, numeri grandi. Non per testo piccolo.',
+  },
+  { name: 'Blu notte', hex: '#0B1F4A', role: 'azzurro 900', note: 'Titoli e testi importanti. Mai come grande fondo.' },
+  { name: 'Cielo', hex: '#EEF4FD', role: 'azzurro 50', note: 'Fondo delle sezioni alternate, al posto del grigio.' },
+  { name: 'Bianco', hex: '#FFFFFF', role: 'neutro 0', note: 'Fondo principale. Come la maglia.' },
+  {
+    name: 'Rosso Avis',
+    hex: '#E00018',
+    role: 'solo accento',
+    note: 'Solo logo, “in diretta”, avvisi. Mai fondi, mai bottoni.',
+  },
 ]
 
 const BLUES: [string, string][] = [
-  ['50', '#EEF4FD'], ['100', '#D8E6FA'], ['200', '#B0CCF4'], ['300', '#7FAAEA'], ['400', '#3C78D2'], ['500', '#1F63CC'],
-  ['600 ★', '#004DBF'], ['700', '#00378C'], ['800', '#062B6B'], ['900', '#0B1F4A'],
+  ['50', '#EEF4FD'],
+  ['100', '#D8E6FA'],
+  ['200', '#B0CCF4'],
+  ['300', '#7FAAEA'],
+  ['400', '#3C78D2'],
+  ['500', '#1F63CC'],
+  ['600 ★', '#004DBF'],
+  ['700', '#00378C'],
+  ['800', '#062B6B'],
+  ['900', '#0B1F4A'],
 ]
 const NEUTRALS: [string, string][] = [
-  ['0', '#FFFFFF'], ['50', '#F6F8FB'], ['100', '#EDF1F6'], ['200', '#DCE3EC'], ['300', '#C2CCD8'],
-  ['400', '#93A1B3'], ['500', '#6A7A8F'], ['600', '#4E5D71'], ['700 ★', '#394657'],
+  ['0', '#FFFFFF'],
+  ['50', '#F6F8FB'],
+  ['100', '#EDF1F6'],
+  ['200', '#DCE3EC'],
+  ['300', '#C2CCD8'],
+  ['400', '#93A1B3'],
+  ['500', '#6A7A8F'],
+  ['600', '#4E5D71'],
+  ['700 ★', '#394657'],
 ]
 const SERVICE_COLORS = [
-  {name: 'Oro', hex: '#D9A21B', use: '1° posto'},
-  {name: 'Argento', hex: '#9AA6B2', use: '2° posto'},
-  {name: 'Bronzo', hex: '#B86E3C', use: '3° posto'},
-  {name: 'Verde triathlon', hex: '#1E8C4B', use: 'solo successo e link al triathlon'},
-  {name: 'Attenzione', hex: '#B86E00', use: 'avvisi'},
-  {name: 'Errore', hex: '#C70016', use: 'campo sbagliato'},
+  { name: 'Oro', hex: '#D9A21B', use: '1° posto' },
+  { name: 'Argento', hex: '#9AA6B2', use: '2° posto' },
+  { name: 'Bronzo', hex: '#B86E3C', use: '3° posto' },
+  { name: 'Verde triathlon', hex: '#1E8C4B', use: 'solo successo e link al triathlon' },
+  { name: 'Attenzione', hex: '#B86E00', use: 'avvisi' },
+  { name: 'Errore', hex: '#C70016', use: 'campo sbagliato' },
 ]
 const PAIRS = [
-  {background: '#FFFFFF', text: '#0B1F4A', name: 'Titolo su bianco'},
-  {background: '#FFFFFF', text: '#394657', name: 'Testo su bianco'},
-  {background: '#EEF4FD', text: '#4E5D71', name: 'Testo secondario su cielo'},
-  {background: '#004DBF', text: '#FFFFFF', name: 'Bottone / fascia blu'},
-  {background: '#3C78D2', text: '#FFFFFF', name: 'Bianco su azzurro maglia'},
-  {background: '#B0CCF4', text: '#0B1F4A', name: 'Testo su azzurro 200'},
-  {background: '#FFFFFF', text: '#C70016', name: 'Rosso testo su bianco'},
-  {background: '#0B1F4A', text: '#FFFFFF', name: 'Bianco su blu notte'},
+  { background: '#FFFFFF', text: '#0B1F4A', name: 'Titolo su bianco' },
+  { background: '#FFFFFF', text: '#394657', name: 'Testo su bianco' },
+  { background: '#EEF4FD', text: '#4E5D71', name: 'Testo secondario su cielo' },
+  { background: '#004DBF', text: '#FFFFFF', name: 'Bottone / fascia blu' },
+  { background: '#3C78D2', text: '#FFFFFF', name: 'Bianco su azzurro maglia' },
+  { background: '#B0CCF4', text: '#0B1F4A', name: 'Testo su azzurro 200' },
+  { background: '#FFFFFF', text: '#C70016', name: 'Rosso testo su bianco' },
+  { background: '#0B1F4A', text: '#FFFFFF', name: 'Bianco su blu notte' },
 ]
 const PODIUM = [
-  {pos: 1, name: 'Baldi', points: 661},
-  {pos: 2, name: 'Pettinari', points: 461},
-  {pos: 3, name: 'Pacini', points: 405},
+  { pos: 1, name: 'Baldi', points: 661 },
+  { pos: 2, name: 'Pettinari', points: 461 },
+  { pos: 3, name: 'Pacini', points: 405 },
 ]
 const TYPE_SCALE: [string, number, string][] = [
   ['Display 120', 120, 'Avis'],
@@ -73,7 +103,7 @@ const TYPE_SCALE: [string, number, string][] = [
   ['H3 36', 36, 'Corricastello 2026'],
 ]
 
-function Section({title, note, children}: {title: string; note: string; children: React.ReactNode}) {
+function Section({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
   return (
     <section className={s.section}>
       <h2 className="display">{title}</h2>
@@ -83,12 +113,12 @@ function Section({title, note, children}: {title: string; note: string; children
   )
 }
 
-function Scale({colors}: {colors: [string, string][]}) {
+function Scale({ colors }: { colors: [string, string][] }) {
   return (
     <div className={s.scale}>
       {colors.map(([name, hex]) => (
         <div key={hex}>
-          <div className={s.chip} style={{background: hex, color: textOn(hex)}}>
+          <div className={s.chip} style={{ background: hex, color: textOn(hex) }}>
             {name}
           </div>
           <div className={`${s.code} mt-1.5 text-[13px]`}>{hex}</div>
@@ -119,7 +149,7 @@ export default function StyleGuide() {
           <div className={s.grid6}>
             {MAIN_COLORS.map((c) => (
               <div key={c.hex} className={s.swatch}>
-                <div className={`display ${s.swatch__sample}`} style={{background: c.hex, color: textOn(c.hex)}}>
+                <div className={`display ${s.swatch__sample}`} style={{ background: c.hex, color: textOn(c.hex) }}>
                   {c.name}
                 </div>
                 <div className={s.swatch__info}>
@@ -134,7 +164,10 @@ export default function StyleGuide() {
           </div>
         </Section>
 
-        <Section title="2 · Quanto usarli" note="Su ogni pagina: tanto bianco, azzurro per dare ritmo, blu notte per leggere, rosso quasi niente.">
+        <Section
+          title="2 · Quanto usarli"
+          note="Su ogni pagina: tanto bianco, azzurro per dare ritmo, blu notte per leggere, rosso quasi niente."
+        >
           <div className={s.bar}>
             <div className="flex-60 bg-white text-blue-900">Bianco 60%</div>
             <div className="flex-15 bg-blue-50 text-blue-900">Cielo 15%</div>
@@ -152,7 +185,10 @@ export default function StyleGuide() {
           <Scale colors={BLUES} />
         </Section>
 
-        <Section title="4 · Neutri" note="Grigi leggermente azzurri (classi Tailwind gray-0 … gray-700), per testi, bordi e fondi. ★ = colore del testo.">
+        <Section
+          title="4 · Neutri"
+          note="Grigi leggermente azzurri (classi Tailwind gray-0 … gray-700), per testi, bordi e fondi. ★ = colore del testo."
+        >
           <Scale colors={NEUTRALS} />
         </Section>
 
@@ -160,7 +196,7 @@ export default function StyleGuide() {
           <div className={s.grid6}>
             {SERVICE_COLORS.map((c) => (
               <div key={c.hex} className={s.service}>
-                <span style={{background: c.hex}} />
+                <span style={{ background: c.hex }} />
                 <div>
                   <div className="font-semibold text-[#151C25]">{c.name}</div>
                   <div className={`${s.code} text-[13px]`}>{c.hex}</div>
@@ -171,12 +207,15 @@ export default function StyleGuide() {
           </div>
         </Section>
 
-        <Section title="6 · Coppie testo e fondo" note="Contrasto calcolato. AA = leggibile come testo normale; “solo grande” = solo titoli da 24 px in su.">
+        <Section
+          title="6 · Coppie testo e fondo"
+          note="Contrasto calcolato. AA = leggibile come testo normale; “solo grande” = solo titoli da 24 px in su."
+        >
           <div className={s.grid4}>
             {PAIRS.map((c) => {
               const ratio = contrast(c.background, c.text)
               return (
-                <div key={c.name} className={s.pair} style={{background: c.background, color: c.text}}>
+                <div key={c.name} className={s.pair} style={{ background: c.background, color: c.text }}>
                   <div className="display">Aa Gran Prix</div>
                   <div className="mt-1 text-[14px]">{c.name}</div>
                   <div className="mt-2 text-[13px] font-semibold">
@@ -188,13 +227,16 @@ export default function StyleGuide() {
           </div>
         </Section>
 
-        <Section title="7 · Caratteri" note="Bebas Neue (.display) per titoli e numeri, sempre maiuscolo. Poppins per tutto il resto.">
+        <Section
+          title="7 · Caratteri"
+          note="Bebas Neue (.display) per titoli e numeri, sempre maiuscolo. Poppins per tutto il resto."
+        >
           <div className={s.two}>
             <div>
               {TYPE_SCALE.map(([name, px, text]) => (
                 <div key={name} className={s.row}>
                   <span>{name}</span>
-                  <span className="display" style={{fontSize: px}}>
+                  <span className="display" style={{ fontSize: px }}>
                     {text}
                   </span>
                 </div>
@@ -211,7 +253,9 @@ export default function StyleGuide() {
               </div>
               <div className={s.item}>
                 <div className={`${s.small} text-[13px]`}>Attacco · .lead · Poppins 500 · 22</div>
-                <div className="text-[22px] leading-normal font-medium text-heading">Il Gran Prix è la classifica sociale dei nostri atleti.</div>
+                <div className="text-[22px] leading-normal font-medium text-heading">
+                  Il Gran Prix è la classifica sociale dei nostri atleti.
+                </div>
               </div>
               <div className={s.item}>
                 <div className={`${s.small} text-[13px]`}>Testo · Poppins 400 · 17 · interlinea 1,7</div>
@@ -227,7 +271,10 @@ export default function StyleGuide() {
           </div>
         </Section>
 
-        <Section title="8 · Componenti" note="Classi reali del sito (componenti in globals.css). Angoli 4 px, niente ombre, niente sfumature.">
+        <Section
+          title="8 · Componenti"
+          note="Classi reali del sito (componenti in globals.css). Angoli 4 px, niente ombre, niente sfumature."
+        >
           <div className={s.three}>
             <div className={s.panel}>
               <div className={`${s.small} text-[13px]`}>Bottoni · .button--solid / --outline / --ghost</div>
@@ -270,7 +317,7 @@ export default function StyleGuide() {
                         <span className="standings__name">
                           <span className="display">{r.name}</span>
                           <span className="standings__bar" aria-hidden="true">
-                            <span style={{width: `${Math.round((r.points / PODIUM[0].points) * 100)}%`}} />
+                            <span style={{ width: `${Math.round((r.points / PODIUM[0].points) * 100)}%` }} />
                           </span>
                         </span>
                         <span className="display standings__points">{r.points}</span>

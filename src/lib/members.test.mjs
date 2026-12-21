@@ -1,6 +1,6 @@
-import {test} from 'node:test'
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import {groupFromCategory, initials} from './members.ts'
+import { groupFromCategory, initials } from './members.ts'
 
 test('group from the FIDAL category', () => {
   assert.equal(groupFromCategory('SM50'), 'masters')

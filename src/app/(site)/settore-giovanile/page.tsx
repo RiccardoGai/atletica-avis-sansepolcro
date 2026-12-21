@@ -1,43 +1,52 @@
-import type {Metadata} from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import {NewsCard} from '@/components/NewsCard'
-import {PageHero} from '@/components/PageHero'
-import {RichText} from '@/components/RichText'
-import {qNewsByCategory, qPageBySection, qSettings, type ArticleSummary, type Page, type SiteSettings} from '@/lib/queries'
-import {fetchSanity} from '@/lib/sanity'
+import { NewsCard } from '@/components/NewsCard'
+import { PageHero } from '@/components/PageHero'
+import { RichText } from '@/components/RichText'
+import {
+  qNewsByCategory,
+  qSettings,
+  qSettoreGiovanile,
+  type ArticleSummary,
+  type SiteSettings,
+  type YouthPage,
+} from '@/lib/queries'
+import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Settore giovanile',
-  description: 'Atletica leggera per ragazze e ragazzi a Sansepolcro: corsa, salti e lanci con gli istruttori dell’Atletica Avis.',
+  description:
+    'Atletica leggera per ragazze e ragazzi a Sansepolcro: corsa, salti e lanci con gli istruttori dell’Atletica Avis.',
 }
 
 export default async function YouthPage() {
   const [page, news, settings] = await Promise.all([
-    fetchSanity<Page | null>(qPageBySection, {section: 'giovanile'}, null),
-    fetchSanity<ArticleSummary[]>(qNewsByCategory, {category: 'giovanile', count: 3}, []),
+    fetchSanity<YouthPage | null>(qSettoreGiovanile, {}, null),
+    fetchSanity<ArticleSummary[]>(qNewsByCategory, { category: 'giovanile', count: 3 }, []),
     fetchSanity<SiteSettings | null>(qSettings, {}, null),
   ])
 
   return (
     <>
       <PageHero
-        breadcrumbs={[{href: '/', label: 'Home'}, {label: 'Settore giovanile'}]}
+        breadcrumbs={[{ href: '/', label: 'Home' }, { label: 'Settore giovanile' }]}
         title={page?.title || 'Settore giovanile'}
         subtitle="Corsa, salti e lanci per ragazze e ragazzi, con gli istruttori della società."
         photo="/foto/giovanile.jpg"
       />
       <div className="wrap flex flex-wrap gap-12 pt-14">
-        <article className="rich-text min-w-0 flex-[1_1_640px] max-w-190">
+        <article className="rich-text max-w-190 min-w-0 flex-[1_1_640px]">
           {page?.body?.length ? (
             <RichText value={page.body} />
           ) : (
             <>
               <p className="lead">L’atletica è il primo sport: si corre, si salta, si lancia, si gioca insieme.</p>
               <p>
-                Il settore giovanile dell’Atletica Avis Sansepolcro accoglie ragazze e ragazzi che vogliono provare l’atletica leggera, con
-                allenamenti di gruppo e le prime gare. Scrivici per sapere età, giorni e orari della stagione.
+                Il settore giovanile dell’Atletica Avis Sansepolcro accoglie ragazze e ragazzi che vogliono provare
+                l’atletica leggera, con allenamenti di gruppo e le prime gare. Scrivici per sapere età, giorni e orari
+                della stagione.
               </p>
             </>
           )}

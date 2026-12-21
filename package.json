@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "node --experimental-strip-types --test src/lib/*.test.mjs",
     "members": "sanity exec scripts/sync-members.ts --with-user-token --",
     "members:write": "sanity exec scripts/sync-members.ts --with-user-token -- --apply"
@@ -27,6 +30,10 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }

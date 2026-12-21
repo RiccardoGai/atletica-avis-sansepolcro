@@ -1,25 +1,31 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
-import {articleCategories, richTextField} from './shared'
+import { defineArrayMember, defineField, defineType } from 'sanity'
+import { articleCategories, richTextField } from './shared'
 
 export const articleType = defineType({
   name: 'articolo',
   title: 'Articolo',
   type: 'document',
   fields: [
-    defineField({name: 'titolo', title: 'Titolo', type: 'string', validation: (r) => r.required().max(120)}),
+    defineField({ name: 'titolo', title: 'Titolo', type: 'string', validation: (r) => r.required().max(120) }),
     defineField({
       name: 'slug',
       title: 'Indirizzo della pagina',
       type: 'slug',
-      options: {source: 'titolo', maxLength: 96},
+      options: { source: 'titolo', maxLength: 96 },
       validation: (r) => r.required(),
     }),
-    defineField({name: 'data', title: 'Data', type: 'datetime', initialValue: () => new Date().toISOString(), validation: (r) => r.required()}),
+    defineField({
+      name: 'data',
+      title: 'Data',
+      type: 'datetime',
+      initialValue: () => new Date().toISOString(),
+      validation: (r) => r.required(),
+    }),
     defineField({
       name: 'categoria',
       title: 'Categoria',
       type: 'string',
-      options: {list: articleCategories, layout: 'radio'},
+      options: { list: articleCategories, layout: 'radio' },
       initialValue: 'gare',
       validation: (r) => r.required(),
     }),
@@ -27,10 +33,12 @@ export const articleType = defineType({
       name: 'copertina',
       title: 'Foto di copertina',
       type: 'image',
-      options: {hotspot: true},
-      fields: [defineField({name: 'alt', title: 'Descrizione della foto', type: 'string', validation: (r) => r.required()})],
+      options: { hotspot: true },
+      fields: [
+        defineField({ name: 'alt', title: 'Descrizione della foto', type: 'string', validation: (r) => r.required() }),
+      ],
     }),
-    defineField({name: 'sommario', title: 'Riga di sintesi', type: 'text', rows: 2, validation: (r) => r.max(200)}),
+    defineField({ name: 'sommario', title: 'Riga di sintesi', type: 'text', rows: 2, validation: (r) => r.max(200) }),
     richTextField('corpo', 'Testo'),
     defineField({
       name: 'foto',
@@ -39,19 +47,24 @@ export const articleType = defineType({
       of: [
         defineArrayMember({
           type: 'image',
-          options: {hotspot: true},
+          options: { hotspot: true },
           fields: [
-            defineField({name: 'alt', title: 'Descrizione della foto', type: 'string', validation: (r) => r.required()}),
-            defineField({name: 'didascalia', title: 'Didascalia', type: 'string'}),
+            defineField({
+              name: 'alt',
+              title: 'Descrizione della foto',
+              type: 'string',
+              validation: (r) => r.required(),
+            }),
+            defineField({ name: 'didascalia', title: 'Didascalia', type: 'string' }),
           ],
         }),
       ],
-      options: {layout: 'grid'},
+      options: { layout: 'grid' },
     }),
   ],
-  orderings: [{title: 'Più recenti prima', name: 'dataDesc', by: [{field: 'data', direction: 'desc'}]}],
+  orderings: [{ title: 'Più recenti prima', name: 'dataDesc', by: [{ field: 'data', direction: 'desc' }] }],
   preview: {
-    select: {title: 'titolo', subtitle: 'data', media: 'copertina'},
-    prepare: ({title, subtitle, media}) => ({title, subtitle: subtitle?.slice(0, 10), media}),
+    select: { title: 'titolo', subtitle: 'data', media: 'copertina' },
+    prepare: ({ title, subtitle, media }) => ({ title, subtitle: subtitle?.slice(0, 10), media }),
   },
 })

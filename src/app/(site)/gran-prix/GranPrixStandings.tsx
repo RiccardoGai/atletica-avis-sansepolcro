@@ -1,20 +1,20 @@
 'use client'
 
-import {useState} from 'react'
-import {categoryStandings, describeRace, fullName, type StandingsRow} from '@/lib/granPrix'
+import { useState } from 'react'
+import { categoryStandings, describeRace, fullName, type StandingsRow } from '@/lib/granPrix'
 
 type Props = {
   standings: StandingsRow[]
-  categories: {code: string; name: string}[]
+  categories: { code: string; name: string }[]
 }
 
-const dayFormat = new Intl.DateTimeFormat('it-IT', {day: 'numeric', month: 'short', timeZone: 'Europe/Rome'})
+const dayFormat = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'Europe/Rome' })
 const shortDate = (d?: string | null) => (d ? dayFormat.format(new Date(`${d}T12:00:00`)) : '')
 
-export function GranPrixStandings({standings, categories}: Props) {
+export function GranPrixStandings({ standings, categories }: Props) {
   const [selected, setSelected] = useState('overall')
   const tabs = [
-    {code: 'overall', label: 'Assoluti', title: 'Classifica assoluta'},
+    { code: 'overall', label: 'Assoluti', title: 'Classifica assoluta' },
     ...categories.map((c) => ({
       code: c.code,
       label: c.code === 'D' ? 'Donne' : `Cat. ${c.code}`,
@@ -29,7 +29,14 @@ export function GranPrixStandings({standings, categories}: Props) {
     <>
       <div role="group" aria-label="Scegli la classifica" className="flex flex-wrap gap-2">
         {tabs.map((t) => (
-          <button key={t.code} type="button" className="tab" aria-pressed={t.code === selected} title={t.title} onClick={() => setSelected(t.code)}>
+          <button
+            key={t.code}
+            type="button"
+            className="tab"
+            aria-pressed={t.code === selected}
+            title={t.title}
+            onClick={() => setSelected(t.code)}
+          >
             {t.label}
           </button>
         ))}
@@ -37,7 +44,9 @@ export function GranPrixStandings({standings, categories}: Props) {
       <h2 className="display mt-7.5 mb-1.5 text-[56px]" aria-live="polite">
         {title}
       </h2>
-      {rows.length ? <p className="mt-0 mb-4 text-[14px] text-gray-600">Apri un atleta per vedere gare e punti.</p> : null}
+      {rows.length ? (
+        <p className="mt-0 mb-4 text-[14px] text-gray-600">Apri un atleta per vedere gare e punti.</p>
+      ) : null}
       {rows.length ? (
         <ol className="standings">
           {rows.map((r) => (
@@ -52,14 +61,25 @@ export function GranPrixStandings({standings, categories}: Props) {
                       {r.bonus ? ` · bonus ${r.bonus}` : ''}
                     </span>
                     <span className="standings__bar" aria-hidden="true">
-                      <span style={{width: `${Math.round((r.points / maxPoints) * 100)}%`}} />
+                      <span style={{ width: `${Math.round((r.points / maxPoints) * 100)}%` }} />
                     </span>
                   </span>
                   <span className="display standings__points">
                     {r.points}
                     <span className="sr-only"> punti</span>
                   </span>
-                  <svg className="standings__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="standings__arrow"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </summary>

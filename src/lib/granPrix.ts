@@ -14,13 +14,13 @@
 export type RaceType = 'corsa' | 'garaA' | 'triathlonSprint' | 'triathlonOlimpico' | 'triathlon703' | 'ironman'
 
 /** Race types with their Italian labels (shown in the Studio and on the site). */
-export const RACE_TYPES: {value: RaceType; title: string}[] = [
-  {value: 'corsa', title: 'Corsa (chilometri)'},
-  {value: 'garaA', title: 'Gara di società (A), anche da organizzatore'},
-  {value: 'triathlonSprint', title: 'Triathlon sprint o duathlon'},
-  {value: 'triathlonOlimpico', title: 'Triathlon olimpico'},
-  {value: 'triathlon703', title: 'Triathlon 70.3'},
-  {value: 'ironman', title: 'Ironman'},
+export const RACE_TYPES: { value: RaceType; title: string }[] = [
+  { value: 'corsa', title: 'Corsa (chilometri)' },
+  { value: 'garaA', title: 'Gara di società (A), anche da organizzatore' },
+  { value: 'triathlonSprint', title: 'Triathlon sprint o duathlon' },
+  { value: 'triathlonOlimpico', title: 'Triathlon olimpico' },
+  { value: 'triathlon703', title: 'Triathlon 70.3' },
+  { value: 'ironman', title: 'Ironman' },
 ]
 
 export type ScoringParams = {
@@ -58,7 +58,7 @@ export type SeasonCard = {
   races?: RaceEntry[] | null
 }
 
-export type ScoredRace = RaceEntry & {points: number}
+export type ScoredRace = RaceEntry & { points: number }
 
 export type StandingsRow = {
   position: number
@@ -81,7 +81,8 @@ export const DEFAULT_PARAMS: Required<ScoringParams> = {
 }
 
 export function completeParams(p?: ScoringParams | null): Required<ScoringParams> {
-  const value = (v: number | undefined, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback)
+  const value = (v: number | undefined, fallback: number) =>
+    typeof v === 'number' && Number.isFinite(v) ? v : fallback
   return {
     sprintTriathlon: value(p?.sprintTriathlon, DEFAULT_PARAMS.sprintTriathlon),
     olympicTriathlon: value(p?.olympicTriathlon, DEFAULT_PARAMS.olympicTriathlon),
@@ -135,10 +136,10 @@ export function milestoneBonus(races: number, params?: ScoringParams | null): nu
 /** Card total: race points, bonus and row-by-row details. */
 export function scoreCard(races: RaceEntry[] | null | undefined, params?: ScoringParams | null) {
   const p = completeParams(params)
-  const details: ScoredRace[] = (races ?? []).map((r) => ({...r, points: racePoints(r, p)}))
+  const details: ScoredRace[] = (races ?? []).map((r) => ({ ...r, points: racePoints(r, p) }))
   const bonus = milestoneBonus(details.length, p)
   const points = details.reduce((sum, r) => sum + r.points, 0) + bonus
-  return {points, races: details.length, bonus, details}
+  return { points, races: details.length, bonus, details }
 }
 
 /** Overall standings from the season's cards. Equal points share the same position. */
@@ -146,8 +147,8 @@ export function computeStandings(cards: SeasonCard[], params?: ScoringParams | n
   const rows = cards
     .filter((c) => c.athlete?._id)
     .map((c) => {
-      const athlete = {...c.athlete!, gpCategory: c.category || c.athlete!.gpCategory || null}
-      return {athlete, ...scoreCard(c.races, params)}
+      const athlete = { ...c.athlete!, gpCategory: c.category || c.athlete!.gpCategory || null }
+      return { athlete, ...scoreCard(c.races, params) }
     })
     .filter((r) => r.races > 0)
   rows.sort((a, b) => b.points - a.points || fullName(a.athlete).localeCompare(fullName(b.athlete), 'it'))
@@ -164,7 +165,7 @@ function withPositions(rows: Omit<StandingsRow, 'position'>[]): StandingsRow[] {
   rows.forEach((row, i) => {
     const previous = list[i - 1]
     const position = previous && previous.points === row.points ? previous.position : i + 1
-    list.push({...row, position})
+    list.push({ ...row, position })
   })
   return list
 }

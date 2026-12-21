@@ -1,16 +1,19 @@
-import {Image} from 'next-sanity/image'
-import {dataset, projectId} from '@/sanity/env'
-import type {SanityImage} from '@/lib/queries'
+import { Image } from 'next-sanity/image'
+import { dataset, projectId } from '@/sanity/env'
+import type { SanityImage } from '@/lib/queries'
 
 type Props = {
   image?: SanityImage | null
   sizes: string
   priority?: boolean
   alt?: string
+  className?: string
+  /** "cover" fills the container cropping the image; "contain" shows the whole image (logos). */
+  fit?: 'cover' | 'contain'
 }
 
 /** Photo from Sanity that fills its container (the container needs position: relative). */
-export function SanityPhoto({image, sizes, priority, alt}: Props) {
+export function SanityPhoto({ image, sizes, priority, alt, className, fit = 'cover' }: Props) {
   if (!image?.asset?._ref) return null
   return (
     <Image
@@ -19,7 +22,7 @@ export function SanityPhoto({image, sizes, priority, alt}: Props) {
       dataset={dataset}
       alt={alt ?? image.alt ?? ''}
       fill
-      className="object-cover"
+      className={`${className ?? ''} ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
       sizes={sizes}
       priority={priority}
     />

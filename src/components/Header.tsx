@@ -1,16 +1,30 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import {Menu} from './Menu'
+import { SanityPhoto } from './SanityPhoto'
+import { Menu } from './Menu'
+import type { SiteSettings } from '@/lib/queries'
 
-export function Header() {
+export function Header({ settings }: { settings: SiteSettings | null }) {
+  const triathlonUrl = settings?.triathlonUrl || 'https://www.triathlonaltotevere.it/'
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/97">
-      <div className="wrap relative flex min-h-17 items-center justify-between gap-6">
+      <div className="wrap relative mx-auto flex min-h-17 items-center justify-between gap-6 px-4 py-3 md:px-8">
         <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Atletica Avis Sansepolcro, home">
-          <Image src="/logo.png" alt="" width={88} height={48} priority className="h-12 w-auto" />
-          <span className="font-display text-[26px] leading-none text-blue-900 uppercase">Atletica Avis Sansepolcro</span>
+          {settings?.logo?.asset?._ref ? (
+            <div className="relative h-18 w-30">
+              <SanityPhoto
+                className="!object-contain"
+                image={settings.logo}
+                sizes="88px"
+                alt={settings.logo.alt || ''}
+                priority
+              />
+            </div>
+          ) : null}
+          <span className="font-display text-[26px] leading-none text-blue-900 uppercase">
+            {settings?.clubName || 'Atletica Avis Sansepolcro'}
+          </span>
         </Link>
-        <Menu />
+        <Menu triathlonUrl={triathlonUrl} />
       </div>
     </header>
   )

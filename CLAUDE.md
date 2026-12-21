@@ -23,6 +23,7 @@ New website of Atletica Avis Sansepolcro ASD (track and field club, Sansepolcro 
 Approved design in `design/` (see `design/README.md` for colours, fonts, components and what to avoid).
 Browsable style guide at `/styleguide` (src/app/styleguide): only with `npm run dev`; in production it answers 404 (`notFound()` when `NODE_ENV === 'production'`).
 Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts`, no `tailwind.config`). In `src/app/globals.css`: colours and sizes in `@theme` (e.g. `bg-action`, `text-blue-900`, `rounded-box`, `px-gutter`), a few base rules and the repeated components (`.wrap`, `.display`, `.ribbon`, `.button`, `.tab`, `.panel`, `.news-card`, `.standings`, `.hall-of-fame`, `.rich-text` for text coming from Sanity). Everything else is written with Tailwind classes in the JSX, not with `style={{}}`.
+
 - No Tailwind preflight: the Studio shares the root layout.
 - No `text-sm`, `text-xl`… (removed from the theme, they change the line height): use the exact size, e.g. `text-[44px]`.
 - Breakpoints (min-width): `xs` 560, `sm` 640, `md` 760, `lg` 860, `xl` 1080, `menu` 1100.
@@ -33,13 +34,14 @@ Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts
 - `src/app/(site)/` pages: home, `notizie`, `notizie/[slug]`, `gran-prix`, `gran-prix/[year]`, `tesserati`, `settore-giovanile`, `tesseramento`.
 - `src/components/` `Header`, `Menu`, `Footer`, `PageHero`, `NewsCard`, `RichText`, `SanityPhoto`, `GranPrixPage`.
 - `src/lib/` data and logic: `sanity.ts` (read-only client; `fetchSanity()` does not break the page if Sanity is down), `queries.ts`, `granPrix.ts` (pure scoring), `granPrixData.ts`, `members.ts`, `fidal.ts`, `format.ts`.
-- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`.
+- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`, `tesseramento` (text and forms to download), `settoreGiovanile` (text).
 - Gran Prix in Sanity: `stagioneGranPrix` (dates, regulations, point values) and `granPrixAtleta` (one card per athlete and season with their races: name, date, type, km, friendly race). In the Studio: Gran Prix → Schede atleti per stagione. Points, bonus and standings are computed by the site (`src/lib/granPrix.ts`).
 - `scripts/sync-members.ts` updates the members from the club's FIDAL page.
 
 ## Commands
 
-- `npm run dev`, `npm run build`, `npm run lint`
+- `npm run dev`, `npm run build`, `npm run lint`, `npm run lint:fix`
+- `npm run format` (Prettier, also sorts Tailwind classes), `npm run format:check`
 - `npm test` tests for `src/lib` (node --test with strip-types; tests are `.test.mjs` files importing the `.ts` files)
 - `npm run members` dry run of the FIDAL member update; `npm run members:write` writes to Sanity
 - Data import: `npx sanity dataset import file.ndjson production --replace` (uses the `npx sanity login` session)
@@ -55,7 +57,7 @@ Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts
 
 ## To do
 
-- Youth section: text (ages, days, times, place, coaches, costs) in a Page with section "Settore giovanile".
+- Youth section: text (ages, days, times, place, coaches, costs) in the `settoreGiovanile` singleton.
 - Board, About us: to be decided.
 - Final logo (`public/logo.png` is the old one).
 - Photos in `public/foto`: check consent and author.

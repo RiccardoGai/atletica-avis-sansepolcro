@@ -1,5 +1,5 @@
-import type {Metadata} from 'next'
-import {GranPrixPage} from '@/components/GranPrixPage'
+import type { Metadata } from 'next'
+import { GranPrixPage } from '@/components/GranPrixPage'
 
 export const revalidate = 300
 

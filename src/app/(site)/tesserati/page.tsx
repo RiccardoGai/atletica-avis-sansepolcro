@@ -1,8 +1,8 @@
-import type {Metadata} from 'next'
-import {PageHero} from '@/components/PageHero'
-import {qMembers, type Member} from '@/lib/queries'
-import {fetchSanity} from '@/lib/sanity'
-import {MemberList} from './MemberList'
+import type { Metadata } from 'next'
+import { PageHero } from '@/components/PageHero'
+import { qMembers, type Member } from '@/lib/queries'
+import { fetchSanity } from '@/lib/sanity'
+import { MemberList } from './MemberList'
 
 export const revalidate = 300
 
@@ -16,7 +16,7 @@ export default async function MembersPage() {
   return (
     <>
       <PageHero
-        breadcrumbs={[{href: '/', label: 'Home'}, {label: 'Tesserati'}]}
+        breadcrumbs={[{ href: '/', label: 'Home' }, { label: 'Tesserati' }]}
         title="Elenco tesserati"
         subtitle="Nome e categoria. I minorenni e chi non ha dato il consenso compaiono solo con le iniziali."
         photo="/foto/tesserati.jpg"

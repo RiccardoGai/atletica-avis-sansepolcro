@@ -1,11 +1,19 @@
-import {createClient} from 'next-sanity'
-import {apiVersion, dataset, projectId} from '@/sanity/env'
+import { createClient } from 'next-sanity'
+import { apiVersion, dataset, projectId } from '@/sanity/env'
 
-/** Read-only client. The dataset is public: no token here. */
-export const client = createClient({projectId, dataset, apiVersion, useCdn: true, perspective: 'published'})
+const isProduction = process.env.NODE_ENV === 'production'
 
-/** How often (seconds) the site re-reads content from Sanity. */
-export const REVALIDATE_SECONDS = 300
+/** Read-only client. The dataset is public: no token here. In development the CDN is skipped, so edits show at once. */
+export const client = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: isProduction,
+  perspective: 'published',
+})
+
+/** How often (seconds) the site re-reads content from Sanity. No cache in development. */
+export const REVALIDATE_SECONDS = isProduction ? 300 : 0
 
 /**
  * Reads from Sanity. If Sanity does not answer it returns `fallback`,
@@ -13,7 +21,7 @@ export const REVALIDATE_SECONDS = 300
  */
 export async function fetchSanity<T>(query: string, params: Record<string, unknown>, fallback: T): Promise<T> {
   try {
-    const data = await client.fetch<T>(query, params, {next: {revalidate: REVALIDATE_SECONDS}})
+    const data = await client.fetch<T>(query, params, { next: { revalidate: REVALIDATE_SECONDS } })
     return data ?? fallback
   } catch (error) {
     console.error('Sanity is not responding:', error instanceof Error ? error.message : error)

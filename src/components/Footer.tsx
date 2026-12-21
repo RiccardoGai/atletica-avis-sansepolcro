@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import type {SiteSettings} from '@/lib/queries'
+import type { SiteSettings } from '@/lib/queries'
 
 const linkColumn = 'flex flex-col [&>a]:py-1.25 [&>a:hover]:text-white [&>a:hover]:underline'
 
-export function Footer({settings}: {settings: SiteSettings | null}) {
+export function Footer({ settings }: { settings: SiteSettings | null }) {
   const triathlonUrl = settings?.triathlonUrl || 'https://www.triathlonaltotevere.it/'
   const year = new Date().getFullYear()
   return (
@@ -27,6 +27,7 @@ export function Footer({settings}: {settings: SiteSettings | null}) {
             <Link href="/gran-prix">Gran Prix</Link>
             <Link href="/tesserati">Elenco tesserati</Link>
             <Link href="/settore-giovanile">Settore giovanile</Link>
+            <Link href="/sponsor">Sponsor e convenzioni</Link>
           </div>
           <div className={linkColumn}>
             <span className="display mb-1.5 text-[24px] text-white">Seguici</span>
@@ -36,7 +37,7 @@ export function Footer({settings}: {settings: SiteSettings | null}) {
               </a>
             ))}
             <a href={triathlonUrl} target="_blank" rel="noopener noreferrer">
-              Triathlon Altotevere ↗
+              Triathlon Altotevere
             </a>
           </div>
         </div>

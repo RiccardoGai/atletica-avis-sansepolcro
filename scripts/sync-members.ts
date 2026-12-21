@@ -13,8 +13,8 @@
  * The birth year is only used to compute the Gran Prix category and is never saved.
  * Output messages are in Italian: they are read by whoever updates the members.
  */
-import {getCliClient} from 'sanity/cli'
-import {athleteId, FIDAL_PAGE_URL, granPrixCategory, parseFidalPage} from '../src/lib/fidal'
+import { getCliClient } from 'sanity/cli'
+import { athleteId, FIDAL_PAGE_URL, granPrixCategory, parseFidalPage } from '../src/lib/fidal'
 
 /** Athlete document as stored in Sanity (Italian field names). */
 type StoredAthlete = {
@@ -32,14 +32,18 @@ const apply = process.argv.includes('--apply')
 const season = new Date().getFullYear()
 
 async function main() {
-  const response = await fetch(FIDAL_PAGE_URL, {headers: {'user-agent': 'Mozilla/5.0 (aggiornamento tesserati Atletica Avis Sansepolcro)'}})
+  const response = await fetch(FIDAL_PAGE_URL, {
+    headers: { 'user-agent': 'Mozilla/5.0 (aggiornamento tesserati Atletica Avis Sansepolcro)' },
+  })
   if (!response.ok) throw new Error(`La pagina FIDAL ha risposto ${response.status}.`)
   const rows = parseFidalPage(await response.text())
   if (rows.length < 10) {
-    throw new Error(`Trovati solo ${rows.length} atleti nella pagina FIDAL: forse la pagina è cambiata. Non scrivo niente.`)
+    throw new Error(
+      `Trovati solo ${rows.length} atleti nella pagina FIDAL: forse la pagina è cambiata. Non scrivo niente.`,
+    )
   }
 
-  const client = getCliClient({apiVersion: '2026-12-01'})
+  const client = getCliClient({ apiVersion: '2026-12-01' })
   const existing = await client.fetch<StoredAthlete[]>(
     `*[_type == "atleta" && string::startsWith(_id, "atleta-")]{_id, cognome, nome, categoriaFidal, categoriaGranPrix, anno, attivo, sezione}`,
   )
@@ -55,11 +59,18 @@ async function main() {
     if (seen.has(_id)) continue
     seen.add(_id)
     const gp = granPrixCategory(r.category, r.birthYear)
-    const data = {cognome: r.lastName, nome: r.firstName, categoriaFidal: r.category, anno: season, attivo: true, ...(gp ? {categoriaGranPrix: gp} : {})}
+    const data = {
+      cognome: r.lastName,
+      nome: r.firstName,
+      categoriaFidal: r.category,
+      anno: season,
+      attivo: true,
+      ...(gp ? { categoriaGranPrix: gp } : {}),
+    }
     const before = byId.get(_id)
     const label = `${r.lastName} ${r.firstName} (${r.category})`
     if (!before) {
-      tx.createIfNotExists({_id, _type: 'atleta', ...data})
+      tx.createIfNotExists({ _id, _type: 'atleta', ...data })
       added.push(label)
       continue
     }
@@ -73,17 +84,20 @@ async function main() {
       (gp !== null && before.categoriaGranPrix !== gp)
     if (changed) {
       tx.patch(_id, (p) => p.set(data).unset(['sezione']))
-      updated.push(`${label}${before.categoriaFidal && before.categoriaFidal !== r.category ? `, prima ${before.categoriaFidal}` : ''}`)
+      updated.push(
+        `${label}${before.categoriaFidal && before.categoriaFidal !== r.category ? `, prima ${before.categoriaFidal}` : ''}`,
+      )
     }
   }
 
   for (const e of existing) {
     if (seen.has(e._id) || e.attivo === false) continue
-    tx.patch(e._id, (p) => p.set({attivo: false}).unset(['sezione']))
+    tx.patch(e._id, (p) => p.set({ attivo: false }).unset(['sezione']))
     left.push(`${e.cognome ?? ''} ${e.nome ?? ''}`.trim())
   }
 
-  const printList = (title: string, items: string[]) => console.log(`\n${title}: ${items.length}${items.length ? `\n  ${items.join('\n  ')}` : ''}`)
+  const printList = (title: string, items: string[]) =>
+    console.log(`\n${title}: ${items.length}${items.length ? `\n  ${items.join('\n  ')}` : ''}`)
   console.log(`Pagina FIDAL: ${rows.length} atleti. In Sanity: ${existing.length} atleti creati da questo script.`)
   printList('Nuovi', added)
   printList('Aggiornati', updated)

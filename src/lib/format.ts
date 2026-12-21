@@ -1,4 +1,9 @@
-const dayFormat = new Intl.DateTimeFormat('it-IT', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome'})
+const dayFormat = new Intl.DateTimeFormat('it-IT', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Rome',
+})
 
 /** "2026-11-30T10:00:00Z" → "30 novembre 2026" */
 export function longDate(iso?: string | null): string {
