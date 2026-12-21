@@ -14,6 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/gran-prix/[year]'>): Promise<Metadata> {
   const { year } = await params
   const years = await granPrixYears()
+  if (!years.some((y) => String(y) === year)) return { title: 'Stagione non trovata' }
   const path = Number(year) === years[0] ? '/gran-prix' : `/gran-prix/${year}`
   return pageMetadata(path, `Gran Prix ${year}`, `Classifica del Gran Prix ${year} dell’Atletica Avis Sansepolcro.`)
 }
