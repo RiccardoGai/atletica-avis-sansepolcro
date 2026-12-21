@@ -23,9 +23,9 @@ export default async function SponsorsPage() {
         breadcrumbs={[{ href: '/', label: 'Home' }, { label: 'Sponsor e convenzioni' }]}
         title="Sponsor e convenzioni"
         subtitle="Chi sostiene la nostra società e le convenzioni riservate ai tesserati."
-        photo="/foto/societa.jpg"
+        photo="/foto/squadra.jpg"
       />
-      <div className="wrap pt-14">
+      <div className="wrap pt-6 md:pt-10">
         {sponsors.length ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {sponsors.map((s) => (

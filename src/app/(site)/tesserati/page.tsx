@@ -21,7 +21,7 @@ export default async function MembersPage() {
         subtitle="Nome e categoria. I minorenni e chi non ha dato il consenso compaiono solo con le iniziali."
         photo="/foto/tesserati.jpg"
       />
-      <div className="wrap pt-14">
+      <div className="wrap pt-6 md:pt-10">
         <MemberList members={members} />
       </div>
     </>

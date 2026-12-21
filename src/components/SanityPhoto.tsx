@@ -23,6 +23,11 @@ export function SanityPhoto({ image, sizes, priority, alt, className, fit = 'cov
       alt={alt ?? image.alt ?? ''}
       fill
       className={`${className ?? ''} ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+      style={
+        fit === 'cover' && image.hotspot
+          ? { objectPosition: `${image.hotspot.x * 100}% ${image.hotspot.y * 100}%` }
+          : undefined
+      }
       sizes={sizes}
       priority={priority}
     />

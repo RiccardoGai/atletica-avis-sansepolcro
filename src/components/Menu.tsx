@@ -38,7 +38,7 @@ export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
           Iscriviti
         </Link>
       </nav>
-      <details className="menu:hidden">
+      <details key={pathname} className="menu:hidden">
         <summary
           aria-label="Apri il menu"
           className="flex size-11 cursor-pointer list-none items-center justify-center text-blue-900 [&::-webkit-details-marker]:hidden"

@@ -7,7 +7,7 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
   const triathlonUrl = settings?.triathlonUrl || 'https://www.triathlonaltotevere.it/'
   const year = new Date().getFullYear()
   return (
-    <footer className="mt-24 bg-blue-700 text-[14px] text-blue-100">
+    <footer className="mt-12 bg-blue-700 text-[14px] text-blue-100 md:mt-16">
       <div className="wrap">
         <div className="flex flex-wrap justify-between gap-x-18 gap-y-10 pt-16">
           <div className="max-w-85">

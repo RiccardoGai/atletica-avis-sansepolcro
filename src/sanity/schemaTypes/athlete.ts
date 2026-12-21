@@ -41,10 +41,11 @@ export const athleteType = defineType({
     defineField({ name: 'anno', title: 'Anno di tesseramento', type: 'number' }),
     defineField({
       name: 'attivo',
-      title: 'Tesserato in questa stagione',
+      title: 'Tesseramento attivo',
       type: 'boolean',
       initialValue: true,
-      description: 'Se è spento l’atleta non compare nell’elenco del sito, ma resta nelle classifiche del Gran Prix.',
+      description:
+        'Se attivo, l’atleta compare tra i tesserati sul sito. Se lo disattivi, passa tra gli ex tesserati e conserva gare e classifiche del Gran Prix. Per gli atleti importati, la sincronizzazione con FIDAL aggiorna questo campo automaticamente.',
     }),
   ],
   orderings: [

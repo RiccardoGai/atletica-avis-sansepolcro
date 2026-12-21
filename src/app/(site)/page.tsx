@@ -1,128 +1,87 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import partenza from '../../../public/foto/partenza.jpeg'
 import { NewsCard } from '@/components/NewsCard'
 import { SanityPhoto } from '@/components/SanityPhoto'
 import { fullName } from '@/lib/granPrix'
 import { granPrixForHome } from '@/lib/granPrixData'
-import { qLatestNews, qSettings, type ArticleSummary, type SiteSettings } from '@/lib/queries'
+import { qMemberCount, qLatestNews, qSettings, type ArticleSummary, type SiteSettings } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
-const tiles = [
-  {
-    href: '/gran-prix',
-    photo: '/foto/gran-prix.jpg',
-    title: 'Gran Prix',
-    text: 'Classifica e regolamento della stagione',
-  },
-  { href: '/tesserati', photo: '/foto/tesserati.jpg', title: 'Tesserati', text: 'Nome e categoria degli atleti' },
-  {
-    href: '/settore-giovanile',
-    photo: '/foto/giovanile.jpg',
-    title: 'Settore giovanile',
-    text: 'Atletica per ragazze e ragazzi',
-  },
-  { href: '/tesseramento', photo: '/foto/iscrizioni.jpg', title: 'Tesseramento', text: 'Come entrare nella squadra' },
+const shortcuts = [
+  ['/gran-prix', 'Gran Prix', 'Classifica e regolamento'],
+  ['/tesserati', 'Tesserati', 'Cerca un atleta'],
+  ['/settore-giovanile', 'Settore giovanile', 'Allenamenti e prove'],
+  ['/tesseramento', 'Tesseramento', 'Quote e moduli'],
 ]
 
 export default async function Home() {
-  const [news, settings, gp] = await Promise.all([
+  const [news, settings, gp, count] = await Promise.all([
     fetchSanity<ArticleSummary[]>(qLatestNews, { count: 3 }, []),
     fetchSanity<SiteSettings | null>(qSettings, {}, null),
     granPrixForHome(),
+    fetchSanity<number>(qMemberCount, {}, 0),
   ])
   const podium = gp.standings.slice(0, 3)
+  const races = gp.standings.flatMap((row) => row.details)
+  const km = races.reduce((total, r) => (r.type === 'corsa' ? total + (r.km ?? 0) : total), 0)
+  const stats = [
+    { value: count, label: 'Atleti tesserati' },
+    { value: races.length, label: `Partecipazioni GP ${gp.season?.year}` },
+    { value: km, label: `Km di corsa GP ${gp.season?.year}` },
+  ].filter((stat) => stat.value > 0)
   const social = settings?.social ?? []
-
+  const partners = settings?.federazioni ?? []
   return (
     <>
-      <section className="relative h-[clamp(380px,56vw,760px)] bg-blue-700">
-        <Image
-          src="/foto/partenza.jpg"
-          alt="Gli atleti dell’Atletica Avis Sansepolcro alla partenza di una gara"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </section>
-
-      <section className="bg-white pt-[clamp(56px,8vw,88px)] pb-[clamp(64px,8vw,96px)] text-center">
-        <div className="wrap">
-          <div className="eyebrow">Noi siamo l’</div>
-          <h1 className="display mt-1.5 text-[clamp(64px,11vw,150px)] text-blue-600">Atletica Avis Sansepolcro</h1>
-          <div className="mt-5.5">
-            <span className="ribbon">ASD · Sansepolcro · Arezzo</span>
-          </div>
-          <p className="display mt-9 text-[clamp(30px,4vw,44px)]">
-            Vieni a <span className="bg-blue-100 px-2">correre</span> con noi
+      <section className="relative overflow-hidden bg-hero text-white">
+        <div className="absolute inset-x-0 top-0 h-[clamp(245px,65vw,350px)] md:inset-y-0 md:left-[33%] md:h-auto">
+          <Image
+            src={partenza}
+            alt="Gli atleti dell’Atletica Avis Sansepolcro in posa con i pettorali di gara"
+            fill
+            preload
+            sizes="(min-width:760px) 67vw, 100vw"
+            className="object-cover object-[50%_29%]"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-hero to-transparent to-48% md:bg-linear-to-r md:via-hero/78 md:via-10% md:to-39%" />
+        </div>
+        <div className="wrap relative flex flex-col items-start justify-center pt-[clamp(198px,52vw,286px)] pb-8 md:min-h-[clamp(440px,39vw,620px)] md:py-14">
+          <h1 className="display text-[clamp(54px,12vw,76px)] text-white md:text-[clamp(60px,6.45vw,104px)]">
+            Atletica Avis
+            <br />
+            Sansepolcro
+          </h1>
+          <p className="mt-4 mb-0 max-w-105 text-[16px] leading-normal text-blue-50 md:max-w-[35%] md:text-[18px]">
+            Dal settore giovanile ai master, corri con noi a Sansepolcro.
           </p>
-          {settings?.homeText ? <p className="mx-auto mt-4.5 mb-0 max-w-160 text-[17px]">{settings.homeText}</p> : null}
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/tesseramento" className="button button--solid">
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/tesseramento" className="button button--white px-4 hover:bg-blue-100">
               Iscriviti
             </Link>
-            <Link href="/notizie" className="button button--outline">
-              Le ultime notizie
+            <Link href="#societa" className="button button--ghost px-4 hover:bg-blue-800">
+              La squadra ↓
             </Link>
           </div>
         </div>
       </section>
-
-      <section className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center bg-action px-gutter py-[clamp(48px,6vw,72px)] text-white">
-          <div className="ml-0 w-full max-w-140 lg:ml-auto">
-            <span className="ribbon ribbon--white">La società</span>
-            <h2 className="display mt-4.5 text-[clamp(48px,6vw,80px)] text-white">Una squadra di ogni età</h2>
-            <p className="mt-5 mb-0 max-w-130 text-[17px]">
-              <strong>Dal settore giovanile ai master</strong>: allenamenti, gare su strada e in pista, il Gran Prix
-              sociale e il Triathlon Altotevere. Tutto con la maglia bianca e blu dell’Avis.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/tesserati" className="button button--white">
-                Chi corre con noi
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="relative min-h-80 lg:min-h-140">
-          <Image
-            src="/foto/societa.jpg"
-            alt="Atleti Avis Sansepolcro dopo una gara in piazza"
-            fill
-            sizes="(max-width: 860px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-      </section>
-
-      <section className="section wrap">
-        <span className="ribbon">Entra in squadra</span>
-        <h2 className="display section__title mb-8.5">Corri con la maglia Avis</h2>
-        <div className="grid grid-cols-1 gap-5 xs:grid-cols-2 xl:grid-cols-4">
-          {tiles.map((t) => (
-            <Link
-              key={t.title}
-              href={t.href}
-              className="group relative block min-h-65 overflow-hidden rounded-box bg-blue-700 xs:min-h-105"
-            >
-              <Image
-                src={t.photo}
-                alt=""
-                fill
-                sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw"
-                className="object-cover transition-transform duration-600 ease-[ease] group-hover:scale-105"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-blue-700/92 px-5.5 pt-4.5 pb-5 text-white">
-                <div className="display text-[34px] text-white">{t.title}</div>
-                <p className="mt-0.5 mb-0 text-[14px] leading-[1.4] text-blue-100">{t.text}</p>
-              </div>
+      <nav className="bg-white shadow-sm" aria-label="Accessi rapidi">
+        <div className="wrap grid grid-cols-2 gap-y-4 py-6 md:py-8 lg:grid-cols-4">
+          {shortcuts.map(([href, title, description]) => (
+            <Link key={href} href={href} className="group border-l-2 border-blue-100 px-2 hover:border-action sm:px-5">
+              <span className="display block text-[clamp(21px,2.4vw,32px)] group-hover:text-action">
+                {title}{' '}
+                <span className="text-action" aria-hidden="true">
+                  →
+                </span>
+              </span>
+              <span className="mt-1 block text-[13px] leading-snug text-gray-600">{description}</span>
             </Link>
           ))}
         </div>
-      </section>
-
+      </nav>
       {news.length ? (
         <section className="section wrap">
           <div className="mb-8.5 flex flex-wrap items-end justify-between gap-4">
@@ -142,201 +101,156 @@ export default async function Home() {
         </section>
       ) : null}
 
-      <section className="mt-[clamp(64px,8vw,96px)] grid grid-cols-1 lg:grid-cols-2">
-        <div className="relative min-h-80 lg:min-h-140">
-          <Image
-            src="/foto/gran-prix.jpg"
-            alt="Atleti in piazza dopo una gara del Gran Prix"
-            fill
-            sizes="(max-width: 860px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col justify-center bg-action px-gutter py-[clamp(48px,6vw,72px)] text-white">
-          <div className="w-full max-w-140">
-            <span className="ribbon ribbon--white">
-              Gran Prix {gp.season?.year ?? ''}
-              {gp.closed ? ' · classifica finale' : ''}
-            </span>
-            <h2 className="display mt-4.5 text-[clamp(48px,6vw,80px)] text-white">Un punto per ogni chilometro</h2>
+      <section className="wrap section">
+        <div className="grid overflow-hidden rounded-box bg-blue-800 text-white lg:grid-cols-2">
+          <div className="relative min-h-44 lg:min-h-85">
+            <Image
+              src="/foto/gran-prix.jpg"
+              alt="Gli atleti del Gran Prix in piazza"
+              fill
+              sizes="(max-width:860px) 100vw, 600px"
+              className="object-cover object-[50%_25%]"
+            />
+          </div>
+          <div className="p-6 md:p-10">
+            <div className="eyebrow text-blue-200">{gp.closed ? 'Classifica finale' : 'Classifica sociale'}</div>
+            <h2 className="display mt-2 text-[clamp(40px,5vw,60px)] text-white">Gran Prix {gp.season?.year}</h2>
             {podium.length ? (
-              <ol className="mt-6 mb-0 max-w-130 list-none p-0">
+              <ol className="mt-4 mb-6 list-none p-0">
                 {podium.map((r) => (
-                  <li key={r.athlete._id} className="flex items-baseline gap-4.5 border-b border-blue-400 py-2.5">
-                    <span className="display mt-4.5 w-10 text-[44px] text-blue-200">{r.position}</span>
-                    <span className="display mt-4.5 flex-1 text-[44px] text-white">{fullName(r.athlete)}</span>
-                    <span className="display mt-4.5 text-[44px] text-white">{r.points}</span>
+                  <li
+                    key={r.athlete._id}
+                    className="display flex items-baseline gap-3 border-b border-blue-400 py-3 text-[clamp(24px,3vw,34px)] text-white"
+                  >
+                    <span className="text-blue-200">{r.position}°</span>
+                    <span className="min-w-0 flex-1 wrap-anywhere">{fullName(r.athlete)}</span>
+                    <span>
+                      {r.points} <span className="text-[18px] text-blue-200">pt</span>
+                    </span>
                   </li>
                 ))}
               </ol>
             ) : (
-              <p className="mt-5 mb-0 text-[17px]">
-                La classifica compare appena vengono inserite le prime gare della stagione.
-              </p>
+              <p>La classifica sarà disponibile dopo le prime gare.</p>
             )}
-            <div className="mt-7.5 flex flex-wrap gap-3">
-              <Link
-                href={gp.season && gp.years[0] !== gp.season.year ? `/gran-prix/${gp.season.year}` : '/gran-prix'}
-                className="button button--white"
-              >
-                Classifica completa
-              </Link>
-            </div>
+            <Link
+              href={gp.season && gp.years[0] !== gp.season.year ? `/gran-prix/${gp.season.year}` : '/gran-prix'}
+              className="button button--white"
+            >
+              {podium.length ? 'Classifica completa' : 'Regolamento'}
+            </Link>
+          </div>
+        </div>
+        {stats.length ? (
+          <dl className="m-0 flex flex-wrap justify-evenly gap-4 bg-white px-3 py-6">
+            {stats.map(({ value, label }) => (
+              <div key={label} className="flex flex-col-reverse text-center">
+                <dt className="mt-1 text-[13px] font-medium">{label}</dt>
+                <dd className="display text-[clamp(36px,4vw,54px)] text-action">
+                  {value.toLocaleString('it-IT', { maximumFractionDigits: 1 })}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+      </section>
+      <section id="societa" className="wrap section grid items-center gap-6 md:grid-cols-2 md:gap-12">
+        <div>
+          <span className="ribbon">La società</span>
+          <h2 className="display section__title">Una squadra di ogni età</h2>
+          <p>
+            {settings?.homeText ||
+              'Ci alleniamo insieme, dalla pista alla strada. Con la maglia bianca e blu dell’Avis partecipiamo alle gare, al Gran Prix sociale e al Triathlon Altotevere.'}
+          </p>
+          <p>
+            Nel settore giovanile ragazze e ragazzi scoprono la corsa, i salti e i lanci insieme ai nostri istruttori.
+          </p>
+          <Link className="font-semibold text-action underline" href="/settore-giovanile">
+            Scopri il settore giovanile →
+          </Link>
+        </div>
+        <div className="relative aspect-[2/1] overflow-hidden rounded-box">
+          <Image
+            src="/foto/giovanile.jpg"
+            alt="Il gruppo dell’Atletica Avis in pista"
+            fill
+            sizes="(max-width:760px) 100vw, 600px"
+            className="object-cover"
+          />
+        </div>
+      </section>
+      <section id="iscriviti" className="mt-12 bg-action py-9 text-white">
+        <div className="wrap flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <h2 className="display text-[clamp(36px,4vw,54px)] text-white">Vieni a correre con noi</h2>
+            <p className="mt-2 mb-0">
+              Contattaci per gli allenamenti e le iscrizioni.
+              {settings?.phone ? (
+                <>
+                  {' '}
+                  Chiama{' '}
+                  <a href={`tel:${settings.phone}`} className="underline">
+                    {settings.phone}
+                  </a>
+                  .
+                </>
+              ) : null}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {settings?.email ? (
+              <a href={`mailto:${settings.email}`} className="button button--white">
+                Scrivici
+              </a>
+            ) : null}
+            {social.map((s) => (
+              <a key={s.url} href={s.url} className="button button--ghost" target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            ))}
           </div>
         </div>
       </section>
-
-      {settings?.federazioni?.length ? (
-        <section className="section wrap pb-[clamp(64px,8vw,96px)]">
-          <span className="ribbon">Affiliazioni</span>
-          <h2 className="display section__title mb-8.5">Le federazioni con cui corriamo</h2>
-          {(() => {
-            const federazioni = settings.federazioni!.filter((f) => (f.tipo ?? 'federazione') === 'federazione')
-            const circuiti = settings.federazioni!.filter((f) => f.tipo === 'circuito')
-            return (
-              <>
-                {federazioni.length ? (
-                  <div className="mb-12">
-                    <h3 className="display mb-5 text-[28px] text-blue-900">Federazioni</h3>
-                    <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
-                      {federazioni.map((f, i) => {
-                        const content = (
-                          <>
-                            <div className="flex h-24 w-full items-center justify-center">
-                              {f.immagine?.asset?._ref ? (
-                                <div className="relative h-full w-full max-w-44">
-                                  <SanityPhoto
-                                    image={f.immagine}
-                                    sizes="176px"
-                                    alt={f.immagine.alt || f.testo}
-                                    fit="contain"
-                                  />
-                                </div>
-                              ) : (
-                                <span className="display text-[28px] text-blue-600">{f.testo}</span>
-                              )}
-                            </div>
-                            <div className="mt-4">
-                              <span className="block font-semibold text-blue-900">{f.testo}</span>
-                              {f.sottotitolo ? (
-                                <span className="text-neutral-600 mt-1 block text-[13px] leading-[1.4]">
-                                  {f.sottotitolo}
-                                </span>
-                              ) : null}
-                            </div>
-                          </>
-                        )
-                        const card = 'panel flex flex-col items-center p-6 text-center transition-shadow'
-                        return f.link ? (
-                          <a
-                            key={i}
-                            href={f.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`${card} hover:shadow-md`}
-                          >
-                            {content}
-                          </a>
-                        ) : (
-                          <div key={i} className={card}>
-                            {content}
-                          </div>
-                        )
-                      })}
+      {partners.length ? (
+        <section className="wrap section">
+          <h2 className="display mb-5 text-[32px]">Affiliazioni e circuiti</h2>
+          <div className="grid gap-3 xs:grid-cols-2 xl:grid-cols-4">
+            {partners.map((f, i) => {
+              const content = (
+                <>
+                  {f.immagine?.asset?._ref ? (
+                    <div className="relative h-14 w-20 shrink-0">
+                      <SanityPhoto image={f.immagine} sizes="80px" alt={f.immagine.alt || ''} fit="contain" />
                     </div>
-                  </div>
-                ) : null}
-                {circuiti.length ? (
+                  ) : null}
                   <div>
-                    <h3 className="display mb-5 text-[28px] text-blue-900">Circuiti di gare</h3>
-                    <div className="flex flex-col gap-5">
-                      {circuiti.map((f, i) => {
-                        const content = (
-                          <>
-                            <div className="flex h-20 w-40 shrink-0 items-center justify-center rounded-box bg-white p-3">
-                              {f.immagine?.asset?._ref ? (
-                                <div className="relative h-full w-full">
-                                  <SanityPhoto
-                                    image={f.immagine}
-                                    sizes="160px"
-                                    alt={f.immagine.alt || f.testo}
-                                    fit="contain"
-                                  />
-                                </div>
-                              ) : (
-                                <span className="display text-[24px] text-blue-600">{f.testo}</span>
-                              )}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <span className="display block text-[30px] text-white">{f.testo}</span>
-                              {f.sottotitolo ? (
-                                <span className="mt-1 block text-[15px] text-blue-100">{f.sottotitolo}</span>
-                              ) : null}
-                            </div>
-                            {f.link ? (
-                              <span className="button button--white shrink-0">Scopri il circuito ↗</span>
-                            ) : null}
-                          </>
-                        )
-                        const card =
-                          'panel panel--blue flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:text-left'
-                        return f.link ? (
-                          <a
-                            key={i}
-                            href={f.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`${card} transition-shadow hover:shadow-md`}
-                          >
-                            {content}
-                          </a>
-                        ) : (
-                          <div key={i} className={card}>
-                            {content}
-                          </div>
-                        )
-                      })}
-                    </div>
+                    <strong className="block text-[15px] text-heading">
+                      {f.testo} {f.link ? '↗' : ''}
+                    </strong>
+                    {f.sottotitolo ? <span className="block text-[13px] text-gray-600">{f.sottotitolo}</span> : null}
                   </div>
-                ) : null}
-              </>
-            )
-          })()}
+                </>
+              )
+              const card = 'flex items-center gap-4 rounded-box bg-white p-4 leading-snug'
+              return f.link ? (
+                <a
+                  key={i}
+                  href={f.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${card} hover:shadow-md`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={i} className={card}>
+                  {content}
+                </div>
+              )
+            })}
+          </div>
         </section>
       ) : null}
-
-      <section id="iscriviti" className="relative scroll-mt-20 bg-blue-700">
-        <div className="relative min-h-130">
-          <Image src="/foto/squadra.jpg" alt="La squadra in piazza" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 flex items-center justify-center p-gutter">
-            <div className="max-w-160 rounded-box bg-white px-[clamp(20px,5vw,56px)] py-[clamp(28px,5vw,44px)] text-center">
-              <h2 className="display text-[clamp(44px,6vw,64px)]">Vieni a correre con noi</h2>
-              <p className="mt-2.5 mb-5.5">
-                Scrivici per allenamenti, tesseramento e settore giovanile.
-                {settings?.phone ? ` Oppure chiama il ${settings.phone}.` : ''}
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                {settings?.email ? (
-                  <a href={`mailto:${settings.email}`} className="button button--solid">
-                    Scrivici
-                  </a>
-                ) : null}
-                {social.map((s) => (
-                  <a
-                    key={s.url}
-                    href={s.url}
-                    className="button button--outline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {s.name}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   )
 }

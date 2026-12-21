@@ -41,7 +41,7 @@ export function GranPrixStandings({ standings, categories }: Props) {
           </button>
         ))}
       </div>
-      <h2 className="display mt-7.5 mb-1.5 text-[56px]" aria-live="polite">
+      <h2 className="display mt-5 mb-1.5 text-[clamp(34px,4vw,46px)]" aria-live="polite">
         {title}
       </h2>
       {rows.length ? (

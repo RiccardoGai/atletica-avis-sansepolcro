@@ -2,12 +2,29 @@ import type { StructureResolver } from 'sanity/structure'
 
 /** Types reached through their own menu entries above, so they are left out of the generic list. */
 const hidden = [
+  'atleta',
   'impostazioniSito',
   'alboDoroGranPrix',
   'stagioneGranPrix',
   'granPrixAtleta',
   'tesseramento',
   'settoreGiovanile',
+]
+
+const athleteViews = [
+  {
+    id: 'attivi',
+    title: 'Tesserati attivi',
+    description: 'In elenco sul sito',
+    filter: '_type == "atleta" && attivo != false',
+  },
+  {
+    id: 'ex',
+    title: 'Ex tesserati',
+    description: 'Fuori elenco sul sito',
+    filter: '_type == "atleta" && attivo == false',
+  },
+  { id: 'tutti', title: 'Tutti gli atleti', description: 'Anagrafica completa', filter: '_type == "atleta"' },
 ]
 
 export const structure: StructureResolver = (S) =>
@@ -60,5 +77,29 @@ export const structure: StructureResolver = (S) =>
             ]),
         ),
       S.divider(),
+      S.listItem()
+        .title('Atleti')
+        .id('atleti')
+        .child(
+          S.list()
+            .title('Atleti')
+            .items(
+              athleteViews.flatMap(({ id, title, description, filter }) => [
+                S.divider().title(description),
+                S.listItem()
+                  .id(id)
+                  .title(title)
+                  .child(
+                    S.documentTypeList('atleta')
+                      .title(title)
+                      .filter(filter)
+                      .defaultOrdering([
+                        { field: 'cognome', direction: 'asc' },
+                        { field: 'nome', direction: 'asc' },
+                      ]),
+                  ),
+              ]),
+            ),
+        ),
       ...S.documentTypeListItems().filter((item) => !hidden.includes(item.getId() ?? '')),
     ])

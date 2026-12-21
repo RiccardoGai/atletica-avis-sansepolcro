@@ -28,6 +28,12 @@ export default async function YouthPage() {
     fetchSanity<SiteSettings | null>(qSettings, {}, null),
   ])
 
+  const info = [
+    ['Età', page?.ages],
+    ['Dove', page?.location],
+    ['Giorni e orari', page?.schedule],
+    ['Quota', page?.fee],
+  ].filter(([, value]) => value)
   return (
     <>
       <PageHero
@@ -36,8 +42,18 @@ export default async function YouthPage() {
         subtitle="Corsa, salti e lanci per ragazze e ragazzi, con gli istruttori della società."
         photo="/foto/giovanile.jpg"
       />
-      <div className="wrap flex flex-wrap gap-12 pt-14">
+      <div className="wrap flex flex-wrap gap-6 pt-6 md:pt-10">
         <article className="rich-text max-w-190 min-w-0 flex-[1_1_640px]">
+          {info.length ? (
+            <dl className="panel m-0 mb-6">
+              {info.map(([label, value]) => (
+                <div key={label} className="py-2">
+                  <dt className="eyebrow">{label}</dt>
+                  <dd className="m-0 whitespace-pre-line">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
           {page?.body?.length ? (
             <RichText value={page.body} />
           ) : (
@@ -45,8 +61,7 @@ export default async function YouthPage() {
               <p className="lead">L’atletica è il primo sport: si corre, si salta, si lancia, si gioca insieme.</p>
               <p>
                 Il settore giovanile dell’Atletica Avis Sansepolcro accoglie ragazze e ragazzi che vogliono provare
-                l’atletica leggera, con allenamenti di gruppo e le prime gare. Scrivici per sapere età, giorni e orari
-                della stagione.
+                l’atletica leggera, con allenamenti di gruppo e le prime gare.
               </p>
             </>
           )}
@@ -55,11 +70,14 @@ export default async function YouthPage() {
           <div className="panel panel--blue">
             <span className="ribbon ribbon--white">Info</span>
             <h2 className="display mt-3.5 mb-2.5 text-[44px]">Vuoi provare?</h2>
-            <p className="m-0">Contattaci per una prova e per l’iscrizione.</p>
+            <p className="m-0">Scrivici per concordare una prova e conoscere fasce di età, orari, sede e quote.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               {settings?.email ? (
-                <a href={`mailto:${settings.email}`} className="button button--white">
-                  Scrivici
+                <a
+                  href={`mailto:${settings.email}?subject=Prova%20settore%20giovanile`}
+                  className="button button--white"
+                >
+                  Richiedi una prova
                 </a>
               ) : (
                 <Link href="/#iscriviti" className="button button--white">
@@ -67,7 +85,14 @@ export default async function YouthPage() {
                 </Link>
               )}
             </div>
-            {settings?.phone ? <p className="mt-3.5 mb-0">Oppure chiama il {settings.phone}</p> : null}
+            {settings?.phone ? (
+              <p className="mt-3.5 mb-0">
+                Oppure chiama{' '}
+                <a className="underline" href={`tel:${settings.phone}`}>
+                  {settings.phone}
+                </a>
+              </p>
+            ) : null}
           </div>
         </aside>
       </div>

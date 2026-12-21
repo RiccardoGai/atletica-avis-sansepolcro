@@ -55,14 +55,13 @@ export default async function MembershipPage() {
         photo="/foto/iscrizioni.jpg"
       />
 
-      <div className="wrap pt-14">
+      <div className="wrap pt-6 md:pt-10">
         {prices.length ? (
           <section aria-labelledby="quote">
-            <span className="ribbon">Quote</span>
             <h2 id="quote" className="display section__title">
               Quanto costa
             </h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
               {prices.map((p) => (
                 <div key={p.name} className={`panel relative flex flex-col ${p.featured ? 'ring-2 ring-action' : ''}`}>
                   {p.featured ? <span className="ribbon ribbon--night absolute -top-3 right-5">Offerta</span> : null}
@@ -77,8 +76,9 @@ export default async function MembershipPage() {
           </section>
         ) : null}
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-3">
-          <article className="rich-text min-w-0 sm:col-span-2">
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <article id="istruzioni" className="rich-text min-w-0 lg:col-span-2">
+            <h2 className="display section__title">Documenti e invio</h2>
             {membership?.body?.length ? (
               <RichText value={membership.body} />
             ) : (
@@ -87,10 +87,10 @@ export default async function MembershipPage() {
               </p>
             )}
           </article>
-          <aside className="flex min-w-0 flex-col gap-6 sm:col-span-1">
+          <aside className="flex min-w-0 flex-col gap-6 wrap-anywhere lg:col-span-1">
             <div className="panel panel--blue" id="modulo">
               <span className="ribbon ribbon--white">Moduli</span>
-              <h2 className="display mt-3.5 mb-2.5 text-[44px]">Da scaricare</h2>
+              <h2 className="display mt-3.5 mb-2.5 text-[36px]">Da scaricare</h2>
               {forms.length ? (
                 <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                   {forms
@@ -111,7 +111,7 @@ export default async function MembershipPage() {
             {included.length || paidExtras.length ? (
               <div className="panel" id="comprende">
                 <span className="ribbon">Cosa comprende</span>
-                <h2 className="display mt-3.5 mb-2.5 text-[44px]">Oltre al tesseramento</h2>
+                <h2 className="display mt-3.5 mb-2.5 text-[36px]">Oltre al tesseramento</h2>
                 {included.length ? (
                   <>
                     <h3 className="display text-[28px]">Incluso nella quota</h3>

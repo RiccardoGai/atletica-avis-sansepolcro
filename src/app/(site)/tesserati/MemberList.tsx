@@ -47,7 +47,7 @@ export function MemberList({ members }: { members: Member[] }) {
             <button
               key={f.id}
               type="button"
-              className="tab min-h-13.5"
+              className="tab md:min-h-13.5"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
             >

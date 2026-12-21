@@ -46,6 +46,7 @@
   /* Names by role: prefer these. */
   --color-body: var(--color-gray-700);
   --color-heading: var(--color-blue-900);
+  --color-hero: var(--color-blue-700);
   --color-action: var(--color-blue-600);
   --color-action-hover: var(--color-blue-700);
   --color-line: var(--color-gray-200);
@@ -236,18 +237,29 @@
     color: #fff;
   }
 
+  #contenuto [id] {
+    scroll-margin-top: 108px;
+  }
+  @media (width < 40rem) {
+    .tab {
+      min-height: 44px;
+      padding: 0 11px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+  }
   /* Sections */
   .section {
-    padding-top: clamp(64px, 8vw, 96px);
+    padding-top: clamp(36px, 5vw, 72px);
   }
   .section__title {
-    font-size: clamp(40px, 5vw, 56px);
+    font-size: clamp(34px, 4vw, 48px);
     margin-top: 14px;
   }
 
   .panel {
     background: #fff;
-    padding: 28px 30px 32px;
+    padding: clamp(20px, 3vw, 30px);
     border-radius: var(--radius-box);
     border-top: 5px solid var(--color-action);
   }
@@ -514,7 +526,8 @@
   /* Text written in the Studio (articles, pages, regulations):
      the HTML comes from Sanity, so it is styled per element. */
   .rich-text {
-    font-size: 18px;
+    overflow-wrap: anywhere;
+    font-size: clamp(16px, 2vw, 18px);
   }
   .rich-text h2,
   .rich-text h3 {
@@ -525,7 +538,7 @@
     line-height: 1;
   }
   .rich-text h2 {
-    font-size: 44px;
+    font-size: clamp(34px, 4vw, 40px);
     margin: 40px 0 0;
   }
   .rich-text h3 {

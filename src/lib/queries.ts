@@ -76,7 +76,14 @@ export type Tesseramento = {
   paidExtras?: string[]
 }
 
-export type YouthPage = { title?: string; body?: unknown[] }
+export type YouthPage = {
+  ages?: string
+  location?: string
+  schedule?: string
+  fee?: string
+  title?: string
+  body?: unknown[]
+}
 
 export type Member = {
   _id: string
@@ -135,7 +142,7 @@ export const qTesseramento = defineQuery(
 )
 
 export const qSettoreGiovanile = defineQuery(
-  `*[_type == "settoreGiovanile"][0]{"title": titolo, "body": ${richText('corpo')}}`,
+  `*[_type == "settoreGiovanile"][0]{"ages":eta,"location":luogo,"schedule":orari,"fee":quota,"title": titolo, "body": ${richText('corpo')}}`,
 )
 
 export const qSeasonCards = defineQuery(`*[_type == "granPrixAtleta" && stagione._ref == $season]{
@@ -147,6 +154,8 @@ export const qSeasonCards = defineQuery(`*[_type == "granPrixAtleta" && stagione
 export const qNewsByCategory = defineQuery(
   `*[_type == "articolo" && categoria == $category && defined(slug.current)] | order(data desc)[0...$count]{${summaryFields}}`,
 )
+
+export const qMemberCount = defineQuery(`count(*[_type == "atleta" && attivo != false])`)
 
 export const qMembers = defineQuery(
   `*[_type == "atleta" && attivo != false] | order(cognome asc, nome asc){_id, "lastName": cognome, "firstName": nome, "fidalCategory": categoriaFidal}`,

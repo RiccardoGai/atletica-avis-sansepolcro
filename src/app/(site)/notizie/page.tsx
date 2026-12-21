@@ -21,7 +21,7 @@ export default async function NewsPage() {
         subtitle="Gare, risultati e vita di società."
         photo="/foto/notizie.jpg"
       />
-      <div className="wrap pt-14">
+      <div className="wrap pt-6 md:pt-10">
         {news.length ? (
           <div className="grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3">
             {news.map((a) => (

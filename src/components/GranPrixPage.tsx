@@ -39,10 +39,10 @@ export async function GranPrixPage({ year }: { year?: number }) {
         subtitle={subtitle}
         photo="/foto/gran-prix.jpg"
       />
-      <div className="wrap flex flex-wrap gap-12 pt-14">
+      <div className="wrap flex flex-wrap gap-12 pt-6 md:pt-10">
         <div className="min-w-0 flex-[1_1_640px]">
           {years.length > 1 ? (
-            <nav aria-label="Stagioni" className="mb-7 flex flex-wrap gap-2">
+            <nav aria-label="Stagioni" className="mb-4 flex flex-wrap gap-2">
               {years.map((y) => (
                 <Link
                   key={y}
@@ -55,17 +55,22 @@ export async function GranPrixPage({ year }: { year?: number }) {
               ))}
             </nav>
           ) : null}
-          <GranPrixStandings
-            standings={standings}
-            categories={categories.map((c) => ({ code: c.code, name: c.name }))}
-          />
-          {!standings.length && previousYear ? (
-            <p className="mt-4">
-              <Link href={`/gran-prix/${previousYear}`} className="button button--outline">
-                Classifica finale {previousYear}
-              </Link>
-            </p>
-          ) : null}
+          {standings.length ? (
+            <GranPrixStandings
+              standings={standings}
+              categories={categories.map((c) => ({ code: c.code, name: c.name }))}
+            />
+          ) : (
+            <div className="panel">
+              <h2 className="display text-[32px]">In attesa delle prime gare</h2>
+              <p>La classifica {season?.year} sarà disponibile dopo l’inserimento dei primi risultati.</p>
+              {previousYear ? (
+                <Link href={`/gran-prix/${previousYear}`} className="button button--solid">
+                  Vedi classifica {previousYear} →
+                </Link>
+              ) : null}
+            </div>
+          )}
 
           {season?.rules?.length ? (
             <section className="rich-text mt-16 max-w-190">
