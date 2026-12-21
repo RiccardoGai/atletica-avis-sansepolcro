@@ -1,3 +1,4 @@
+import { StatisticsPreferences } from './StatisticsPreferences'
 import Link from 'next/link'
 import type { SiteSettings } from '@/lib/queries'
 
@@ -43,6 +44,10 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
         </div>
         <div className="mt-11 flex flex-wrap justify-between gap-2 border-t border-blue-400 pt-5 pb-7 text-[13px]">
           <span>© {year} Atletica Avis Sansepolcro ASD</span>
+          <Link href="/privacy">Privacy e statistiche</Link>
+          {process.env.VERCEL_ENV === 'production' && process.env.NODE_ENV === 'production' ? (
+            <StatisticsPreferences />
+          ) : null}
           <Link href="/studio">Area redazione</Link>
         </div>
       </div>

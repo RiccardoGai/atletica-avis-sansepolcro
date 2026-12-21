@@ -12,7 +12,10 @@ import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
 
-export const metadata = pageMetadata('/', clubName, homeDescription)
+export const metadata = {
+  ...pageMetadata('/', clubName, homeDescription),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+}
 
 const shortcuts = [
   ['/gran-prix', 'Gran Prix', 'Classifica e regolamento'],

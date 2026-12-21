@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 
 import legacyArticles from './src/lib/legacy-articles.json'
+import { siteUrl } from './src/lib/seo'
 
 // Drupal published both clean URLs and URLs containing index.php.
 const legacyPaths: Record<string, string> = {
@@ -32,7 +33,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }]
-    return [{ source: process.env.VERCEL_ENV === 'preview' ? '/:path*' : '/studio/:path*', headers: noindex }]
+    if (process.env.VERCEL_ENV === 'preview') return [{ source: '/:path*', headers: noindex }]
+
+    // Next.js treats the host condition as a regular expression.
+    const publicHost = new URL(siteUrl).hostname.replaceAll('.', '\\.')
+    return [
+      { source: '/:path*', missing: [{ type: 'host', value: publicHost }], headers: noindex },
+      { source: '/studio/:path*', headers: noindex },
+    ]
   },
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
