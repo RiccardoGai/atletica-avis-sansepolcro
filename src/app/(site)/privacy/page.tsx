@@ -42,7 +42,7 @@ export default async function PrivacyPage() {
       <h2>Ricerca Google</h2>
       <p>
         Google Search Console consente di consultare dati sulle ricerche che portano al sito. Per la verifica della
-        proprietà usiamo il DNS o un tag HTML, senza installare Google Analytics.
+        proprietà usiamo il DNS, senza installare Google Analytics.
       </p>
       <h2>Contatti e diritti</h2>
       <p>

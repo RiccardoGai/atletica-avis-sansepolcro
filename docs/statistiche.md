@@ -11,7 +11,6 @@ Prima della pubblicazione conferma con la società le condizioni applicabili al 
 ## Google Search Console
 
 - Per la proprietà Dominio `atleticaavissansepolcro.it`, aggiungi al DNS il record TXT fornito da [Search Console](https://search.google.com/search-console). Conservalo anche dopo la verifica.
-- In alternativa, per la proprietà Prefisso URL `https://www.atleticaavissansepolcro.it/`, scegli **Tag HTML**. Imposta `GOOGLE_SITE_VERIFICATION` in Vercel Production con il solo valore di `content`, quindi esegui il deploy. Il codice viene inserito nella home.
 - Dopo il passaggio al nuovo sito, completa la verifica in Google e invia `https://www.atleticaavissansepolcro.it/sitemap.xml`.
 
 ## Verifica dopo il deploy
