@@ -6,6 +6,7 @@ import {
   describeRace,
   kmPoints,
   milestoneBonus,
+  outsideSeason,
   racePoints,
   scoreCard,
 } from './granPrix.ts'
@@ -81,4 +82,14 @@ test('row description', () => {
   assert.equal(describeRace({ type: 'corsa', km: 10, friendly: true }), '10 km · gara amica')
   assert.equal(describeRace({ type: 'garaA' }), 'Gara di società')
   assert.equal(describeRace({ type: 'triathlonOlimpico' }), 'Triathlon olimpico')
+})
+
+test('season dates: first and last day are valid, missing dates are not checked', () => {
+  const season = { start: '2027-01-01', end: '2027-11-30' }
+  assert.equal(outsideSeason('2027-01-01', season), false)
+  assert.equal(outsideSeason('2027-11-30', season), false)
+  assert.equal(outsideSeason('2026-12-31', season), true)
+  assert.equal(outsideSeason('2027-12-01', season), true)
+  assert.equal(outsideSeason(undefined, season), false)
+  assert.equal(outsideSeason('2030-01-01', {}), false)
 })

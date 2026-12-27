@@ -4,10 +4,11 @@ import { articlePath, articleDescription, pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageHero } from '@/components/PageHero'
+import { LargePhoto, PhotoButton, PhotoGallery } from '@/components/PhotoGallery'
 import { RichText } from '@/components/RichText'
 import { SanityPhoto } from '@/components/SanityPhoto'
 import { categoryNames, longDate } from '@/lib/format'
-import { qArticle, qArticleSlugs, qOtherNews, type Article, type ArticleSummary } from '@/lib/queries'
+import { qArticle, qArticleSlugs, qOtherNews, type Article, type ArticleSummary, type SanityImage } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
@@ -35,6 +36,18 @@ export default async function ArticlePage({ params }: PageProps<'/notizie/[slug]
   const category = article.category ? categoryNames[article.category] : undefined
   const subtitle = [longDate(article.date), category].filter(Boolean).join(' · ')
 
+  // The cover opens the article: skip its copy inside the text, left by the import from the old site.
+  const cover = article.cover?.asset ? article.cover : null
+  const body = ((article.body ?? []) as (SanityImage & { _type: string })[]).filter(
+    (block) => block._type !== 'image' || (block.asset && block.asset._ref !== cover?.asset?._ref),
+  )
+  const morePhotos = (article.photos ?? []).filter((photo) => photo.asset)
+  const gallery: SanityImage[] = [
+    ...(cover ? [cover] : []),
+    ...body.filter((block) => block._type === 'image'),
+    ...morePhotos,
+  ]
+
   return (
     <>
       <NewsData article={article} />
@@ -42,25 +55,31 @@ export default async function ArticlePage({ params }: PageProps<'/notizie/[slug]
         breadcrumbs={[{ href: '/', label: 'Home' }, { href: '/notizie', label: 'Notizie' }, { label: article.title }]}
         title={article.title}
         subtitle={subtitle}
-        sanityPhoto={article.cover}
-        photo="/foto/notizie.jpg"
       />
-      <div className="wrap flex flex-wrap gap-12 pt-16">
+      <div className="wrap flex flex-wrap gap-12 pt-6 md:pt-10">
         <article className="rich-text max-w-190 min-w-0 flex-[1_1_640px]">
-          {article.summary ? <p className="lead">{article.summary}</p> : null}
-          <RichText value={article.body} />
-          {article.photos?.length ? (
-            <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {article.photos.map((photo) => (
-                <figure key={photo._key} className="m-0">
-                  <div className="relative aspect-square overflow-hidden rounded-box bg-blue-100">
-                    <SanityPhoto image={photo} sizes="(max-width: 640px) 50vw, 250px" />
-                  </div>
-                  {photo.caption ? <figcaption className="caption">{photo.caption}</figcaption> : null}
-                </figure>
-              ))}
-            </div>
-          ) : null}
+          <PhotoGallery photos={gallery}>
+            {cover ? (
+              <div className="mb-6">
+                <LargePhoto photo={cover} index={0} priority />
+              </div>
+            ) : null}
+            {article.summary ? <p className="lead">{article.summary}</p> : null}
+            <RichText value={body} gallery={gallery} />
+            {morePhotos.length ? (
+              <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+                {morePhotos.map((photo) => (
+                  <PhotoButton
+                    key={photo._key}
+                    photo={photo}
+                    index={gallery.indexOf(photo)}
+                    sizes="(max-width: 860px) 100vw, 760px"
+                    className="max-w-[calc(var(--ratio)*480px)] min-w-0 grow-(--ratio) basis-[calc(var(--ratio)*200px)] md:basis-[calc(var(--ratio)*240px)]"
+                  />
+                ))}
+              </div>
+            ) : null}
+          </PhotoGallery>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/notizie" className="button button--outline">
               Tutte le notizie

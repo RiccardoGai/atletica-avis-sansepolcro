@@ -170,6 +170,15 @@ function withPositions(rows: Omit<StandingsRow, 'position'>[]): StandingsRow[] {
   return list
 }
 
+/** True when a race date (YYYY-MM-DD) falls outside the season. Only used to warn the editor: it does not change the points. */
+export function outsideSeason(
+  date: string | null | undefined,
+  season: { start?: string | null; end?: string | null },
+): boolean {
+  if (!date) return false
+  return Boolean((season.start && date < season.start) || (season.end && date > season.end))
+}
+
 export function fullName(athlete: GpAthlete): string {
   return `${athlete.lastName ?? ''} ${athlete.firstName ?? ''}`.trim()
 }

@@ -38,7 +38,8 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
               </a>
             ))}
             <a href={triathlonUrl} target="_blank" rel="noopener noreferrer">
-              Triathlon Altotevere
+              Triathlon Altotevere <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (sito esterno, si apre in una nuova scheda)</span>
             </a>
           </div>
         </div>

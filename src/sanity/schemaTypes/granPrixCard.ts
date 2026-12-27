@@ -1,8 +1,15 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { describeRace, racePoints, RACE_TYPES, scoreCard, type RaceEntry } from '../../lib/granPrix'
+import { describeRace, outsideSeason, racePoints, RACE_TYPES, scoreCard, type RaceEntry } from '../../lib/granPrix'
 
 /** A race row as stored in Sanity (Italian field names). */
-type StoredRace = { gara?: string; data?: string | null; tipo?: string; km?: number | null; amica?: boolean }
+type StoredRace = {
+  _key?: string
+  gara?: string
+  data?: string | null
+  tipo?: string
+  km?: number | null
+  amica?: boolean
+}
 
 const toRaceEntry = (r: StoredRace): RaceEntry => ({
   race: r.gara,
@@ -63,6 +70,28 @@ export const granPrixCardType = defineType({
       title: 'Gare',
       type: 'array',
       description: 'Una riga per ogni gara o evento. I punti e il bonus li calcola il sito.',
+      // Checked on the whole list, so the season is read once and not once per race.
+      validation: (r) =>
+        r
+          .custom(async (value, context) => {
+            const races = ((value ?? []) as StoredRace[]).filter((race) => race._key && race.data)
+            const season = (context.document?.stagione as { _ref?: string } | undefined)?._ref
+            if (!races.length || !season) return true
+            const dates = await context
+              .getClient({ apiVersion: '2026-12-01' })
+              .fetch<{ start?: string; end?: string } | null>(
+                '*[_type == "stagioneGranPrix" && _id == $season][0]{"start": dataInizio, "end": dataFine}',
+                { season },
+              )
+            const outside = races.filter((race) => outsideSeason(race.data, dates ?? {}))
+            if (!outside.length) return true
+            return outside.map((race) => ({
+              message:
+                'La data è fuori dal periodo valido della stagione. Controllala: la gara viene contata lo stesso.',
+              path: [{ _key: race._key! }, 'data'],
+            }))
+          })
+          .warning(),
       of: [
         defineArrayMember({
           type: 'object',

@@ -8,10 +8,23 @@ export const menuItems = [
   { href: '/gran-prix', label: 'Gran Prix' },
   { href: '/tesserati', label: 'Tesserati' },
   { href: '/settore-giovanile', label: 'Settore giovanile' },
+  { href: '/sponsor', label: 'Sponsor' },
 ]
 
 const navLink =
   'inline-flex min-h-11 items-center border-b-2 border-transparent text-[13px] font-semibold tracking-[0.08em] whitespace-nowrap text-blue-900 uppercase hover:border-action aria-[current=page]:border-action'
+
+/** Tells everyone that the link leaves the site: an arrow to see, a sentence for screen readers. */
+function ExternalMark() {
+  return (
+    <>
+      <span aria-hidden="true" className="ml-1">
+        ↗
+      </span>
+      <span className="sr-only"> (sito esterno, si apre in una nuova scheda)</span>
+    </>
+  )
+}
 
 export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
   const pathname = usePathname()
@@ -32,7 +45,7 @@ export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
         ))}
         <a href={triathlonUrl} target="_blank" rel="noopener noreferrer" className={navLink}>
           Triathlon
-          <span className="sr-only"> (si apre in una nuova scheda)</span>
+          <ExternalMark />
         </a>
         <Link href="/tesseramento" className="button button--solid min-h-10.5 px-5">
           Iscriviti
@@ -68,6 +81,7 @@ export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
           ))}
           <a href={triathlonUrl} target="_blank" rel="noopener noreferrer">
             Triathlon Altotevere
+            <ExternalMark />
           </a>
           <Link href="/tesseramento">Iscriviti</Link>
         </nav>

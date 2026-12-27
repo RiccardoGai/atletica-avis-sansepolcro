@@ -1,4 +1,5 @@
 import { PortableText, type PortableTextComponents } from 'next-sanity'
+import { LargePhoto } from './PhotoGallery'
 import { SanityPhoto } from './SanityPhoto'
 import type { SanityImage } from '@/lib/queries'
 
@@ -26,8 +27,33 @@ const components: PortableTextComponents = {
   },
 }
 
+type Props = {
+  value?: unknown[]
+  /** Photos of the <PhotoGallery> around the text: the ones used in the text open the gallery. */
+  gallery?: SanityImage[]
+}
+
 /** Rich text written in the Studio. */
-export function RichText({ value }: { value?: unknown[] }) {
+export function RichText({ value, gallery }: Props) {
   if (!value?.length) return null
-  return <PortableText value={value as Parameters<typeof PortableText>[0]['value']} components={components} />
+  const withGallery: PortableTextComponents = {
+    ...components,
+    types: {
+      image: ({ value: photo }: { value: SanityImage }) => (
+        <figure>
+          <LargePhoto
+            photo={photo}
+            index={Math.max(0, gallery?.findIndex((p) => p.asset?._ref === photo.asset?._ref) ?? 0)}
+          />
+          {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
+        </figure>
+      ),
+    },
+  }
+  return (
+    <PortableText
+      value={value as Parameters<typeof PortableText>[0]['value']}
+      components={gallery ? withGallery : components}
+    />
+  )
 }

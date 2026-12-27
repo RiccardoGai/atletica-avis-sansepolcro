@@ -17,7 +17,8 @@ export const granPrixSeasonType = defineType({
       name: 'dataInizio',
       title: 'Prima data valida',
       type: 'date',
-      description: 'Esempio: 1 gennaio.',
+      description:
+        'Esempio: 1 gennaio. Se una gara ha una data fuori dal periodo, la scheda dell’atleta mostra un avviso.',
       validation: (r) => r.required(),
     }),
     defineField({

@@ -87,6 +87,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* The page behind the open photo gallery does not scroll. */
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+
   body {
     margin: 0;
     background: var(--color-page);

@@ -22,19 +22,6 @@ export const siteSettingsType = defineType({
             defineField({ name: 'testo', title: 'Testo', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'sottotitolo', title: 'Sottotitolo', type: 'string' }),
             defineField({
-              name: 'tipo',
-              title: 'Tipo',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Federazione', value: 'federazione' },
-                  { title: 'Circuito di gare', value: 'circuito' },
-                ],
-                layout: 'radio',
-              },
-              initialValue: 'federazione',
-            }),
-            defineField({
               name: 'immagine',
               title: 'Immagine',
               type: 'image',

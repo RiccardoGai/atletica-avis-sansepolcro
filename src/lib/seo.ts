@@ -8,7 +8,9 @@ export const homeDescription =
 
 export function pageMetadata(path: string, title: string, description: string, article?: Article): Metadata {
   const url = siteUrl + path
-  const images = [article?.coverUrl || siteUrl + '/foto/partenza.jpeg']
+  const images = article?.coverUrl
+    ? [{ url: article.coverUrl, alt: article.cover?.alt || article.title }]
+    : [siteUrl + '/foto/partenza.jpeg']
   return {
     title: path === '/' ? { absolute: title } : title,
     description,

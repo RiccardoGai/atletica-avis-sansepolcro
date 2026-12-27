@@ -6,8 +6,6 @@ import notizie from '../../public/foto/notizie.jpg'
 import granPrix from '../../public/foto/gran-prix.jpg'
 import giovanile from '../../public/foto/giovanile.jpg'
 import squadra from '../../public/foto/squadra.jpg'
-import { SanityPhoto } from './SanityPhoto'
-import type { SanityImage } from '@/lib/queries'
 
 // Vertical focus measured on each original. Keep faces in frame on wide banners.
 const photos = {
@@ -25,24 +23,16 @@ type Props = {
   breadcrumbs: Breadcrumb[]
   title: string
   subtitle?: string
-  /** Static photo in /public, or a photo from Sanity. */
+  /** Static photo in /public. Without it the header is plain blue. */
   photo?: keyof typeof photos
-  sanityPhoto?: SanityImage | null
 }
 
 /** Header of the inner pages: responsive photo with a blue overlay and a white title. */
-export function PageHero({ breadcrumbs, title, subtitle, photo, sanityPhoto }: Props) {
+export function PageHero({ breadcrumbs, title, subtitle, photo }: Props) {
   return (
     <section className="relative overflow-hidden bg-hero text-white">
       <div className="absolute inset-y-0 right-0 w-full min-[1920px]:right-[calc(50%-960px)] md:w-[70%] md:max-w-[960px]">
-        {sanityPhoto?.asset ? (
-          <SanityPhoto
-            image={sanityPhoto}
-            alt=""
-            sizes="(min-width:1372px) 960px, (min-width:760px) 70vw, 100vw"
-            priority
-          />
-        ) : photo ? (
+        {photo ? (
           <Image
             src={photos[photo].src}
             alt=""

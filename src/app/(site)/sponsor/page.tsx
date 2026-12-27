@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/PageHero'
 import { SanityPhoto } from '@/components/SanityPhoto'
+import { SocialIcon } from '@/components/SocialIcon'
 import { qSettings, qSponsors, type SiteSettings, type Sponsor } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
 
@@ -40,10 +41,20 @@ export default async function SponsorsPage() {
                 )}
                 {s.logo?.asset?._ref ? <span className="font-semibold">{s.nome}</span> : null}
                 {s.descrizione ? <p className="m-0 text-[15px]">{s.descrizione}</p> : null}
-                {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="button mt-auto w-full">
-                    Visita il sito ↗
-                  </a>
+                {s.url || s.instagram || s.facebook ? (
+                  <div className="mt-auto flex w-full flex-col items-center gap-2">
+                    {s.url ? (
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="button w-full">
+                        Visita il sito ↗
+                      </a>
+                    ) : null}
+                    {s.instagram || s.facebook ? (
+                      <div className="flex gap-3">
+                        {s.instagram ? <SocialIcon network="instagram" url={s.instagram} owner={s.nome} /> : null}
+                        {s.facebook ? <SocialIcon network="facebook" url={s.facebook} owner={s.nome} /> : null}
+                      </div>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             ))}

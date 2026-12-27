@@ -33,12 +33,19 @@ export type Article = ArticleSummary & {
   photos?: (SanityImage & { _key: string })[]
 }
 
-export type Sponsor = { _id: string; nome: string; url?: string; descrizione?: string; logo?: SanityImage | null }
+export type Sponsor = {
+  _id: string
+  nome: string
+  url?: string
+  instagram?: string
+  facebook?: string
+  descrizione?: string
+  logo?: SanityImage | null
+}
 
 export type Federation = {
   testo: string
   sottotitolo?: string
-  tipo?: 'federazione' | 'circuito'
   link?: string
   immagine?: SanityImage | null
 }
@@ -102,11 +109,11 @@ const richText = (field: string) => `${field}[]{..., _type == "image" => {"capti
 const summaryFields = `_id, "title": titolo, "slug": slug.current, "date": data, "category": categoria, "summary": sommario, "cover": copertina`
 
 export const qSettings = defineQuery(
-  `*[_type == "impostazioniSito"][0]{"clubName": nomeSocieta, "logo": logo{..., asset}, "logoUrl": logo.asset->url, email, "phone": telefono, "venue": impianto, "social": social[]{"name": nome, url}, "triathlonUrl": linkTriathlon, "homeText": testoHome, "federazioni": federazioni[]{testo, sottotitolo, tipo, link, "immagine": immagine{..., asset}}}`,
+  `*[_type == "impostazioniSito"][0]{"clubName": nomeSocieta, "logo": logo{..., asset}, "logoUrl": logo.asset->url, email, "phone": telefono, "venue": impianto, "social": social[]{"name": nome, url}, "triathlonUrl": linkTriathlon, "homeText": testoHome, "federazioni": federazioni[]{testo, sottotitolo, link, "immagine": immagine{..., asset}}}`,
 )
 
 export const qSponsors = defineQuery(
-  `*[_type == "sponsor"] | order(ordine asc, nome asc){_id, nome, url, descrizione, "logo": logo{..., asset}}`,
+  `*[_type == "sponsor"] | order(ordine asc, nome asc){_id, nome, url, instagram, facebook, descrizione, "logo": logo{..., asset}}`,
 )
 
 export const qLatestNews = defineQuery(
