@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
-import { qSettings, qTesseramento, type SiteSettings, type Tesseramento } from '@/lib/queries'
+import { qSettings, qSponsors, qTesseramento, type SiteSettings, type Sponsor, type Tesseramento } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
@@ -37,10 +37,12 @@ function CheckIcon({ className }: { className?: string }) {
 }
 
 export default async function MembershipPage() {
-  const [membership, settings] = await Promise.all([
+  const [membership, settings, sponsors] = await Promise.all([
     fetchSanity<Tesseramento | null>(qTesseramento, {}, null),
     fetchSanity<SiteSettings | null>(qSettings, {}, null),
+    fetchSanity<Sponsor[]>(qSponsors, {}, []),
   ])
+  const discounts = sponsors.filter((s) => s.descrizione)
   const forms = membership?.forms ?? []
   const prices = membership?.prices ?? []
   const included = membership?.included ?? []
@@ -162,13 +164,30 @@ export default async function MembershipPage() {
             </div>
             <div className="panel" id="sponsor">
               <h2 className="display mb-2 text-[36px]">Convenzioni per i soci</h2>
-              <p className="m-0">
-                Alcuni sponsor riservano vantaggi ai tesserati: scopri quali su{' '}
-                <Link href="/sponsor" className={linkClass}>
-                  Sponsor e convenzioni
-                </Link>
-                .
-              </p>
+              {discounts.length ? (
+                <>
+                  <ul className="mt-3 mb-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-[1.6]">
+                    {discounts.map((s) => (
+                      <li key={s._id}>
+                        <strong>{s.nome}</strong>: {s.descrizione}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 mb-0">
+                    <Link href="/sponsor" className={linkClass}>
+                      Vedi tutti gli sponsor
+                    </Link>
+                  </p>
+                </>
+              ) : (
+                <p className="m-0">
+                  Alcuni sponsor riservano vantaggi ai tesserati: scopri quali su{' '}
+                  <Link href="/sponsor" className={linkClass}>
+                    Sponsor e convenzioni
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           </aside>
         </div>
