@@ -43,6 +43,9 @@ export type Sponsor = {
   logo?: SanityImage | null
 }
 
+/** "Become a sponsor" box on the sponsor page. */
+export type SponsorPage = { title?: string; text?: string; files?: DownloadFile[] }
+
 export type Federation = {
   testo: string
   sottotitolo?: string
@@ -126,6 +129,10 @@ export const qSettings = defineQuery(
 
 export const qSponsors = defineQuery(
   `*[_type == "sponsor"] | order(ordine asc, nome asc){_id, nome, url, instagram, facebook, descrizione, "logo": logo{..., asset}}`,
+)
+
+export const qSponsorPage = defineQuery(
+  `*[_type == "paginaSponsor"][0]{"title": titolo, "text": testo, "files": ${downloads}}`,
 )
 
 export const qLatestNews = defineQuery(

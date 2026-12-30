@@ -1,8 +1,9 @@
 import { pageMetadata } from '@/lib/seo'
+import { DownloadList } from '@/components/DownloadList'
 import { PageHero } from '@/components/PageHero'
 import { SanityPhoto } from '@/components/SanityPhoto'
 import { SocialIcon } from '@/components/SocialIcon'
-import { qSettings, qSponsors, type SiteSettings, type Sponsor } from '@/lib/queries'
+import { qSettings, qSponsorPage, qSponsors, type SiteSettings, type Sponsor, type SponsorPage } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
 
 export const revalidate = 300
@@ -14,8 +15,9 @@ export const metadata = pageMetadata(
 )
 
 export default async function SponsorsPage() {
-  const [sponsors, settings] = await Promise.all([
+  const [sponsors, page, settings] = await Promise.all([
     fetchSanity<Sponsor[]>(qSponsors, {}, []),
+    fetchSanity<SponsorPage | null>(qSponsorPage, {}, null),
     fetchSanity<SiteSettings | null>(qSettings, {}, null),
   ])
 
@@ -65,6 +67,23 @@ export default async function SponsorsPage() {
             <a href={`mailto:${settings?.email || ''}`}>{settings?.email || 'la nostra email'}</a>.
           </p>
         )}
+        {page?.text ? (
+          <section className="panel panel--blue mt-10 flex flex-wrap items-center gap-8">
+            <div className="min-w-0 flex-[1_1_420px]">
+              <span className="ribbon ribbon--white">Diventa sponsor</span>
+              <h2 className="display mt-3.5 mb-2.5 text-[44px]">{page.title}</h2>
+              <p className="m-0 max-w-160 whitespace-pre-line">{page.text}</p>
+            </div>
+            <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5 md:max-w-110">
+              {page.files?.length ? <DownloadList files={page.files} /> : null}
+              {settings?.email ? (
+                <a href={`mailto:${settings.email}?subject=Sponsorizzazione`} className="button button--white">
+                  Scrivici
+                </a>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
       </div>
     </>
   )

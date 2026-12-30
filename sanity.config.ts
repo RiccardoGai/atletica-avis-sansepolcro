@@ -6,7 +6,7 @@ import { structure } from './src/sanity/structure'
 import { apiVersion, dataset, projectId } from './src/sanity/env'
 
 // Documents that exist only once and cannot be created from the "New" menu.
-const singletons = ['impostazioniSito', 'alboDoroGranPrix', 'tesseramento', 'settoreGiovanile']
+const singletons = ['impostazioniSito', 'alboDoroGranPrix', 'tesseramento', 'settoreGiovanile', 'paginaSponsor']
 
 export default defineConfig({
   name: 'default',

@@ -6,6 +6,7 @@ import { granPrixSeasonType } from './granPrixSeason'
 import { settoreGiovanileType } from './settoreGiovanile'
 import { siteSettingsType } from './siteSettings'
 import { sponsorType } from './sponsor'
+import { sponsorPageType } from './sponsorPage'
 import { tesseramentoType } from './tesseramento'
 
 export const schemaTypes = [
@@ -18,4 +19,5 @@ export const schemaTypes = [
   granPrixHallOfFameType,
   siteSettingsType,
   sponsorType,
+  sponsorPageType,
 ]

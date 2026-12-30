@@ -8,7 +8,7 @@ export function DownloadList({ files }: { files: DownloadFile[] }) {
         .filter((f) => f.url)
         .map((f) => (
           <li key={f.title}>
-            <a href={`${f.url}?dl=`} className="button button--white w-full">
+            <a href={`${f.url}?dl=`} className="button button--white w-full text-center">
               {f.title}
               {f.extension ? ` (.${f.extension})` : ''}
             </a>

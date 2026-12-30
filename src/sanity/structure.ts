@@ -9,6 +9,7 @@ const hidden = [
   'granPrixAtleta',
   'tesseramento',
   'settoreGiovanile',
+  'paginaSponsor',
 ]
 
 const athleteViews = [
@@ -43,6 +44,10 @@ export const structure: StructureResolver = (S) =>
         .title('Settore giovanile')
         .id('settoreGiovanile')
         .child(S.document().schemaType('settoreGiovanile').documentId('settoreGiovanile')),
+      S.listItem()
+        .title('Pagina sponsor')
+        .id('paginaSponsor')
+        .child(S.document().schemaType('paginaSponsor').documentId('paginaSponsor')),
       S.listItem()
         .title('Gran Prix')
         .id('granPrix')

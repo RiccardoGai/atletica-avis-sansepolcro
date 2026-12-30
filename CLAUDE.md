@@ -34,7 +34,7 @@ Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts
 - `src/app/(site)/` pages: home, `notizie`, `notizie/[slug]`, `gran-prix`, `gran-prix/[year]`, `tesserati`, `settore-giovanile`, `tesseramento`.
 - `src/components/` `Header`, `Menu`, `Footer`, `PageHero`, `NewsCard`, `RichText`, `SanityPhoto`, `GranPrixPage`.
 - `src/lib/` data and logic: `sanity.ts` (read-only client; `fetchSanity()` does not break the page if Sanity is down), `queries.ts`, `granPrix.ts` (pure scoring), `granPrixData.ts`, `members.ts`, `fidal.ts`, `format.ts`.
-- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`, `tesseramento` (text and forms to download), `settoreGiovanile` (text, courses by age, flyers to download).
+- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`, `tesseramento` (text and forms to download), `settoreGiovanile` (text, courses by age, flyers to download), `paginaSponsor` ("become a sponsor" box: title, text, presentation to download).
 - Gran Prix in Sanity: `stagioneGranPrix` (dates, regulations, point values) and `granPrixAtleta` (one card per athlete and season with their races: name, date, type, km, friendly race). In the Studio: Gran Prix → Schede atleti per stagione. Points, bonus and standings are computed by the site (`src/lib/granPrix.ts`).
 - `scripts/sync-members.ts` updates the members from the club's FIDAL page.
 
