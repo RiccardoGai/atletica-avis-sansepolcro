@@ -64,7 +64,7 @@ export default async function MembershipPage() {
             <h2 id="quote" className="display section__title">
               Quanto costa
             </h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {prices.map((p) => (
                 <div key={p.name} className={`panel relative flex flex-col ${p.featured ? 'ring-2 ring-action' : ''}`}>
                   {p.featured ? <span className="ribbon ribbon--night absolute -top-3 right-5">Offerta</span> : null}
