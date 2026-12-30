@@ -1,6 +1,20 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import { richTextField } from './shared'
 
+const triathlonCounts = (parent: unknown) =>
+  Boolean((parent as { triathlonDaPunti?: boolean } | undefined)?.triathlonDaPunti)
+
+/** Shown and required only in the seasons where triathlon gives points. */
+const triathlonField = (name: string, title: string) =>
+  defineField({
+    name,
+    title,
+    type: 'number',
+    hidden: ({ parent }) => !triathlonCounts(parent),
+    validation: (r) =>
+      r.custom((value, { parent }) => (triathlonCounts(parent) && value === undefined ? 'Serve il punteggio.' : true)),
+  })
+
 /** Gran Prix season: dates, regulations and point values. The races live in the athletes' cards. */
 export const granPrixSeasonType = defineType({
   name: 'stagioneGranPrix',
@@ -39,33 +53,17 @@ export const granPrixSeasonType = defineType({
       validation: (r) => r.required(),
       fields: [
         defineField({
-          name: 'triathlonSprint',
-          title: 'Triathlon sprint o duathlon',
-          type: 'number',
-          initialValue: 10,
+          name: 'triathlonDaPunti',
+          title: 'Il triathlon dà punti',
+          type: 'boolean',
+          initialValue: false,
+          description: 'Fino al 2026 sì. Dal 2027 contano solo le gare di corsa.',
           validation: (r) => r.required(),
         }),
-        defineField({
-          name: 'triathlonOlimpico',
-          title: 'Triathlon olimpico',
-          type: 'number',
-          initialValue: 20,
-          validation: (r) => r.required(),
-        }),
-        defineField({
-          name: 'triathlon703',
-          title: '70.3',
-          type: 'number',
-          initialValue: 50,
-          validation: (r) => r.required(),
-        }),
-        defineField({
-          name: 'ironman',
-          title: 'Ironman',
-          type: 'number',
-          initialValue: 100,
-          validation: (r) => r.required(),
-        }),
+        triathlonField('triathlonSprint', 'Triathlon sprint o duathlon'),
+        triathlonField('triathlonOlimpico', 'Triathlon olimpico'),
+        triathlonField('triathlon703', '70.3'),
+        triathlonField('ironman', 'Ironman'),
         defineField({
           name: 'puntiGaraA',
           title: 'Gara di società (A): punti fissi',

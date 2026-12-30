@@ -2,10 +2,11 @@
  * Club Gran Prix scoring.
  * Pure functions: no Sanity access, so they can be tested.
  *
- * Each athlete has one card per season listing their races. Rules (2026 regulations):
+ * Each athlete has one card per season listing their races. Rules:
  * - running: one point per kilometre. Up to ,5 rounds down (10.5 km = 10), from ,6 rounds up (10.6 km = 11);
- * - triathlon: sprint and duathlon 10, olympic 20, 70.3 50, Ironman 100 (values read from the season in Sanity);
- * - club race (race A: Notturna, Cross sotto le Mura, Triathlon Altotevere): 50 fixed points, for runners and organisers;
+ * - triathlon: up to 2026 only (sprint and duathlon 10, olympic 20, 70.3 50, Ironman 100). From 2027 it gives no points:
+ *   each season says whether it counts;
+ * - club race (race A: Notturna, Cross sotto le Mura; Triathlon Altotevere up to 2026): 50 fixed points, for runners and organisers;
  * - friendly race (race B): race points doubled;
  * - bonus for number of races: at 10 races +10, at 20 another +20, at 30 another +30 and so on. Every card row counts as a race.
  */
@@ -23,20 +24,25 @@ export const RACE_TYPES: { value: RaceType; title: string }[] = [
   { value: 'ironman', title: 'Ironman' },
 ]
 
+export type TriathlonPoints = { sprint: number; olympic: number; half: number; ironman: number }
+
 /** Point values of a season. They are only in Sanity (stagioneGranPrix, "parametri"). */
 export type ScoringParams = {
-  sprintTriathlon: number
-  olympicTriathlon: number
-  halfIronman: number
-  ironman: number
   clubRacePoints: number
   friendlyRaceMultiplier: number
   bonusEvery: number
   bonusStep: number
+  /** null when triathlon gives no points in the season (from 2027). */
+  triathlon: TriathlonPoints | null
 }
 
+type Stored<T> = { [Name in keyof T]?: T[Name] | null }
+
 /** As read from Sanity, where a value may be missing. */
-export type StoredParams = { [Name in keyof ScoringParams]?: number | null }
+export type StoredParams = Stored<Omit<ScoringParams, 'triathlon'>> & {
+  triathlonCounts?: boolean | null
+  triathlon?: Stored<TriathlonPoints> | null
+}
 
 export type GpAthlete = {
   _id: string
@@ -73,20 +79,15 @@ export type StandingsRow = {
   details: ScoredRace[]
 }
 
-const PARAM_NAMES: (keyof ScoringParams)[] = [
-  'sprintTriathlon',
-  'olympicTriathlon',
-  'halfIronman',
-  'ironman',
-  'clubRacePoints',
-  'friendlyRaceMultiplier',
-  'bonusEvery',
-  'bonusStep',
-]
-
 /** The season's values, or null when one is missing: no guessing, or the standings would be silently wrong. */
 export function completeParams(p?: StoredParams | null): ScoringParams | null {
-  return p && PARAM_NAMES.every((name) => Number.isFinite(p[name])) ? (p as ScoringParams) : null
+  if (!p || typeof p.triathlonCounts !== 'boolean') return null
+  const { clubRacePoints, friendlyRaceMultiplier, bonusEvery, bonusStep } = p
+  const values = { clubRacePoints, friendlyRaceMultiplier, bonusEvery, bonusStep }
+  const { sprint, olympic, half, ironman } = p.triathlon ?? {}
+  const triathlon = p.triathlonCounts ? { sprint, olympic, half, ironman } : null
+  const complete = [...Object.values(values), ...Object.values(triathlon ?? {})].every(Number.isFinite)
+  return complete ? ({ ...values, triathlon } as ScoringParams) : null
 }
 
 /** Points for a running race: up to ,5 rounds down, from ,6 rounds up. */
@@ -106,13 +107,13 @@ export function racePoints(race: RaceEntry, p: ScoringParams): number {
     case 'garaA':
       return p.clubRacePoints
     case 'triathlonSprint':
-      return p.sprintTriathlon * x
+      return (p.triathlon?.sprint ?? 0) * x
     case 'triathlonOlimpico':
-      return p.olympicTriathlon * x
+      return (p.triathlon?.olympic ?? 0) * x
     case 'triathlon703':
-      return p.halfIronman * x
+      return (p.triathlon?.half ?? 0) * x
     case 'ironman':
-      return p.ironman * x
+      return (p.triathlon?.ironman ?? 0) * x
     default:
       return 0
   }
@@ -172,6 +173,11 @@ export function outsideSeason(
 
 export function fullName(athlete: GpAthlete): string {
   return `${athlete.lastName ?? ''} ${athlete.firstName ?? ''}`.trim()
+}
+
+/** Triathlon rows are refused by the Studio in the seasons where they give no points. */
+export function isTriathlon(type?: string): boolean {
+  return Boolean(type) && type !== 'corsa' && type !== 'garaA'
 }
 
 /** Short Italian description of a row: "12 km", "Gara di società", "Triathlon olimpico"… */

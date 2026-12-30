@@ -74,23 +74,33 @@ export type Season = {
 
 export type HallOfFameEntry = { year: number; men?: string; women?: string }
 
-export type TesseramentoForm = { title: string; url?: string; extension?: string }
+/** File to download. */
+export type DownloadFile = { title: string; url?: string; extension?: string }
 
 export type TesseramentoQuota = { name: string; price: number; note?: string; featured?: boolean }
 
 export type Tesseramento = {
   title?: string
   body?: unknown[]
-  forms?: TesseramentoForm[]
+  forms?: DownloadFile[]
   prices?: TesseramentoQuota[]
   included?: string[]
   paidExtras?: string[]
 }
 
+export type YouthCourse = {
+  _key: string
+  name: string
+  ages: string
+  schedule: string
+  start?: string
+  activity?: string
+}
+
 export type YouthPage = {
-  ages?: string
+  courses?: YouthCourse[]
+  flyers?: DownloadFile[]
   location?: string
-  schedule?: string
   fee?: string
   title?: string
   body?: unknown[]
@@ -105,6 +115,8 @@ export type Member = {
 
 /** Rich text with the image caption renamed. */
 const richText = (field: string) => `${field}[]{..., _type == "image" => {"caption": didascalia}}`
+
+const downloads = `moduli[]{"title": titolo, "url": file.asset->url, "extension": file.asset->extension}`
 
 const summaryFields = `_id, "title": titolo, "slug": slug.current, "date": data, "category": categoria, "summary": sommario, "cover": copertina`
 
@@ -141,7 +153,8 @@ export const qGranPrixYears = defineQuery(`*[_type == "stagioneGranPrix" && defi
 export const qSeason = defineQuery(`*[_type == "stagioneGranPrix" && anno == $year][0]{
   _id, "year": anno, "endDate": dataFine,
   "params": parametri{
-    "sprintTriathlon": triathlonSprint, "olympicTriathlon": triathlonOlimpico, "halfIronman": triathlon703, ironman,
+    "triathlonCounts": triathlonDaPunti,
+    "triathlon": {"sprint": triathlonSprint, "olympic": triathlonOlimpico, "half": triathlon703, ironman},
     "clubRacePoints": puntiGaraA, "friendlyRaceMultiplier": moltiplicatoreGaraAmica, "bonusEvery": bonusOgniGare, "bonusStep": bonusPasso
   },
   "categories": categorie[]{"code": codice, "name": nome},
@@ -153,11 +166,11 @@ export const qHallOfFame = defineQuery(
 )
 
 export const qTesseramento = defineQuery(
-  `*[_type == "tesseramento"][0]{"title": titolo, "body": ${richText('corpo')}, "forms": moduli[]{"title": titolo, "url": file.asset->url, "extension": file.asset->extension}, "prices": quote[]{"name": nome, "price": prezzo, "note": nota, "featured": inEvidenza}, "included": incluso, "paidExtras": aPagamento}`,
+  `*[_type == "tesseramento"][0]{"title": titolo, "body": ${richText('corpo')}, "forms": ${downloads}, "prices": quote[]{"name": nome, "price": prezzo, "note": nota, "featured": inEvidenza}, "included": incluso, "paidExtras": aPagamento}`,
 )
 
 export const qSettoreGiovanile = defineQuery(
-  `*[_type == "settoreGiovanile"][0]{"ages":eta,"location":luogo,"schedule":orari,"fee":quota,"title": titolo, "body": ${richText('corpo')}}`,
+  `*[_type == "settoreGiovanile"][0]{"courses": corsi[]{_key, "name": nome, "ages": eta, "schedule": orari, "start": inizio, "activity": attivita}, "flyers": ${downloads}, "location": luogo, "fee": quota,"title": titolo, "body": ${richText('corpo')}}`,
 )
 
 export const qSeasonCards = defineQuery(`*[_type == "granPrixAtleta" && stagione._ref == $season]{

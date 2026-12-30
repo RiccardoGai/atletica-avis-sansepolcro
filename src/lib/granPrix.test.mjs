@@ -5,6 +5,7 @@ import {
   completeParams,
   computeStandings,
   describeRace,
+  isTriathlon,
   kmPoints,
   milestoneBonus,
   outsideSeason,
@@ -12,22 +13,27 @@ import {
   scoreCard,
 } from './granPrix.ts'
 
-const params = {
-  sprintTriathlon: 10,
-  olympicTriathlon: 20,
-  halfIronman: 50,
-  ironman: 100,
-  clubRacePoints: 50,
-  friendlyRaceMultiplier: 2,
-  bonusEvery: 10,
-  bonusStep: 10,
-}
+const triathlon = { sprint: 10, olympic: 20, half: 50, ironman: 100 }
+const values = { clubRacePoints: 50, friendlyRaceMultiplier: 2, bonusEvery: 10, bonusStep: 10 }
+const params = { ...values, triathlon }
+const runningOnly = { ...values, triathlon: null }
 
 test('point values: all of them or nothing', () => {
-  assert.deepEqual(completeParams(params), params)
-  assert.equal(completeParams({ ...params, ironman: null }), null)
+  assert.deepEqual(completeParams({ ...values, triathlonCounts: true, triathlon }), params)
+  assert.equal(completeParams({ ...values, triathlonCounts: true, triathlon: { ...triathlon, ironman: null } }), null)
+  assert.equal(completeParams({ ...values, triathlonCounts: false, bonusStep: null }), null)
+  assert.equal(completeParams({ ...values, triathlon }), null)
   assert.equal(completeParams({}), null)
   assert.equal(completeParams(null), null)
+})
+
+test('running-only season: triathlon values are not needed and give no points', () => {
+  assert.deepEqual(completeParams({ ...values, triathlonCounts: false, triathlon }), runningOnly)
+  assert.deepEqual(completeParams({ ...values, triathlonCounts: false }), runningOnly)
+  assert.equal(racePoints({ type: 'ironman' }, runningOnly), 0)
+  assert.equal(racePoints({ type: 'corsa', km: 10 }, runningOnly), 10)
+  assert.equal(racePoints({ type: 'garaA' }, runningOnly), 50)
+  assert.deepEqual(['corsa', 'garaA', 'ironman', undefined].map(isTriathlon), [false, false, true, false])
 })
 
 test('kilometres: up to ,5 rounds down, from ,6 rounds up', () => {
@@ -49,7 +55,7 @@ test('points for one row', () => {
   assert.equal(racePoints({ type: 'triathlonOlimpico' }, params), 20)
   assert.equal(racePoints({ type: 'triathlon703' }, params), 50)
   assert.equal(racePoints({ type: 'ironman' }, params), 100)
-  assert.equal(racePoints({ type: 'ironman' }, { ...params, ironman: 120 }), 120)
+  assert.equal(racePoints({ type: 'ironman' }, { ...params, triathlon: { ...triathlon, ironman: 120 } }), 120)
   assert.equal(racePoints({ type: 'sconosciuto' }, params), 0)
 })
 

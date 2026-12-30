@@ -2,6 +2,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
 import {
   completeParams,
   describeRace,
+  isTriathlon,
   outsideSeason,
   RACE_TYPES,
   scoreCard,
@@ -40,13 +41,16 @@ type StoredSeasonParams = Partial<
     | 'bonusPasso',
     number
   >
->
+> & { triathlonDaPunti?: boolean }
 
 const toParams = (p?: StoredSeasonParams): StoredParams => ({
-  sprintTriathlon: p?.triathlonSprint,
-  olympicTriathlon: p?.triathlonOlimpico,
-  halfIronman: p?.triathlon703,
-  ironman: p?.ironman,
+  triathlonCounts: p?.triathlonDaPunti,
+  triathlon: {
+    sprint: p?.triathlonSprint,
+    olympic: p?.triathlonOlimpico,
+    half: p?.triathlon703,
+    ironman: p?.ironman,
+  },
   clubRacePoints: p?.puntiGaraA,
   friendlyRaceMultiplier: p?.moltiplicatoreGaraAmica,
   bonusEvery: p?.bonusOgniGare,
@@ -105,7 +109,22 @@ export const granPrixCardType = defineType({
       type: 'array',
       description: 'Una riga per ogni gara o evento. I punti e il bonus li calcola il sito.',
       // Checked on the whole list, so the season is read once and not once per race.
-      validation: (r) =>
+      validation: (r) => [
+        r.custom(async (value, context) => {
+          const races = ((value ?? []) as StoredRace[]).filter((race) => race._key && isTriathlon(race.tipo))
+          const season = (context.document?.stagione as { _ref?: string } | undefined)?._ref
+          if (!races.length || !season) return true
+          const counts = await context
+            .getClient({ apiVersion: '2026-12-01' })
+            .fetch<boolean | null>('*[_type == "stagioneGranPrix" && _id == $season][0].parametri.triathlonDaPunti', {
+              season,
+            })
+          if (counts !== false) return true
+          return races.map((race) => ({
+            message: 'In questa stagione il triathlon non dà punti: contano solo le gare di corsa.',
+            path: [{ _key: race._key! }, 'tipo'],
+          }))
+        }),
         r
           .custom(async (value, context) => {
             const races = ((value ?? []) as StoredRace[]).filter((race) => race._key && race.data)
@@ -126,6 +145,7 @@ export const granPrixCardType = defineType({
             }))
           })
           .warning(),
+      ],
       of: [
         defineArrayMember({
           type: 'object',

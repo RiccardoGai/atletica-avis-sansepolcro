@@ -34,7 +34,7 @@ Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts
 - `src/app/(site)/` pages: home, `notizie`, `notizie/[slug]`, `gran-prix`, `gran-prix/[year]`, `tesserati`, `settore-giovanile`, `tesseramento`.
 - `src/components/` `Header`, `Menu`, `Footer`, `PageHero`, `NewsCard`, `RichText`, `SanityPhoto`, `GranPrixPage`.
 - `src/lib/` data and logic: `sanity.ts` (read-only client; `fetchSanity()` does not break the page if Sanity is down), `queries.ts`, `granPrix.ts` (pure scoring), `granPrixData.ts`, `members.ts`, `fidal.ts`, `format.ts`.
-- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`, `tesseramento` (text and forms to download), `settoreGiovanile` (text).
+- `src/sanity/schemaTypes/` Studio schemas. Singletons: `impostazioniSito`, `alboDoroGranPrix`, `tesseramento` (text and forms to download), `settoreGiovanile` (text, courses by age, flyers to download).
 - Gran Prix in Sanity: `stagioneGranPrix` (dates, regulations, point values) and `granPrixAtleta` (one card per athlete and season with their races: name, date, type, km, friendly race). In the Studio: Gran Prix → Schede atleti per stagione. Points, bonus and standings are computed by the site (`src/lib/granPrix.ts`).
 - `scripts/sync-members.ts` updates the members from the club's FIDAL page.
 
@@ -50,14 +50,15 @@ Styling with Tailwind CSS v4 (loader `@tailwindcss/turbopack` in `next.config.ts
 
 - **Privacy**: the free Sanity dataset is public. Never put dates of birth, membership numbers, medical certificates or other personal data in Sanity. Athletes only have surname, name, FIDAL category, Gran Prix category, year, active. The athlete document id is `atleta-<surname>-<name>` with no year.
 - **Members**: first and last name of everyone is shown, as FIDAL does. Track and field only, no triathlon. Former members have `attivo: false` and stay in the Gran Prix.
-- **Gran Prix**: 1 point per km (up to ,5 rounds down), sprint triathlon/duathlon 10, olympic 20, 70.3 50, Ironman 100; A races (Notturna, Cross sotto le Mura, Triathlon Altotevere) 50 fixed points for runners and organisers; friendly races (B) points doubled; bonus at 10 races +10, at 20 another +20, at 30 another +30 and so on (every card row counts as a race). Categories: A born 1977 or later, B 1966–1976, C 1965 or earlier, D women. No minimum number of races.
+- **Gran Prix**: 1 point per km (up to ,5 rounds down), from 2027 only running gives points (`triathlonDaPunti: false` in the season); up to 2026 also sprint triathlon/duathlon 10, olympic 20, 70.3 50, Ironman 100; A races (Notturna, Cross sotto le Mura; Triathlon Altotevere up to 2026) 50 fixed points for runners and organisers; friendly races (B) points doubled; bonus at 10 races +10, at 20 another +20, at 30 another +30 and so on (every card row counts as a race). Categories: A born 1977 or later, B 1966–1976, C 1965 or earlier, D women. No minimum number of races.
 - The official 2026 standings were copied into the athlete cards (km = race points, A races worth 50): the site's computation gives the same official totals. One structure for all seasons. The card's category applies to that season (e.g. Del Siena in B in 2026).
 - No calendar/events: it was removed.
+- No fallback content in the code: texts and Gran Prix values are read only from Sanity. If a season's point values are incomplete the standings are not shown.
 - Never put tokens or keys in the code or in `NEXT_PUBLIC_` variables. `SANITY_API_WRITE_TOKEN` in `.env` is only for scripts run by hand; it must not go to Vercel as a public variable.
 
 ## To do
 
-- Youth section: text (ages, days, times, place, coaches, costs) in the `settoreGiovanile` singleton.
+- Youth section: fee still missing in the `settoreGiovanile` singleton.
 - Board, About us: to be decided.
 - Final logo (`public/logo.png` is the old one).
 - Photos in `public/foto`: check consent and author.

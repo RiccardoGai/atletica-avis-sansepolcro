@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { richTextField } from './shared'
+import { downloadsField, richTextField } from './shared'
 
 /** Membership page: prices, text, what the fee includes and forms to download. One document only. */
 export const tesseramentoType = defineType({
@@ -70,27 +70,7 @@ export const tesseramentoType = defineType({
       description: 'Esempio: tuta della società, body triathlon.',
       of: [{ type: 'string' }],
     }),
-    defineField({
-      name: 'moduli',
-      title: 'Moduli da scaricare',
-      type: 'array',
-      description: 'Compaiono nel riquadro "Da scaricare". Trascinali per cambiarne l’ordine.',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          name: 'modulo',
-          title: 'Modulo',
-          fields: [
-            defineField({ name: 'titolo', title: 'Titolo', type: 'string', validation: (r) => r.required() }),
-            defineField({ name: 'file', title: 'File', type: 'file', validation: (r) => r.required() }),
-          ],
-          preview: {
-            select: { title: 'titolo', filename: 'file.asset.originalFilename' },
-            prepare: ({ title, filename }) => ({ title: title || 'Modulo', subtitle: filename }),
-          },
-        }),
-      ],
-    }),
+    downloadsField('Moduli da scaricare'),
   ],
   preview: { prepare: () => ({ title: 'Tesseramento' }) },
 })

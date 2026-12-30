@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
+import { DownloadList } from '@/components/DownloadList'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
 import { qSettings, qSponsors, qTesseramento, type SiteSettings, type Sponsor, type Tesseramento } from '@/lib/queries'
@@ -94,18 +95,7 @@ export default async function MembershipPage() {
               <span className="ribbon ribbon--white">Moduli</span>
               <h2 className="display mt-3.5 mb-2.5 text-[36px]">Da scaricare</h2>
               {forms.length ? (
-                <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-                  {forms
-                    .filter((f) => f.url)
-                    .map((f) => (
-                      <li key={f.title}>
-                        <a href={`${f.url}?dl=`} className="button button--white w-full">
-                          {f.title}
-                          {f.extension ? ` (.${f.extension})` : ''}
-                        </a>
-                      </li>
-                    ))}
-                </ul>
+                <DownloadList files={forms} />
               ) : (
                 <p className="m-0">Il modulo sarà disponibile a breve.</p>
               )}

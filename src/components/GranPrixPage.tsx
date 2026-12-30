@@ -85,10 +85,12 @@ export async function GranPrixPage({ year }: { year?: number }) {
               <h2 className="display mt-3.5 mb-2.5 text-[44px]">Come si fanno i punti</h2>
               <ul className="m-0 list-disc pl-4.5 text-[15px] leading-[1.8]">
                 <li>1 punto per chilometro (fino a ,5 per difetto)</li>
-                <li>
-                  Triathlon: sprint {p.sprintTriathlon}, olimpico {p.olympicTriathlon}, 70.3 {p.halfIronman}, Ironman{' '}
-                  {p.ironman}
-                </li>
+                {p.triathlon ? (
+                  <li>
+                    Triathlon: sprint {p.triathlon.sprint}, olimpico {p.triathlon.olympic}, 70.3 {p.triathlon.half},
+                    Ironman {p.triathlon.ironman}
+                  </li>
+                ) : null}
                 <li>Gare di società (gare A): {p.clubRacePoints} punti fissi, anche a chi organizza</li>
                 <li>
                   Gare amiche (gare B): punti{' '}

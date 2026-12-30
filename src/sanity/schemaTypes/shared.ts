@@ -74,6 +74,30 @@ export const richTextField = (name: string, title: string) =>
     ],
   })
 
+/** Files to download, shown in the "Da scaricare" box. */
+export const downloadsField = (title: string) =>
+  defineField({
+    name: 'moduli',
+    title,
+    type: 'array',
+    description: 'Compaiono nel riquadro "Da scaricare". Trascinali per cambiarne l’ordine.',
+    of: [
+      defineArrayMember({
+        type: 'object',
+        name: 'modulo',
+        title: 'File',
+        fields: [
+          defineField({ name: 'titolo', title: 'Titolo', type: 'string', validation: (r) => r.required() }),
+          defineField({ name: 'file', title: 'File', type: 'file', validation: (r) => r.required() }),
+        ],
+        preview: {
+          select: { title: 'titolo', filename: 'file.asset.originalFilename' },
+          prepare: ({ title, filename }) => ({ title: title || 'File', subtitle: filename }),
+        },
+      }),
+    ],
+  })
+
 /** Article categories: Italian labels, values stored in Sanity. */
 export const articleCategories = [
   { title: 'Società', value: 'societa' },

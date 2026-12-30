@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
+import { DownloadList } from '@/components/DownloadList'
 import { NewsCard } from '@/components/NewsCard'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
@@ -29,11 +30,11 @@ export default async function YouthPage() {
   ])
 
   const info = [
-    ['Età', page?.ages],
     ['Dove', page?.location],
-    ['Giorni e orari', page?.schedule],
     ['Quota', page?.fee],
   ].filter(([, value]) => value)
+  const courses = page?.courses ?? []
+  const flyers = page?.flyers ?? []
   return (
     <>
       <PageHero
@@ -44,6 +45,19 @@ export default async function YouthPage() {
       />
       <div className="wrap flex flex-wrap gap-6 pt-6 md:pt-10">
         <article className="rich-text max-w-190 min-w-0 flex-[1_1_640px]">
+          {courses.length ? (
+            <div className="mb-6 grid gap-4">
+              {courses.map((course) => (
+                <section key={course._key} className="panel">
+                  <h2 className="display m-0 text-[32px]">{course.name}</h2>
+                  <p className="mt-1 mb-3 font-semibold text-action">{course.ages}</p>
+                  <p className="m-0 whitespace-pre-line">{course.schedule}</p>
+                  {course.start ? <p className="m-0 text-[15px] text-gray-600">{course.start}</p> : null}
+                  {course.activity ? <p className="mt-3 mb-0 text-[15px]">{course.activity}</p> : null}
+                </section>
+              ))}
+            </div>
+          ) : null}
           {info.length ? (
             <dl className="panel m-0 mb-6">
               {info.map(([label, value]) => (
@@ -86,6 +100,13 @@ export default async function YouthPage() {
               </p>
             ) : null}
           </div>
+          {flyers.length ? (
+            <div className="panel panel--blue">
+              <span className="ribbon ribbon--white">Volantini</span>
+              <h2 className="display mt-3.5 mb-2.5 text-[36px]">Da scaricare</h2>
+              <DownloadList files={flyers} />
+            </div>
+          ) : null}
         </aside>
       </div>
       {news.length ? (
