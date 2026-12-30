@@ -30,6 +30,23 @@ export default async function SponsorsPage() {
         photo="/foto/squadra.jpg"
       />
       <div className="wrap pt-6 md:pt-10">
+        {page?.text ? (
+          <section className="panel panel--blue mb-8 flex flex-wrap items-center gap-8">
+            <div className="min-w-0 flex-[1_1_420px]">
+              <span className="ribbon ribbon--white">Diventa sponsor</span>
+              <h2 className="display mt-3.5 mb-2.5 text-[44px]">{page.title}</h2>
+              <p className="m-0 max-w-160 whitespace-pre-line">{page.text}</p>
+            </div>
+            <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5 md:max-w-110">
+              {page.files?.length ? <DownloadList files={page.files} /> : null}
+              {settings?.email ? (
+                <a href={`mailto:${settings.email}?subject=Sponsorizzazione`} className="button button--white">
+                  Scrivici
+                </a>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
         {sponsors.length ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {sponsors.map((s) => (
@@ -67,23 +84,6 @@ export default async function SponsorsPage() {
             <a href={`mailto:${settings?.email || ''}`}>{settings?.email || 'la nostra email'}</a>.
           </p>
         )}
-        {page?.text ? (
-          <section className="panel panel--blue mt-10 flex flex-wrap items-center gap-8">
-            <div className="min-w-0 flex-[1_1_420px]">
-              <span className="ribbon ribbon--white">Diventa sponsor</span>
-              <h2 className="display mt-3.5 mb-2.5 text-[44px]">{page.title}</h2>
-              <p className="m-0 max-w-160 whitespace-pre-line">{page.text}</p>
-            </div>
-            <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5 md:max-w-110">
-              {page.files?.length ? <DownloadList files={page.files} /> : null}
-              {settings?.email ? (
-                <a href={`mailto:${settings.email}?subject=Sponsorizzazione`} className="button button--white">
-                  Scrivici
-                </a>
-              ) : null}
-            </div>
-          </section>
-        ) : null}
       </div>
     </>
   )

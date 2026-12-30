@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity'
 import { downloadsField } from './shared'
 
-/** "Become a sponsor" box at the bottom of the sponsor page. One document only. */
+/** "Become a sponsor" box at the top of the sponsor page. One document only. */
 export const sponsorPageType = defineType({
   name: 'paginaSponsor',
   title: 'Pagina sponsor',
@@ -11,7 +11,7 @@ export const sponsorPageType = defineType({
       name: 'titolo',
       title: 'Titolo',
       type: 'string',
-      description: 'Titolo del riquadro in fondo alla pagina Sponsor.',
+      description: 'Titolo del riquadro in cima alla pagina Sponsor.',
       validation: (r) => r.required(),
     }),
     defineField({
