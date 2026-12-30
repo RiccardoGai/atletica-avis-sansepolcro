@@ -21,13 +21,6 @@ export const metadata = pageMetadata(
   'Atletica leggera per ragazze e ragazzi a Sansepolcro: corsa, salti e lanci con gli istruttori dell’Atletica Avis.',
 )
 
-/** Shown until the "Settore giovanile" document is published in the Studio. Source: the club's flyer for 2026/27. */
-const defaultDetails: YouthPage = {
-  ages: 'Ragazze e ragazzi nati nel 2013, 2014 e 2015',
-  location: 'Stadio Campo Tevere, Sansepolcro (all’aria aperta)',
-  schedule: 'Lunedì, martedì e giovedì, dalle 15:00 alle 16:45',
-}
-
 export default async function YouthPage() {
   const [page, news, settings] = await Promise.all([
     fetchSanity<YouthPage | null>(qSettoreGiovanile, {}, null),
@@ -35,12 +28,11 @@ export default async function YouthPage() {
     fetchSanity<SiteSettings | null>(qSettings, {}, null),
   ])
 
-  const details = page ?? defaultDetails
   const info = [
-    ['Età', details.ages],
-    ['Dove', details.location],
-    ['Giorni e orari', details.schedule],
-    ['Quota', details.fee],
+    ['Età', page?.ages],
+    ['Dove', page?.location],
+    ['Giorni e orari', page?.schedule],
+    ['Quota', page?.fee],
   ].filter(([, value]) => value)
   return (
     <>
@@ -62,45 +54,7 @@ export default async function YouthPage() {
               ))}
             </dl>
           ) : null}
-          {page?.body?.length ? (
-            <RichText value={page.body} />
-          ) : (
-            <>
-              <p className="lead">L’atletica è il primo sport: si corre, si salta, si lancia, si gioca insieme.</p>
-              <p>
-                Il settore giovanile dell’Atletica Avis Sansepolcro accoglie ragazze e ragazzi che vogliono provare
-                l’atletica leggera, con allenamenti di gruppo e le prime gare. Non serve avere già fatto sport: si parte
-                dalle basi e ognuno va avanti con i propri tempi.
-              </p>
-              <h2>Cosa si fa</h2>
-              <p>
-                L’atletica comprende tante discipline diverse, e da piccoli è bello provarle tutte prima di scegliere la
-                propria:
-              </p>
-              <ul>
-                <li>
-                  <strong>Corsa</strong>: velocità, resistenza, ostacoli e staffette.
-                </li>
-                <li>
-                  <strong>Salti</strong>: in lungo e in alto, per imparare a usare rincorsa e slancio.
-                </li>
-                <li>
-                  <strong>Lanci</strong>: coordinazione e tecnica, prima ancora della forza.
-                </li>
-              </ul>
-              <h2>Chi segue i ragazzi</h2>
-              <p>
-                Il corso è un centro di avviamento allo sport, organizzato con il Comune di Sansepolcro e la SSD Vivi
-                Altotevere. Lo tengono insegnanti di educazione fisica e istruttori qualificati FIDAL, la Federazione
-                Italiana di Atletica Leggera.
-              </p>
-              <h2>Come iniziare</h2>
-              <p>
-                Il modo migliore per capire se l’atletica piace è venire al campo: la prova è gratuita. Bastano scarpe
-                da ginnastica, abiti comodi e una borraccia d’acqua. Scrivici e ci mettiamo d’accordo sul giorno.
-              </p>
-            </>
-          )}
+          <RichText value={page?.body} />
         </article>
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:max-w-95">
           <div className="panel panel--blue">

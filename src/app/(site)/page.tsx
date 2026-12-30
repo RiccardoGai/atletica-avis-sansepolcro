@@ -144,10 +144,7 @@ export default async function Home() {
         <div>
           <span className="ribbon">La società</span>
           <h2 className="display section__title">Una squadra di ogni età</h2>
-          <p>
-            {settings?.homeText ||
-              'Ci alleniamo insieme, dalla pista alla strada. Con la maglia bianca e blu dell’Avis partecipiamo alle gare, al Gran Prix sociale e al Triathlon Altotevere.'}
-          </p>
+          {settings?.homeText ? <p className="whitespace-pre-line">{settings.homeText}</p> : null}
           <p>
             Nel settore giovanile ragazze e ragazzi scoprono la corsa, i salti e i lanci insieme ai nostri istruttori.
           </p>

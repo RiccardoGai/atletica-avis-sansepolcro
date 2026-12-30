@@ -3,28 +3,19 @@ import { notFound } from 'next/navigation'
 import { GranPrixStandings } from '@/app/(site)/gran-prix/GranPrixStandings'
 import { PageHero } from './PageHero'
 import { RichText } from './RichText'
-import { completeParams } from '@/lib/granPrix'
 import { granPrix } from '@/lib/granPrixData'
 import { qHallOfFame, type HallOfFameEntry } from '@/lib/queries'
 import { fetchSanity } from '@/lib/sanity'
 
-const defaultCategories = [
-  { code: 'A', name: 'Categoria A' },
-  { code: 'B', name: 'Categoria B' },
-  { code: 'C', name: 'Categoria C' },
-  { code: 'D', name: 'Donne' },
-]
-
 /** Gran Prix page for one season; without a year it shows the latest. */
 export async function GranPrixPage({ year }: { year?: number }) {
-  const [{ season, standings, closed, years }, hallOfFame] = await Promise.all([
+  const [{ season, params: p, standings, closed, years }, hallOfFame] = await Promise.all([
     granPrix(year),
     fetchSanity<HallOfFameEntry[]>(qHallOfFame, {}, []),
   ])
   if (year && !season) notFound()
 
-  const p = completeParams(season?.params)
-  const categories = season?.categories?.length ? season.categories : defaultCategories
+  const categories = season?.categories ?? []
   const title = season ? `Gran Prix ${season.year}` : 'Gran Prix'
   const subtitle = closed
     ? 'Classifica finale della stagione.'
@@ -62,8 +53,14 @@ export async function GranPrixPage({ year }: { year?: number }) {
             />
           ) : (
             <div className="panel">
-              <h2 className="display text-[32px]">In attesa delle prime gare</h2>
-              <p>La classifica {season?.year} sarà disponibile dopo l’inserimento dei primi risultati.</p>
+              <h2 className="display text-[32px]">
+                {season && !p ? 'Classifica non disponibile' : 'In attesa delle prime gare'}
+              </h2>
+              <p>
+                {season && !p
+                  ? `Mancano i valori dei punti per la stagione ${season.year}.`
+                  : `La classifica ${season?.year ?? ''} sarà disponibile dopo l’inserimento dei primi risultati.`}
+              </p>
               {previousYear ? (
                 <Link href={`/gran-prix/${previousYear}`} className="button button--solid">
                   Vedi classifica {previousYear} →
@@ -82,36 +79,40 @@ export async function GranPrixPage({ year }: { year?: number }) {
         </div>
 
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:max-w-95">
-          <div className="panel panel--blue">
-            <span className="ribbon ribbon--white">In breve</span>
-            <h2 className="display mt-3.5 mb-2.5 text-[44px]">Come si fanno i punti</h2>
-            <ul className="m-0 list-disc pl-4.5 text-[15px] leading-[1.8]">
-              <li>1 punto per chilometro (fino a ,5 per difetto)</li>
-              <li>
-                Triathlon: sprint {p.sprintTriathlon}, olimpico {p.olympicTriathlon}, 70.3 {p.halfIronman}, Ironman{' '}
-                {p.ironman}
-              </li>
-              <li>Gare di società (gare A): {p.clubRacePoints} punti fissi, anche a chi organizza</li>
-              <li>
-                Gare amiche (gare B): punti{' '}
-                {p.friendlyRaceMultiplier === 2 ? 'raddoppiati' : `× ${p.friendlyRaceMultiplier}`}
-              </li>
-              <li>
-                Bonus: a {p.bonusEvery} gare +{p.bonusStep}, a {p.bonusEvery * 2} altri +{p.bonusStep * 2}, a{' '}
-                {p.bonusEvery * 3} altri +{p.bonusStep * 3} e così via
-              </li>
-            </ul>
-          </div>
-          <div className="panel">
-            <h2 className="display mb-2.5 text-[44px]">Categorie</h2>
-            <ul className="m-0 list-disc pl-4.5 leading-[1.9]">
-              {categories.map((c) => (
-                <li key={c.code}>
-                  <strong>{c.code}</strong> {c.name}
+          {p ? (
+            <div className="panel panel--blue">
+              <span className="ribbon ribbon--white">In breve</span>
+              <h2 className="display mt-3.5 mb-2.5 text-[44px]">Come si fanno i punti</h2>
+              <ul className="m-0 list-disc pl-4.5 text-[15px] leading-[1.8]">
+                <li>1 punto per chilometro (fino a ,5 per difetto)</li>
+                <li>
+                  Triathlon: sprint {p.sprintTriathlon}, olimpico {p.olympicTriathlon}, 70.3 {p.halfIronman}, Ironman{' '}
+                  {p.ironman}
                 </li>
-              ))}
-            </ul>
-          </div>
+                <li>Gare di società (gare A): {p.clubRacePoints} punti fissi, anche a chi organizza</li>
+                <li>
+                  Gare amiche (gare B): punti{' '}
+                  {p.friendlyRaceMultiplier === 2 ? 'raddoppiati' : `× ${p.friendlyRaceMultiplier}`}
+                </li>
+                <li>
+                  Bonus: a {p.bonusEvery} gare +{p.bonusStep}, a {p.bonusEvery * 2} altri +{p.bonusStep * 2}, a{' '}
+                  {p.bonusEvery * 3} altri +{p.bonusStep * 3} e così via
+                </li>
+              </ul>
+            </div>
+          ) : null}
+          {categories.length ? (
+            <div className="panel">
+              <h2 className="display mb-2.5 text-[44px]">Categorie</h2>
+              <ul className="m-0 list-disc pl-4.5 leading-[1.9]">
+                {categories.map((c) => (
+                  <li key={c.code}>
+                    <strong>{c.code}</strong> {c.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </aside>
       </div>
 

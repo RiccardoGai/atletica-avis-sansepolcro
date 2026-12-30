@@ -71,8 +71,15 @@ export const siteSettingsType = defineType({
       title: 'Sito del triathlon',
       type: 'url',
       initialValue: 'https://www.triathlonaltotevere.it/',
+      validation: (r) => r.required(),
     }),
-    defineField({ name: 'testoHome', title: 'Testo di presentazione in home', type: 'text', rows: 4 }),
+    defineField({
+      name: 'testoHome',
+      title: 'Testo di presentazione in home',
+      type: 'text',
+      rows: 4,
+      validation: (r) => r.required(),
+    }),
   ],
   preview: { prepare: () => ({ title: 'Impostazioni del sito' }) },
 })

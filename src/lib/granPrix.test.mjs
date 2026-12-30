@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   categoryStandings,
+  completeParams,
   computeStandings,
   describeRace,
   kmPoints,
@@ -10,6 +11,24 @@ import {
   racePoints,
   scoreCard,
 } from './granPrix.ts'
+
+const params = {
+  sprintTriathlon: 10,
+  olympicTriathlon: 20,
+  halfIronman: 50,
+  ironman: 100,
+  clubRacePoints: 50,
+  friendlyRaceMultiplier: 2,
+  bonusEvery: 10,
+  bonusStep: 10,
+}
+
+test('point values: all of them or nothing', () => {
+  assert.deepEqual(completeParams(params), params)
+  assert.equal(completeParams({ ...params, ironman: null }), null)
+  assert.equal(completeParams({}), null)
+  assert.equal(completeParams(null), null)
+})
 
 test('kilometres: up to ,5 rounds down, from ,6 rounds up', () => {
   assert.equal(kmPoints(10), 10)
@@ -22,29 +41,29 @@ test('kilometres: up to ,5 rounds down, from ,6 rounds up', () => {
 })
 
 test('points for one row', () => {
-  assert.equal(racePoints({ type: 'corsa', km: 12.3 }), 12)
-  assert.equal(racePoints({ type: 'corsa', km: 10.2, friendly: true }), 20)
-  assert.equal(racePoints({ type: 'garaA' }), 50)
-  assert.equal(racePoints({ type: 'garaA', km: 8, friendly: true }), 50)
-  assert.equal(racePoints({ type: 'triathlonSprint' }), 10)
-  assert.equal(racePoints({ type: 'triathlonOlimpico' }), 20)
-  assert.equal(racePoints({ type: 'triathlon703' }), 50)
-  assert.equal(racePoints({ type: 'ironman' }), 100)
-  assert.equal(racePoints({ type: 'ironman' }, { ironman: 120 }), 120)
-  assert.equal(racePoints({ type: 'sconosciuto' }), 0)
+  assert.equal(racePoints({ type: 'corsa', km: 12.3 }, params), 12)
+  assert.equal(racePoints({ type: 'corsa', km: 10.2, friendly: true }, params), 20)
+  assert.equal(racePoints({ type: 'garaA' }, params), 50)
+  assert.equal(racePoints({ type: 'garaA', km: 8, friendly: true }, params), 50)
+  assert.equal(racePoints({ type: 'triathlonSprint' }, params), 10)
+  assert.equal(racePoints({ type: 'triathlonOlimpico' }, params), 20)
+  assert.equal(racePoints({ type: 'triathlon703' }, params), 50)
+  assert.equal(racePoints({ type: 'ironman' }, params), 100)
+  assert.equal(racePoints({ type: 'ironman' }, { ...params, ironman: 120 }), 120)
+  assert.equal(racePoints({ type: 'sconosciuto' }, params), 0)
 })
 
 test('bonus for number of races: at 10 +10, at 20 another +20, at 30 another +30…', () => {
-  assert.equal(milestoneBonus(9), 0)
-  assert.equal(milestoneBonus(10), 10)
-  assert.equal(milestoneBonus(25), 30)
-  assert.equal(milestoneBonus(33), 60)
-  assert.equal(milestoneBonus(40), 100)
+  assert.equal(milestoneBonus(9, params), 0)
+  assert.equal(milestoneBonus(10, params), 10)
+  assert.equal(milestoneBonus(25, params), 30)
+  assert.equal(milestoneBonus(33, params), 60)
+  assert.equal(milestoneBonus(40, params), 100)
 })
 
 test('card: sum, bonus and details', () => {
   const races = Array.from({ length: 10 }, (_, i) => ({ _key: `g${i}`, race: `Gara ${i}`, type: 'corsa', km: 10 }))
-  const c = scoreCard(races)
+  const c = scoreCard(races, params)
   assert.equal(c.races, 10)
   assert.equal(c.bonus, 10)
   assert.equal(c.points, 110)
@@ -62,7 +81,7 @@ test('standings: order, ties, card category, empty cards left out', () => {
     { _id: 's3', athlete: verdi, category: 'B', races: [{ type: 'corsa', km: 21.1 }] },
     { _id: 's4', athlete: { _id: 'a4', lastName: 'Neri' }, races: [] },
   ]
-  const s = computeStandings(cards)
+  const s = computeStandings(cards, params)
   assert.deepEqual(
     s.map((r) => [r.position, r.athlete.lastName, r.points, r.athlete.gpCategory]),
     [

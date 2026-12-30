@@ -1,5 +1,13 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { describeRace, outsideSeason, racePoints, RACE_TYPES, scoreCard, type RaceEntry } from '../../lib/granPrix'
+import {
+  completeParams,
+  describeRace,
+  outsideSeason,
+  RACE_TYPES,
+  scoreCard,
+  type RaceEntry,
+  type StoredParams,
+} from '../../lib/granPrix'
 
 /** A race row as stored in Sanity (Italian field names). */
 type StoredRace = {
@@ -17,6 +25,32 @@ const toRaceEntry = (r: StoredRace): RaceEntry => ({
   type: r.tipo,
   km: r.km,
   friendly: r.amica,
+})
+
+/** Point values as stored in the season (Italian field names). */
+type StoredSeasonParams = Partial<
+  Record<
+    | 'triathlonSprint'
+    | 'triathlonOlimpico'
+    | 'triathlon703'
+    | 'ironman'
+    | 'puntiGaraA'
+    | 'moltiplicatoreGaraAmica'
+    | 'bonusOgniGare'
+    | 'bonusPasso',
+    number
+  >
+>
+
+const toParams = (p?: StoredSeasonParams): StoredParams => ({
+  sprintTriathlon: p?.triathlonSprint,
+  olympicTriathlon: p?.triathlonOlimpico,
+  halfIronman: p?.triathlon703,
+  ironman: p?.ironman,
+  clubRacePoints: p?.puntiGaraA,
+  friendlyRaceMultiplier: p?.moltiplicatoreGaraAmica,
+  bonusEvery: p?.bonusOgniGare,
+  bonusStep: p?.bonusPasso,
 })
 
 /**
@@ -131,7 +165,7 @@ export const granPrixCardType = defineType({
           preview: {
             select: { race: 'gara', date: 'data', type: 'tipo', km: 'km', friendly: 'amica' },
             prepare: (r: RaceEntry) => ({
-              title: `${r.race ?? 'Gara'} · ${racePoints(r)} punti`,
+              title: r.race ?? 'Gara',
               subtitle: [r.date, describeRace(r)].filter(Boolean).join(' · '),
             }),
           },
@@ -140,22 +174,31 @@ export const granPrixCardType = defineType({
     }),
   ],
   preview: {
-    select: { lastName: 'atleta.cognome', firstName: 'atleta.nome', year: 'stagione.anno', races: 'gare' },
+    select: {
+      lastName: 'atleta.cognome',
+      firstName: 'atleta.nome',
+      year: 'stagione.anno',
+      races: 'gare',
+      params: 'stagione.parametri',
+    },
     prepare: ({
       lastName,
       firstName,
       year,
       races,
+      params,
     }: {
       lastName?: string
       firstName?: string
       year?: number
       races?: StoredRace[]
+      params?: StoredSeasonParams
     }) => {
-      const card = scoreCard(races?.map(toRaceEntry))
+      const p = completeParams(toParams(params))
+      const points = p ? `${scoreCard(races?.map(toRaceEntry), p).points} punti` : 'mancano i valori dei punti'
       return {
         title: `${lastName ?? ''} ${firstName ?? ''}`.trim() || 'Nuova scheda',
-        subtitle: `${year ?? ''} · ${card.races} gare · ${card.points} punti`,
+        subtitle: `${year ?? ''} · ${races?.length ?? 0} gare · ${points}`,
       }
     },
   },

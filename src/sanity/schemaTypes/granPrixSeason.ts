@@ -33,29 +33,52 @@ export const granPrixSeasonType = defineType({
       name: 'parametri',
       title: 'Come si calcolano i punti',
       type: 'object',
-      description: 'Questi valori possono cambiare da un anno all’altro. Il sito li legge da qui.',
+      description:
+        'Questi valori possono cambiare da un anno all’altro. Il sito li legge da qui: se ne manca uno la classifica non viene mostrata.',
       options: { collapsible: true, collapsed: true },
+      validation: (r) => r.required(),
       fields: [
         defineField({
           name: 'triathlonSprint',
           title: 'Triathlon sprint o duathlon',
           type: 'number',
           initialValue: 10,
+          validation: (r) => r.required(),
         }),
-        defineField({ name: 'triathlonOlimpico', title: 'Triathlon olimpico', type: 'number', initialValue: 20 }),
-        defineField({ name: 'triathlon703', title: '70.3', type: 'number', initialValue: 50 }),
-        defineField({ name: 'ironman', title: 'Ironman', type: 'number', initialValue: 100 }),
+        defineField({
+          name: 'triathlonOlimpico',
+          title: 'Triathlon olimpico',
+          type: 'number',
+          initialValue: 20,
+          validation: (r) => r.required(),
+        }),
+        defineField({
+          name: 'triathlon703',
+          title: '70.3',
+          type: 'number',
+          initialValue: 50,
+          validation: (r) => r.required(),
+        }),
+        defineField({
+          name: 'ironman',
+          title: 'Ironman',
+          type: 'number',
+          initialValue: 100,
+          validation: (r) => r.required(),
+        }),
         defineField({
           name: 'puntiGaraA',
           title: 'Gara di società (A): punti fissi',
           type: 'number',
           initialValue: 50,
+          validation: (r) => r.required(),
         }),
         defineField({
           name: 'moltiplicatoreGaraAmica',
           title: 'Gara amica (B): moltiplicatore',
           type: 'number',
           initialValue: 2,
+          validation: (r) => r.required(),
           description: '2 = punti raddoppiati.',
         }),
         defineField({
@@ -63,6 +86,7 @@ export const granPrixSeasonType = defineType({
           title: 'Bonus: ogni quante gare',
           type: 'number',
           initialValue: 10,
+          validation: (r) => r.required(),
           description: 'Con 10: a 10 gare +10 punti, a 20 gare altri +20, a 30 gare altri +30 e così via.',
         }),
         defineField({
@@ -70,6 +94,7 @@ export const granPrixSeasonType = defineType({
           title: 'Bonus: punti del primo traguardo',
           type: 'number',
           initialValue: 10,
+          validation: (r) => r.required(),
         }),
       ],
     }),
@@ -77,6 +102,7 @@ export const granPrixSeasonType = defineType({
       name: 'categorie',
       title: 'Categorie',
       type: 'array',
+      validation: (r) => r.required().min(1),
       of: [
         defineArrayMember({
           type: 'object',

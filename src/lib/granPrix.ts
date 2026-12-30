@@ -23,16 +23,20 @@ export const RACE_TYPES: { value: RaceType; title: string }[] = [
   { value: 'ironman', title: 'Ironman' },
 ]
 
+/** Point values of a season. They are only in Sanity (stagioneGranPrix, "parametri"). */
 export type ScoringParams = {
-  sprintTriathlon?: number
-  olympicTriathlon?: number
-  halfIronman?: number
-  ironman?: number
-  clubRacePoints?: number
-  friendlyRaceMultiplier?: number
-  bonusEvery?: number
-  bonusStep?: number
+  sprintTriathlon: number
+  olympicTriathlon: number
+  halfIronman: number
+  ironman: number
+  clubRacePoints: number
+  friendlyRaceMultiplier: number
+  bonusEvery: number
+  bonusStep: number
 }
+
+/** As read from Sanity, where a value may be missing. */
+export type StoredParams = { [Name in keyof ScoringParams]?: number | null }
 
 export type GpAthlete = {
   _id: string
@@ -69,30 +73,20 @@ export type StandingsRow = {
   details: ScoredRace[]
 }
 
-export const DEFAULT_PARAMS: Required<ScoringParams> = {
-  sprintTriathlon: 10,
-  olympicTriathlon: 20,
-  halfIronman: 50,
-  ironman: 100,
-  clubRacePoints: 50,
-  friendlyRaceMultiplier: 2,
-  bonusEvery: 10,
-  bonusStep: 10,
-}
+const PARAM_NAMES: (keyof ScoringParams)[] = [
+  'sprintTriathlon',
+  'olympicTriathlon',
+  'halfIronman',
+  'ironman',
+  'clubRacePoints',
+  'friendlyRaceMultiplier',
+  'bonusEvery',
+  'bonusStep',
+]
 
-export function completeParams(p?: ScoringParams | null): Required<ScoringParams> {
-  const value = (v: number | undefined, fallback: number) =>
-    typeof v === 'number' && Number.isFinite(v) ? v : fallback
-  return {
-    sprintTriathlon: value(p?.sprintTriathlon, DEFAULT_PARAMS.sprintTriathlon),
-    olympicTriathlon: value(p?.olympicTriathlon, DEFAULT_PARAMS.olympicTriathlon),
-    halfIronman: value(p?.halfIronman, DEFAULT_PARAMS.halfIronman),
-    ironman: value(p?.ironman, DEFAULT_PARAMS.ironman),
-    clubRacePoints: value(p?.clubRacePoints, DEFAULT_PARAMS.clubRacePoints),
-    friendlyRaceMultiplier: value(p?.friendlyRaceMultiplier, DEFAULT_PARAMS.friendlyRaceMultiplier),
-    bonusEvery: value(p?.bonusEvery, DEFAULT_PARAMS.bonusEvery),
-    bonusStep: value(p?.bonusStep, DEFAULT_PARAMS.bonusStep),
-  }
+/** The season's values, or null when one is missing: no guessing, or the standings would be silently wrong. */
+export function completeParams(p?: StoredParams | null): ScoringParams | null {
+  return p && PARAM_NAMES.every((name) => Number.isFinite(p[name])) ? (p as ScoringParams) : null
 }
 
 /** Points for a running race: up to ,5 rounds down, from ,6 rounds up. */
@@ -104,8 +98,7 @@ export function kmPoints(km: number): number {
 }
 
 /** Points for one card row. */
-export function racePoints(race: RaceEntry, params?: ScoringParams | null): number {
-  const p = completeParams(params)
+export function racePoints(race: RaceEntry, p: ScoringParams): number {
   const x = race.friendly ? p.friendlyRaceMultiplier : 1
   switch (race.type) {
     case 'corsa':
@@ -126,16 +119,14 @@ export function racePoints(race: RaceEntry, params?: ScoringParams | null): numb
 }
 
 /** Bonus for number of races: at 10 races +10, at 20 another +20, at 30 another +30 and so on. */
-export function milestoneBonus(races: number, params?: ScoringParams | null): number {
-  const p = completeParams(params)
+export function milestoneBonus(races: number, p: ScoringParams): number {
   if (p.bonusEvery <= 0) return 0
   const milestones = Math.floor(races / p.bonusEvery)
   return (p.bonusStep * milestones * (milestones + 1)) / 2
 }
 
 /** Card total: race points, bonus and row-by-row details. */
-export function scoreCard(races: RaceEntry[] | null | undefined, params?: ScoringParams | null) {
-  const p = completeParams(params)
+export function scoreCard(races: RaceEntry[] | null | undefined, p: ScoringParams) {
   const details: ScoredRace[] = (races ?? []).map((r) => ({ ...r, points: racePoints(r, p) }))
   const bonus = milestoneBonus(details.length, p)
   const points = details.reduce((sum, r) => sum + r.points, 0) + bonus
@@ -143,12 +134,12 @@ export function scoreCard(races: RaceEntry[] | null | undefined, params?: Scorin
 }
 
 /** Overall standings from the season's cards. Equal points share the same position. */
-export function computeStandings(cards: SeasonCard[], params?: ScoringParams | null): StandingsRow[] {
+export function computeStandings(cards: SeasonCard[], p: ScoringParams): StandingsRow[] {
   const rows = cards
     .filter((c) => c.athlete?._id)
     .map((c) => {
       const athlete = { ...c.athlete!, gpCategory: c.category || c.athlete!.gpCategory || null }
-      return { athlete, ...scoreCard(c.races, params) }
+      return { athlete, ...scoreCard(c.races, p) }
     })
     .filter((r) => r.races > 0)
   rows.sort((a, b) => b.points - a.points || fullName(a.athlete).localeCompare(fullName(b.athlete), 'it'))

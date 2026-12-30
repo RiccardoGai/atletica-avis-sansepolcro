@@ -26,7 +26,7 @@ function ExternalMark() {
   )
 }
 
-export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
+export function Menu({ triathlonUrl }: { triathlonUrl?: string }) {
   const pathname = usePathname()
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
@@ -43,10 +43,12 @@ export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
             {item.label}
           </Link>
         ))}
-        <a href={triathlonUrl} target="_blank" rel="noopener noreferrer" className={navLink}>
-          Triathlon
-          <ExternalMark />
-        </a>
+        {triathlonUrl ? (
+          <a href={triathlonUrl} target="_blank" rel="noopener noreferrer" className={navLink}>
+            Triathlon
+            <ExternalMark />
+          </a>
+        ) : null}
         <Link href="/tesseramento" className="button button--solid min-h-10.5 px-5">
           Iscriviti
         </Link>
@@ -79,10 +81,12 @@ export function Menu({ triathlonUrl }: { triathlonUrl: string }) {
               {item.label}
             </Link>
           ))}
-          <a href={triathlonUrl} target="_blank" rel="noopener noreferrer">
-            Triathlon Altotevere
-            <ExternalMark />
-          </a>
+          {triathlonUrl ? (
+            <a href={triathlonUrl} target="_blank" rel="noopener noreferrer">
+              Triathlon Altotevere
+              <ExternalMark />
+            </a>
+          ) : null}
           <Link href="/tesseramento">Iscriviti</Link>
         </nav>
       </details>

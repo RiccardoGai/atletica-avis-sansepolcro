@@ -5,7 +5,6 @@ import type { SiteSettings } from '@/lib/queries'
 const linkColumn = 'flex flex-col [&>a]:py-1.25 [&>a:hover]:text-white [&>a:hover]:underline'
 
 export function Footer({ settings }: { settings: SiteSettings | null }) {
-  const triathlonUrl = settings?.triathlonUrl || 'https://www.triathlonaltotevere.it/'
   const year = new Date().getFullYear()
   return (
     <footer className="mt-12 bg-blue-700 text-[14px] text-blue-100 md:mt-16">
@@ -37,10 +36,12 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
                 {s.name}
               </a>
             ))}
-            <a href={triathlonUrl} target="_blank" rel="noopener noreferrer">
-              Triathlon Altotevere <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (sito esterno, si apre in una nuova scheda)</span>
-            </a>
+            {settings?.triathlonUrl ? (
+              <a href={settings.triathlonUrl} target="_blank" rel="noopener noreferrer">
+                Triathlon Altotevere <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (sito esterno, si apre in una nuova scheda)</span>
+              </a>
+            ) : null}
           </div>
         </div>
         <div className="mt-11 flex flex-wrap justify-between gap-2 border-t border-blue-400 pt-5 pb-7 text-[13px]">

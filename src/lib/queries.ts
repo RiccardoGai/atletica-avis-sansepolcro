@@ -1,5 +1,5 @@
 import { defineQuery } from 'next-sanity'
-import type { ScoringParams } from './granPrix'
+import type { StoredParams } from './granPrix'
 
 /*
  * Sanity stores Italian type and field names (articolo, titolo, cognome…).
@@ -66,7 +66,7 @@ export type SiteSettings = {
 export type Season = {
   _id: string
   year: number
-  params?: ScoringParams
+  params?: StoredParams | null
   categories?: { code: string; name: string }[]
   endDate?: string
   rules?: unknown[]

@@ -7,7 +7,6 @@ export function Header({ settings }: { settings: SiteSettings | null }) {
   const clubName = settings?.clubName || 'Atletica Avis Sansepolcro'
   const city = 'Sansepolcro'
   const hasCity = clubName.endsWith(` ${city}`)
-  const triathlonUrl = settings?.triathlonUrl || 'https://www.triathlonaltotevere.it/'
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/97">
       <div className="wrap relative mx-auto flex min-h-17 items-center justify-between gap-6 px-4 py-2 md:px-8 md:py-3">
@@ -32,7 +31,7 @@ export function Header({ settings }: { settings: SiteSettings | null }) {
             ) : null}
           </span>
         </Link>
-        <Menu triathlonUrl={triathlonUrl} />
+        <Menu triathlonUrl={settings?.triathlonUrl} />
       </div>
     </header>
   )
